@@ -24,6 +24,13 @@ Summary:	Weekly snapshot of GCC trunk
 License:	GPLv3+ and GPLv3+ with exceptions and GPLv2+ with exceptions and LGPLv2+ and BSD
 URL:		https://gcc.gnu.org/
 Source0:	SOURCE_URL
+Patch1:		0001-kcfi-Introduce-KCFI-typeinfo-mangling-API.patch
+Patch2:		0002-kcfi-Add-core-Kernel-Control-Flow-Integrity.patch
+Patch3:		0003-kcfi-Add-regression-test-suite.patch
+Patch4:		0004-x86-Add-x86_64-Kernel-Control-Flow-Integrity.patch
+Patch5:		0005-aarch64-Add-AArch64-Kernel-Control-Flow-Integrity.patch
+Patch6:		0006-arm-Add-ARM-32-bit-Kernel-Control-Flow-Integrity.patch
+Patch7:		0007-riscv-Add-RISC-V-Kernel-Control-Flow-Integrity.patch
 
 BuildRequires:	gcc, gcc-c++
 BuildRequires:	binutils >= 2.24
@@ -52,6 +59,13 @@ GNU C and C++ compilers built from a weekly development snapshot.
 
 %prep
 %setup -q -n BASENAME
+%patch 1 -p1
+%patch 2 -p1
+%patch 3 -p1
+%patch 4 -p1
+%patch 5 -p1
+%patch 6 -p1
+%patch 7 -p1
 
 
 %build
@@ -122,6 +136,12 @@ done
 
 
 %changelog
+* Tue Dec 15 2026 David Malcolm <dmalcolm@redhat.com> - VERSION-PKGREL.SNAPINFO
+- Add Kees Cook's kCFI v17 patch series (PR107048), posted to gcc-patches
+  on 2026-10-05: https://lwn.net/ml/all/20261005154028.out.839-kees@kernel.org/
+- Snapshot from upstream git r17-4907-gce4b6019b8758b (trunk as of 2026-10-05,
+  the base revision of the kCFI v17 series).
+
 * Wed Feb 18 2026 Jonathan Wakely <jwakely@fedoraproject.org> - 16.0.1-7
 - Disable libstdc++ PCH during build
 

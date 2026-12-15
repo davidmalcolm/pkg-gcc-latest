@@ -1,0 +1,1034 @@
+Return-Path: <SRS0=XJxZ=H3=kernel.org=kees@sourceware.org>
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by sourceware.org (Postfix) with ESMTPS id 84A694BAE7D5
+	for <gcc-patches@gcc.gnu.org>; Mon,  5 Oct 2026 15:40:45 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 84A694BAE7D5
+Authentication-Results: sourceware.org;
+ dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=kernel.org
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 84A694BAE7D5
+Authentication-Results: sourceware.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1791214845; cv=none;
+	b=W9GC8rgTLzvSdCTmd2HNLkYDK+/OXACQgzJz5dJqyU3f1Aa48ZK6CHyZmyIv6L6qzqHtTq5Td6fWimWY7UL5SVS4mWWtyxcxfosacFOZMrvZlHPdzuYSrRNg7mpy2PBgSSBRMj6wTa9U3f/46i2wSOfvG2qEw8G52IZe67AiWXQ=
+ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
+	t=1791214845; c=relaxed/simple;
+	bh=J7oJJCNuF5+sFyS8ACN0D6opoHaj/MHb2yo95ukMZbk=;
+	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
+ b=soF/FT34LBUUT7ecPc71vqRg9mdySDJdvh2BRaPsFc0sNm/oLG+AmxDjQEc6p+9pLrGmyUw8Wi9vJu5vgzUjLiBzpZsGRBMb6GjI93n4VabwVm9tG/FiW5Dl+oW6Zpg9WwSEZ4rQrYdJea7FhRi+VUTg9qmInBmeWZHwBX2Mo3k=
+ARC-Authentication-Results: i=1; sourceware.org;
+ dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=jgruTmON
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 84A694BAE7D5
+Authentication-Results: sourceware.org;
+	dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=jgruTmON
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 0A0B84479E;
+	Mon,  5 Oct 2026 15:40:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD8831F0089E;
+	Mon,  5 Oct 2026 15:40:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1791214839;
+	bh=6GGkX4ugfDlQY4CVxXHHOFOIq4mpsGJ3MQJMM4J74uo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jgruTmONnVXCjyzAgta4x02f4Gp1Ii6FqUd0ykKNfypMZYCYeMH3QOp92/Sl+UPUH
+	 OOI0GjWaCZiW0053FwXhUn4Ww3nmcduZqmk01rnOhh+VuVAVkk0Ubr1Zq0Lo24/efu
+	 XgSl7C2LRbI/UZRwEclM67OYcIM6MDq1GSgS0o1iPFPlHE33FN3JYF59n0nIA8rnkF
+	 FOBHS0uh4UqSm//oQjSShl4+wnoR0SPw+DnkBNyTSTW3g8zNMlfOkwzTJQ3+DGWKXz
+	 5x0sgsTZN7CQZcTznld7JKwursqwMcTD42DIwJltV6gWigh5IP2hxnMcuN1gBkUA3Y
+	 0TgQgmMesNo/Q==
+From: Kees Cook <kees@kernel.org>
+To: Andrea Pinski <andrew.pinski@oss.qualcomm.com>
+Cc: Kees Cook <kees@kernel.org>,
+	Richard Biener <rguenther@suse.de>,
+	Jeffrey Law <jefflaw@qti.qualcomm.com>,
+	Joseph Myers <josmyers@redhat.com>,
+	Jakub Jelinek <jakub@redhat.com>,
+	Martin Uecker <uecker@tugraz.at>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Jan Hubicka <hubicka@ucw.cz>,
+	Uros Bizjak <ubizjak@gmail.com>,
+	Richard Earnshaw <richard.earnshaw@arm.com>,
+	Richard Sandiford <richard.sandiford@arm.com>,
+	Marcus Shawcroft <marcus.shawcroft@arm.com>,
+	Kyrylo Tkachov <kyrylo.tkachov@arm.com>,
+	Kito Cheng <kito.cheng@gmail.com>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Andrew Waterman <andrew@sifive.com>,
+	Jim Wilson <jim.wilson.gcc@gmail.com>,
+	Juergen Christ <jchrist@linux.ibm.com>,
+	Dan Li <ashimida.1990@gmail.com>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Ramon de C Valle <rcvalle@google.com>,
+	Joao Moreira <joao@overdrivepizza.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Bill Wendling <morbo@google.com>,
+	"Osterlund Sebastian" <sebastian.osterlund@intel.com>,
+	"Constable Scott D" <scott.d.constable@intel.com>,
+	gcc-patches@gcc.gnu.org,
+	linux-hardening@vger.kernel.org
+Subject: [PATCH v17 5/7] aarch64: Add AArch64 Kernel Control Flow Integrity
+ implementation
+Date: Mon,  5 Oct 2026 08:40:34 -0700
+Message-ID: <20261005154039.1464721-5-kees@kernel.org>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261005154028.out.839-kees@kernel.org>
+References: <20261005154028.out.839-kees@kernel.org>
+MIME-Version: 1.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=37399; i=kees@kernel.org;
+ h=from:subject; bh=J7oJJCNuF5+sFyS8ACN0D6opoHaj/MHb2yo95ukMZbk=;
+ b=owGbwMvMwCVmps19z/KJym7G02pJDFmHj3y+X7FvatbOtFUlLCu+H80TU3x6Pd/lhWCymudOa
+ 95Yy8mnOkpZGMS4GGTFFFmC7NzjXDzetoe7z1WEmcPKBDKEgYtTACbSJcHwP02nXbyndFtVk01L
+ 3ctwexul22J3i2+tPlAS9rS3nU//PcP/uPSbhncu/hablLvkySO+r4atZUHHPyT4njG5LXqc4X0
+ PDwA=
+X-Developer-Key: i=kees@kernel.org; a=openpgp;
+ fpr=A5C3F68F229DD60F723E6E138972F4DFDC6DC026
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No,
+ score=-9.9 required=5.0 tests=BAYES_00,DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,LOTS_OF_MONEY,SPF_HELO_NONE,SPF_PASS,TXREP
+ shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
+X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
+List-Id: <gcc-patches.gcc.gnu.org>
+
+Implement AArch64-specific KCFI backend.
+
+- Trap debugging through ESR (Exception Syndrome Register) encoding
+  in BRK instruction immediate values.
+
+- Scratch register allocation using w16/w17 (x16/x17) following
+  AArch64 procedure call standard for intra-procedure-call registers,
+  which already makes x16/x17 available through existing clobbers.
+
+  Note that BTI uses x16/x17 AT the call site, and KCFI uses w16/w17
+  BEFORE the call (for the type hash comparison). These don't conflict
+  because:
+  - KCFI clobbers w16/w17 with hash values.
+  - Then the actual call happens via blr %target_reg (whatever
+    register the target is in).
+  - If SLS hardening is enabled, aarch64_indirect_call_asm will
+    create a thunk that moves target into x16 and does br x16.
+  - By the time the SLS thunk uses x16, KCFI is already done with it.
+
+- Complementary with BTI (which uses a separate pass system to inject
+  landing instructions where needed).
+
+- Does not interfere with SME, which uses attributes not function
+  prototypes for distinguishing functions.
+
+Assembly Code Pattern for AArch64:
+  ldur w16, [target, #-4]       ; Load actual type ID from preamble
+  mov  w17, #type_id_low        ; Load expected type (lower 16 bits)
+  movk w17, #type_id_high, lsl #16  ; Load upper 16 bits if needed
+  cmp  w16, w17                 ; Compare type IDs directly
+  b.eq .Lpass                   ; Branch if types match
+  .Ltrap: brk #esr_value        ; Enhanced trap with register info
+  .Lpass: blr/br target         ; Execute validated indirect transfer
+
+ESR (Exception Syndrome Register) Integration:
+- BRK instruction immediate encoding format:
+  0x8000 | ((TypeIndex & 31) << 5) | (AddrIndex & 31)
+  - TypeIndex indicates which W register contains expected type (W17 = 17)
+  - AddrIndex indicates which X register contains target address (0-30)
+  - Example: brk #33313 (0x8221) = expected type in W17, target address in X1
+
+Build and run tested with Linux kernel ARCH=arm64.
+
+Assisted-by: LLM [tests]
+
+gcc/ChangeLog:
+
+	* config/aarch64/aarch64-protos.h (aarch64_output_kcfi_insn): Declare.
+	* config/aarch64/aarch64.cc (aarch64_expand_call): Wrap CALLs in
+	KCFI, with clobbers.
+	(aarch64_indirect_branch_asm): New function, extract common
+	logic for branch asm, like existing call asm helper.
+	(aarch64_output_kcfi_insn): Emit KCFI assembly.
+	* config/aarch64/aarch64.md: Add KCFI RTL patterns and replace
+	open-coded branch emission with aarch64_indirect_branch_asm.
+	* doc/invoke.texi: Document aarch64 nuances.
+
+gcc/testsuite/ChangeLog:
+
+	* gcc.dg/kcfi/kcfi-aarch64-branch-range.c: New test.
+	* gcc.dg/kcfi/kcfi-aarch64-ilp32.c: New test.
+	* gcc.dg/kcfi/kcfi-aarch64-insn-length-sls.c: New test.
+	* gcc.dg/kcfi/kcfi-aarch64-insn-length.c: New test.
+	* gcc.dg/kcfi/kcfi-adjacency.c: Add aarch64 patterns.
+	* gcc.dg/kcfi/kcfi-basics.c: Add aarch64 patterns.
+	* gcc.dg/kcfi/kcfi-call-sharing.c: Add aarch64 patterns.
+	* gcc.dg/kcfi/kcfi-complex-addressing.c: Add aarch64 patterns.
+	* gcc.dg/kcfi/kcfi-direct-call-shapes.c: Add aarch64 patterns.
+	* gcc.dg/kcfi/kcfi-move-preservation.c: Add aarch64 patterns.
+	* gcc.dg/kcfi/kcfi-no-sanitize-inline.c: Add aarch64 patterns.
+	* gcc.dg/kcfi/kcfi-no-sanitize.c: Add aarch64 patterns.
+	* gcc.dg/kcfi/kcfi-offset-validation.c: Add aarch64 patterns.
+	* gcc.dg/kcfi/kcfi-patchable-entry-only.c: Add aarch64 patterns.
+	* gcc.dg/kcfi/kcfi-patchable-large.c: Add aarch64 patterns.
+	* gcc.dg/kcfi/kcfi-patchable-medium.c: Add aarch64 patterns.
+	* gcc.dg/kcfi/kcfi-patchable-prefix-only.c: Add aarch64 patterns.
+	* gcc.dg/kcfi/kcfi-tail-calls.c: Add aarch64 patterns.
+	* gcc.dg/kcfi/kcfi-trap-section.c: Add aarch64 patterns.
+	* gcc.dg/kcfi/kcfi-trap-encoding.c: New test.
+
+Signed-off-by: Kees Cook <kees@kernel.org>
+---
+ gcc/config/aarch64/aarch64-protos.h           |   3 +
+ gcc/config/aarch64/aarch64.md                 |  66 +++++++++
+ gcc/config/aarch64/aarch64.cc                 | 127 ++++++++++++++++++
+ gcc/doc/invoke.texi                           |  14 ++
+ .../gcc.dg/kcfi/kcfi-aarch64-branch-range.c   |  29 ++++
+ .../gcc.dg/kcfi/kcfi-aarch64-ilp32.c          |   7 +
+ .../kcfi/kcfi-aarch64-insn-length-sls.c       |  32 +++++
+ .../gcc.dg/kcfi/kcfi-aarch64-insn-length.c    |  38 ++++++
+ gcc/testsuite/gcc.dg/kcfi/kcfi-adjacency.c    |  20 +++
+ gcc/testsuite/gcc.dg/kcfi/kcfi-basics.c       |  21 +++
+ gcc/testsuite/gcc.dg/kcfi/kcfi-call-sharing.c |   4 +
+ .../gcc.dg/kcfi/kcfi-complex-addressing.c     |  16 +++
+ .../gcc.dg/kcfi/kcfi-direct-call-shapes.c     |   3 +
+ .../gcc.dg/kcfi/kcfi-move-preservation.c      |  20 +++
+ .../gcc.dg/kcfi/kcfi-no-sanitize-inline.c     |   5 +
+ gcc/testsuite/gcc.dg/kcfi/kcfi-no-sanitize.c  |   1 +
+ .../gcc.dg/kcfi/kcfi-offset-validation.c      |   3 +
+ .../gcc.dg/kcfi/kcfi-patchable-entry-only.c   |  12 ++
+ .../gcc.dg/kcfi/kcfi-patchable-large.c        |  12 ++
+ .../gcc.dg/kcfi/kcfi-patchable-medium.c       |  12 ++
+ .../gcc.dg/kcfi/kcfi-patchable-prefix-only.c  |  12 ++
+ gcc/testsuite/gcc.dg/kcfi/kcfi-tail-calls.c   |  21 +++
+ .../gcc.dg/kcfi/kcfi-trap-encoding.c          |  43 ++++++
+ gcc/testsuite/gcc.dg/kcfi/kcfi-trap-section.c |   4 +
+ 24 files changed, 525 insertions(+)
+ create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-branch-range.c
+ create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-ilp32.c
+ create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-insn-length-sls.c
+ create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-insn-length.c
+ create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-trap-encoding.c
+
+diff --git a/gcc/config/aarch64/aarch64-protos.h b/gcc/config/aarch64/aarch64-protos.h
+index e8ae3d427949..af00040b7abe 100644
+--- a/gcc/config/aarch64/aarch64-protos.h
++++ b/gcc/config/aarch64/aarch64-protos.h
+@@ -1316,4 +1316,7 @@ extern unsigned aarch64_stack_alignment (const_tree exp, unsigned align);
+ extern rtx aarch64_gen_compare_zero_and_branch (rtx_code code, rtx x,
+ 						rtx_code_label *label);
+ 
++/* KCFI support.  */
++extern const char *aarch64_output_kcfi_insn (rtx_insn *insn, rtx *operands);
++
+ #endif /* GCC_AARCH64_PROTOS_H */
+diff --git a/gcc/config/aarch64/aarch64.md b/gcc/config/aarch64/aarch64.md
+index 7c8915ec3890..4d7aaf8f8c6c 100644
+--- a/gcc/config/aarch64/aarch64.md
++++ b/gcc/config/aarch64/aarch64.md
+@@ -1604,6 +1604,20 @@
+   }"
+ )
+ 
++;; KCFI indirect call
++(define_insn "*call_insn"
++  [(kcfi (call (mem:DI (match_operand:DI 0 "aarch64_call_insn_operand" "Ucr"))
++	       (match_operand 1 "" ""))
++	 (match_operand 3 "const_int_operand"))
++   (unspec:DI [(match_operand:DI 2 "const_int_operand")] UNSPEC_CALLEE_ABI)
++   (clobber (reg:DI LR_REGNUM))]
++  "!SIBLING_CALL_P (insn)"
++{
++  return aarch64_output_kcfi_insn (insn, operands);
++}
++  [(set_attr "type" "call")
++   (set_attr "length" "28")])
++
+ (define_insn "*call_insn"
+   [(call (mem:DI (match_operand:DI 0 "aarch64_call_insn_operand"))
+ 	 (match_operand 1 "" ""))
+@@ -1631,6 +1645,22 @@
+   }"
+ )
+ 
++;; KCFI call with return value
++(define_insn "*call_value_insn"
++  [(set (match_operand 0 "" "")
++	(kcfi (call (mem:DI (match_operand:DI 1 "aarch64_call_insn_operand"
++			     "Ucr"))
++		    (match_operand 2 "" ""))
++	      (match_operand 4 "const_int_operand")))
++   (unspec:DI [(match_operand:DI 3 "const_int_operand")] UNSPEC_CALLEE_ABI)
++   (clobber (reg:DI LR_REGNUM))]
++  "!SIBLING_CALL_P (insn)"
++{
++  return aarch64_output_kcfi_insn (insn, &operands[1]);
++}
++  [(set_attr "type" "call")
++   (set_attr "length" "28")])
++
+ (define_insn "*call_value_insn"
+   [(set (match_operand 0 "" "")
+ 	(call (mem:DI (match_operand:DI 1 "aarch64_call_insn_operand"))
+@@ -1671,6 +1701,23 @@
+   }
+ )
+ 
++;; KCFI sibling call
++(define_insn "*sibcall_insn"
++  [(kcfi (call (mem:DI (match_operand:DI 0 "aarch64_call_insn_operand" "Ucs"))
++	       (match_operand 1 ""))
++	 (match_operand 3 "const_int_operand"))
++   (unspec:DI [(match_operand:DI 2 "const_int_operand")] UNSPEC_CALLEE_ABI)
++   (return)]
++  "SIBLING_CALL_P (insn)"
++{
++  return aarch64_output_kcfi_insn (insn, operands);
++}
++  [(set_attr "type" "branch")
++   (set (attr "length")
++	(cond [(match_test "!aarch64_harden_sls_retbr_p ()") (const_int 28)
++	       (match_test "TARGET_SB") (const_int 32)]
++	      (const_int 36)))])
++
+ (define_insn "*sibcall_insn"
+   [(call (mem:DI (match_operand:DI 0 "aarch64_call_insn_operand" "Ucs, Usf"))
+ 	 (match_operand 1 ""))
+@@ -1686,6 +1733,25 @@
+    (set_attr "sls_length" "retbr,none")]
+ )
+ 
++;; KCFI sibling call with return value
++(define_insn "*sibcall_value_insn"
++  [(set (match_operand 0 "")
++	(kcfi (call (mem:DI (match_operand:DI 1 "aarch64_call_insn_operand"
++			     "Ucs"))
++		    (match_operand 2 ""))
++	      (match_operand 4 "const_int_operand")))
++   (unspec:DI [(match_operand:DI 3 "const_int_operand")] UNSPEC_CALLEE_ABI)
++   (return)]
++  "SIBLING_CALL_P (insn)"
++{
++  return aarch64_output_kcfi_insn (insn, &operands[1]);
++}
++  [(set_attr "type" "branch")
++   (set (attr "length")
++	(cond [(match_test "!aarch64_harden_sls_retbr_p ()") (const_int 28)
++	       (match_test "TARGET_SB") (const_int 32)]
++	      (const_int 36)))])
++
+ (define_insn "*sibcall_value_insn"
+   [(set (match_operand 0 "")
+ 	(call (mem:DI
+diff --git a/gcc/config/aarch64/aarch64.cc b/gcc/config/aarch64/aarch64.cc
+index 107271b04045..1a8104e863f3 100644
+--- a/gcc/config/aarch64/aarch64.cc
++++ b/gcc/config/aarch64/aarch64.cc
+@@ -100,6 +100,7 @@
+ #include "ipa-cp.h"
+ #include "ipa-prop.h"
+ #include "ipa-fnsummary.h"
++#include "kcfi.h"
+ #include "hash-map.h"
+ #include "ifcvt.h"
+ #include "aarch64-sched-dispatch.h"
+@@ -12538,6 +12539,16 @@ aarch64_expand_call (rtx result, rtx mem, rtx cookie, bool sibcall)
+ 
+   call = gen_rtx_CALL (VOIDmode, mem, const0_rtx);
+ 
++  /* Only indirect calls need KCFI instrumentation.  */
++  bool is_direct_call = !REG_P (XEXP (mem, 0));
++  rtx kcfi_type_rtx = is_direct_call ? NULL_RTX
++    : kcfi_get_type_id_for_expanding_gimple_call ();
++  if (kcfi_type_rtx)
++    {
++      /* Wrap call in KCFI.  */
++      call = gen_rtx_KCFI (VOIDmode, call, kcfi_type_rtx);
++    }
++
+   if (result != NULL_RTX)
+     call = gen_rtx_SET (result, call);
+ 
+@@ -34967,6 +34978,122 @@ aarch64_libgcc_floating_mode_supported_p
+ #undef TARGET_DOCUMENTATION_NAME
+ #define TARGET_DOCUMENTATION_NAME "AArch64"
+ 
++/* Output the assembly for a KCFI checked call instruction.  INSN is the
++   RTL instruction being processed.  OPERANDS is the array of RTL operands
++   where operands[0] is the call target register, operands[3] is the KCFI
++   type ID constant.  Returns the appropriate call instruction string.  */
++
++const char *
++aarch64_output_kcfi_insn (rtx_insn *insn, rtx *operands)
++{
++  /* Target register is operands[0].  */
++  rtx target_reg = operands[0];
++  gcc_assert (REG_P (target_reg));
++
++  /* Get KCFI type ID from operand[3].  */
++  uint32_t type_id = UINTVAL (operands[3]);
++
++  /* Calculate typeid offset from call target.  */
++  HOST_WIDE_INT offset = -kcfi_get_typeid_offset ();
++
++  /* Get unique label number for this KCFI check.  */
++  int labelno = kcfi_next_labelno ();
++
++  /* Generate custom label names.  */
++  char trap_name[32];
++  char call_name[32];
++  ASM_GENERATE_INTERNAL_LABEL (trap_name, "Lkcfi_trap", labelno);
++  ASM_GENERATE_INTERNAL_LABEL (call_name, "Lkcfi_call", labelno);
++
++  /* Pick scratch registers that do not alias the call target.  The
++     scratch defaults are w16 (actual type) and w17 (expected type), but
++     for an indirect sibling call the target is itself constrained to
++     x16/x17 (TAILCALL_ADDR_REGS).  Loading into a register that aliases
++     the target would clobber it before the branch.  When the target is
++     x16 or x17, keep the expected type in the other of the two and load
++     the actual type into x9: a caller-saved temporary that is dead at
++     the call point.  */
++  unsigned tregno = REGNO (target_reg);
++  unsigned actual_regno, expected_regno;
++  if (tregno == R16_REGNUM || tregno == R17_REGNUM)
++    {
++      expected_regno = (tregno == R16_REGNUM) ? R17_REGNUM : R16_REGNUM;
++      actual_regno = R9_REGNUM;
++    }
++  else
++    {
++      actual_regno = R16_REGNUM;
++      expected_regno = R17_REGNUM;
++    }
++
++  /* The scratch operands are the 32-bit type values, printed with the
++     %w modifier (w-names); target_reg is Pmode and prints as the 64-bit
++     base (x-name) in the load.  */
++  rtx actual_reg = gen_rtx_REG (SImode, actual_regno);
++  rtx expected_reg = gen_rtx_REG (SImode, expected_regno);
++  rtx ops[3];
++
++  /* Load actual type from memory at offset using ldur.  */
++  ops[0] = actual_reg;
++  ops[1] = target_reg;
++  ops[2] = GEN_INT (offset);
++  output_asm_insn ("ldur\t%w0, [%1, #%2]", ops);
++
++  /* Load expected type using mov/movk sequence.  */
++  ops[0] = expected_reg;
++  ops[1] = GEN_INT (type_id & 0xFFFF);
++  output_asm_insn ("mov\t%w0, #%1", ops);
++  ops[1] = GEN_INT ((type_id >> 16) & 0xFFFF);
++  output_asm_insn ("movk\t%w0, #%1, lsl #16", ops);
++
++  /* Compare types.  */
++  ops[0] = actual_reg;
++  ops[1] = expected_reg;
++  output_asm_insn ("cmp\t%w0, %w1", ops);
++
++  /* Output conditional branch to call label.  */
++  fputs ("\tb.eq\t", asm_out_file);
++  assemble_name (asm_out_file, call_name);
++  fputc ('\n', asm_out_file);
++
++  /* Output trap label and BRK instruction.  */
++  ASM_OUTPUT_LABEL (asm_out_file, trap_name);
++
++  /* Calculate and emit BRK with ESR encoding.  The type index must name
++     the register that actually holds the expected type.  */
++  unsigned type_index = expected_regno;
++  unsigned addr_index = REGNO (target_reg) - R0_REGNUM;
++  unsigned esr_value = 0x8000 | ((type_index & 31) << 5) | (addr_index & 31);
++
++  fprintf (asm_out_file, "\tbrk\t#%#x\n", esr_value);
++
++  /* Output call label.  */
++  ASM_OUTPUT_LABEL (asm_out_file, call_name);
++
++  /* Return appropriate call instruction based on SIBLING_CALL_P.  */
++  if (SIBLING_CALL_P (insn))
++    return aarch64_indirect_branch_asm (target_reg);
++  else
++    return aarch64_indirect_call_asm (target_reg);
++}
++
++/* Return true if the target supports KCFI.
++   KCFI is not supported for ILP32 due to pointer size requirements.  */
++
++static bool
++aarch64_kcfi_supported_p (void)
++{
++  if (TARGET_ILP32)
++    {
++      error ("%<-fsanitize=kcfi%> is not supported for %<-mabi=ilp32%>");
++      return false;
++    }
++  return true;
++}
++
++#undef TARGET_KCFI_SUPPORTED
++#define TARGET_KCFI_SUPPORTED aarch64_kcfi_supported_p
++
+ struct gcc_target targetm = TARGET_INITIALIZER;
+ 
+ #include "gt-aarch64.h"
+diff --git a/gcc/doc/invoke.texi b/gcc/doc/invoke.texi
+index da258175b497..ee8b48a68517 100644
+--- a/gcc/doc/invoke.texi
++++ b/gcc/doc/invoke.texi
+@@ -17597,6 +17597,20 @@ header MOVri instruction would become something like this:
+ 
+ @code{movl    $199571451, %ebx	# hash of foo's type = 0xBE537FB}
+ 
++On AArch64, KCFI type identifiers are emitted as a @code{.word ID}
++directive (a 32-bit constant) before the function entry.  AArch64's
++natural 4-byte instruction alignment eliminates the need for additional
++alignment NOPs.  When used with @option{-fpatchable-function-entry}, the
++type identifier is placed before any prefix NOPs.  The runtime check
++uses @code{x16} and @code{x17} as scratch registers.  Type mismatches
++trigger a @code{brk} instruction with an immediate value that encodes
++both the expected type register index and the target address register
++index in the format @code{0x8000 | (type_reg << 5) | addr_reg}.  This
++encoding is captured in the ESR (Exception Syndrome Register) when the
++trap is taken, allowing the kernel to identify both the KCFI violation
++and the involved registers for detailed diagnostics (eliminating the need
++for a separate @code{.kcfi_traps} section as used on x86_64).
++
+ KCFI is intended primarily for kernel code and may not be suitable
+ for user-space applications that rely on techniques incompatible
+ with strict type checking of indirect calls.
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-branch-range.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-branch-range.c
+new file mode 100644
+index 000000000000..52a5866c59a8
+--- /dev/null
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-branch-range.c
+@@ -0,0 +1,29 @@
++/* Test that the AArch64 KCFI call patterns account for the length of the
++   whole check sequence.  If each KCFI call is counted as one 4-byte
++   instruction, the tbz skipping the block below is assumed to be in range
++   (+-32KiB), and the assembler rejects it.  See kcfi-aarch64-insn-length*.c
++   for the sibling call patterns.  */
++/* { dg-do assemble { target aarch64*-*-* } } */
++/* { dg-additional-options "-O2" } */
++
++typedef void (*fn_t) (void);
++extern fn_t tbl[2048];
++
++#define C1(i) tbl[(i)] ();
++#define C4(i) C1(i) C1((i)+1) C1((i)+2) C1((i)+3)
++#define C16(i) C4(i) C4((i)+4) C4((i)+8) C4((i)+12)
++#define C64(i) C16(i) C16((i)+16) C16((i)+32) C16((i)+48)
++#define C256(i) C64(i) C64((i)+64) C64((i)+128) C64((i)+192)
++#define C1024(i) C256(i) C256((i)+256) C256((i)+512) C256((i)+768)
++
++/* About 1280 KCFI calls: roughly 41KiB of code, but only 10KiB if each
++   call is counted as 4 bytes.  */
++void
++calls (unsigned long x)
++{
++  if (x & 1)
++    {
++      C1024 (0)
++      C256 (1024)
++    }
++}
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-ilp32.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-ilp32.c
+new file mode 100644
+index 000000000000..aff560020c7e
+--- /dev/null
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-ilp32.c
+@@ -0,0 +1,7 @@
++/* Test that KCFI is rejected for AArch64 ILP32.  */
++/* { dg-do compile { target aarch64*-*-* } } */
++/* { dg-additional-options "-mabi=ilp32 -Wno-deprecated" } */
++/* { dg-error ".-fsanitize=kcfi. is not supported for .-mabi=ilp32." "" { target *-*-* } 0 } */
++/* { dg-message "sorry, unimplemented: .-fsanitize=kcfi. not supported" "" { target *-*-* } 0 } */
++
++void foo (void) { }
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-insn-length-sls.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-insn-length-sls.c
+new file mode 100644
+index 000000000000..4164efcb5d0e
+--- /dev/null
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-insn-length-sls.c
+@@ -0,0 +1,32 @@
++/* Test the AArch64 KCFI sibling call length with straight-line speculation
++   hardening, which adds a barrier after the br: sb (4 bytes) when SB is
++   available, otherwise dsb sy; isb (8 bytes).  Calls are unaffected.  */
++/* { dg-do compile { target aarch64*-*-* } } */
++/* { dg-additional-options "-O2 -dp -mharden-sls=retbr" } */
++
++typedef void (*vfn_t) (void);
++
++__attribute__ ((target ("arch=armv8-a")))
++void
++sibcall_no_sb (vfn_t f)
++{
++  f ();
++}
++
++__attribute__ ((target ("arch=armv8-a+sb")))
++void
++sibcall_sb (vfn_t f)
++{
++  f ();
++}
++
++int
++call (vfn_t f)
++{
++  f ();
++  return 0;
++}
++
++/* { dg-final { scan-assembler-times {\[c=[0-9]+ l=36\]  \*sibcall_insn\n} 1 } } */
++/* { dg-final { scan-assembler-times {\[c=[0-9]+ l=32\]  \*sibcall_insn\n} 1 } } */
++/* { dg-final { scan-assembler-times {\[c=[0-9]+ l=28\]  \*call_insn\n} 1 } } */
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-insn-length.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-insn-length.c
+new file mode 100644
+index 000000000000..3a0ee389ef8a
+--- /dev/null
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-insn-length.c
+@@ -0,0 +1,38 @@
++/* Test that the AArch64 KCFI call patterns report the length of the whole
++   check sequence (ldur, mov, movk, cmp, b.eq, brk, blr/br: 28 bytes), so
++   that branch shortening sees their true size.  */
++/* { dg-do compile { target aarch64*-*-* } } */
++/* { dg-additional-options "-O2 -dp" } */
++
++typedef void (*vfn_t) (void);
++typedef int (*ifn_t) (void);
++
++void
++call (vfn_t f)
++{
++  f ();
++  f ();
++}
++
++int
++call_value (ifn_t f)
++{
++  return f () + 1;
++}
++
++void
++sibcall (vfn_t f)
++{
++  f ();
++}
++
++int
++sibcall_value (ifn_t f)
++{
++  return f ();
++}
++
++/* { dg-final { scan-assembler-times {\[c=[0-9]+ l=28\]  \*call_insn\n} 1 } } */
++/* { dg-final { scan-assembler-times {\[c=[0-9]+ l=28\]  \*call_value_insn\n} 1 } } */
++/* { dg-final { scan-assembler-times {\[c=[0-9]+ l=28\]  \*sibcall_insn\n} 2 } } */
++/* { dg-final { scan-assembler-times {\[c=[0-9]+ l=28\]  \*sibcall_value_insn\n} 1 } } */
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-adjacency.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-adjacency.c
+index 7c59921e630c..47a33bf6393b 100644
+--- a/gcc/testsuite/gcc.dg/kcfi/kcfi-adjacency.c
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-adjacency.c
+@@ -63,4 +63,24 @@ __attribute__((noinline)) void test_conditional_call(int flag) {
+ ** ...
+ */
+ 
++/*
++** test_complex_args: { target aarch64*-*-* }
++** ...
++** ldur	w[0-9]+, \[(x[0-9]+), #-4\]
++** mov	w[0-9]+, #[0-9]+
++** movk	w[0-9]+, #[0-9]+, lsl #16
++** cmp	w[0-9]+, w[0-9]+
++** b.eq	.Lkcfi_call([0-9]+)
++** .Lkcfi_trap[0-9]+:
++** brk	#0x[0-9a-f]+
++** .Lkcfi_call\2:
++** br	\1
++** ...
++*/
++
++/* The typeid load must not clobber the call target: its destination
++   register must differ from the base (target) register.  "ldur wN, [xN,..."
++   (same register number) means the target was overwritten by the load.  */
++/* { dg-final { scan-assembler-not {ldur\tw([0-9]+), \[x\1,} { target aarch64*-*-* } } } */
++
+ /* { dg-final { check-function-bodies "**" "" "" { target *-*-* } {\.L.*|\.section|\.text} } } */
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-basics.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-basics.c
+index fe0a21d26df9..7f1c45f1fe94 100644
+--- a/gcc/testsuite/gcc.dg/kcfi/kcfi-basics.c
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-basics.c
+@@ -59,6 +59,9 @@ int main() {
+ /* x86_64: Verify type ID in preamble (after NOPs, before function label) */
+ /* { dg-final { scan-assembler {__cfi_regular_function:\n\t+nop\n.*\n\t+movl\t+\$0x[0-9a-f]+, %eax} { target x86_64-*-* } } } */
+ 
++/* AArch64: Verify type ID word in preamble.  */
++/* { dg-final { scan-assembler {__cfi_regular_function:\n\t\.word\t0x[0-9a-f]+} { target aarch64*-*-* } } } */
++
+ /*
+ ** static_caller: { target x86_64-*-* }
+ ** ...
+@@ -76,6 +79,21 @@ int main() {
+ ** ...
+ */
+ 
++/*
++** static_caller: { target aarch64*-*-* }
++** ...
++** ldur	w16, \[(x[0-9]+), #-4\]
++** mov	w17, #[0-9]+
++** movk	w17, #[0-9]+, lsl #16
++** cmp	w16, w17
++** b.eq	.Lkcfi_call([0-9]+)
++** .Lkcfi_trap[0-9]+:
++** brk	#0x[0-9a-f]+
++** .Lkcfi_call\2:
++** blr	\1
++** ...
++*/
++
+ /* { dg-final { check-function-bodies "**" "" "" { target *-*-* } {\.L.*|\.section|\.text} } } */
+ 
+ /* Extern functions should NOT get KCFI preambles.  */
+@@ -93,3 +111,6 @@ int main() {
+ /* External functions that are only called directly should NOT get
+    __kcfi_typeid_ symbols.  */
+ /* { dg-final { scan-assembler-not {__kcfi_typeid_external_func_int} } } */
++
++/* AArch64 should NOT have trap section (use immediate instructions instead).  */
++/* { dg-final { scan-assembler-not {\.kcfi_traps} { target aarch64*-*-* } } } */
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-call-sharing.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-call-sharing.c
+index 05165f0e2851..c402a1678a73 100644
+--- a/gcc/testsuite/gcc.dg/kcfi/kcfi-call-sharing.c
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-call-sharing.c
+@@ -63,14 +63,18 @@ int test_kcfi_check_sharing(struct kobject *kobj, const struct attribute_group *
+ /* Verify we have TWO different KCFI check sequences.  */
+ /* Each check should have different type ID constants.  */
+ /* x86: { dg-final { scan-assembler-times {movl\s+\$-?[0-9]+,\s+%r10d} 2 { target i?86-*-* x86_64-*-* } } } */
++/* AArch64: { dg-final { scan-assembler-times {mov\s+w17, #[0-9]+} 2 { target aarch64*-*-* } } } */
+ 
+ /* Verify the checks use DIFFERENT type IDs (not shared).
+    We should NOT see the same type ID used twice - that would indicate
+    unmerged sharing.  */
+ /* x86: { dg-final { scan-assembler-not {movl\s+\$(-?[0-9]+),\s+%r10d.*movl\s+\$\1,\s+%r10d} { target i?86-*-* x86_64-*-* } } } */
++/* AArch64: { dg-final { scan-assembler-not {mov\s+w17, #([0-9]+).*mov\s+w17, #\1} { target aarch64*-*-* } } } */
+ 
+ /* Verify expected number of traps.  */
+ /* x86: { dg-final { scan-assembler-times {ud2} 2 { target i?86-*-* x86_64-*-* } } } */
++/* AArch64: { dg-final { scan-assembler-times {brk\s+#0x[0-9a-f]+} 2 { target aarch64*-*-* } } } */
+ 
+ /* Verify 2 separate call sites.  */
+ /* x86: { dg-final { scan-assembler-times {jmp\s+\*%[a-z0-9]+} 2 { target i?86-*-* x86_64-*-* } } } */
++/* AArch64: { dg-final { scan-assembler-times {br\tx[0-9]+} 2 { target aarch64*-*-* } } } */
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-complex-addressing.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-complex-addressing.c
+index ed415033c5c9..0b23caa49ebb 100644
+--- a/gcc/testsuite/gcc.dg/kcfi/kcfi-complex-addressing.c
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-complex-addressing.c
+@@ -146,4 +146,20 @@ int main() {
+ ** ...
+ */
+ 
++/* Standard KCFI handling.  */
++/*
++** main: { target aarch64*-*-* }
++** ...
++** ldur	w16, \[(x[0-9]+), #-4\]
++** mov	w17, #[0-9]+
++** movk	w17, #[0-9]+, lsl #16
++** cmp	w16, w17
++** b.eq	.Lkcfi_call([0-9]+)
++** .Lkcfi_trap[0-9]+:
++** brk	#0x[0-9a-f]+
++** .Lkcfi_call\2:
++** blr	\1
++** ...
++*/
++
+ /* { dg-final { check-function-bodies "**" "" "" { target *-*-* } {\.L.*|\.section|\.text} } } */
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-direct-call-shapes.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-direct-call-shapes.c
+index cda9bf6c82b8..6b4698447b7b 100644
+--- a/gcc/testsuite/gcc.dg/kcfi/kcfi-direct-call-shapes.c
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-direct-call-shapes.c
+@@ -27,3 +27,6 @@ void caller(int sel, void (*ip)(int), int x) {
+ /* Per-arch dg-final patterns are added by each arch's KCFI implementation
+    commit; the invariant is "exactly one typeid load = one indirect call".  */
+ /* { dg-final { scan-assembler-times {addl\t-4\(%r[a-z0-9]+\), %r10d} 1 { target x86_64-*-* } } } */
++/* The typeid scratch register avoids the call target, so it is not always
++   w16 (a sibcall target lands in x16/x17, forcing the load into w9).  */
++/* { dg-final { scan-assembler-times {ldur\tw[0-9]+, \[x[0-9]+, #-4\]} 1 { target aarch64*-*-* } } } */
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-move-preservation.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-move-preservation.c
+index 5553ff47174b..ad6130c9d323 100644
+--- a/gcc/testsuite/gcc.dg/kcfi/kcfi-move-preservation.c
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-move-preservation.c
+@@ -57,4 +57,24 @@ int main(void)
+ ** ...
+ */
+ 
++/*
++** indirect_call: { target aarch64*-*-* }
++** ...
++** mov	(x[0-9]+), x0
++** ...
++** ldur	w[0-9]+, \[\1, #-4\]
++** mov	w[0-9]+, #[0-9]+
++** movk	w[0-9]+, #[0-9]+, lsl #16
++** cmp	w[0-9]+, w[0-9]+
++** b.eq	.Lkcfi_call([0-9]+)
++** .Lkcfi_trap[0-9]+:
++** brk	#0x[0-9a-f]+
++** .Lkcfi_call\2:
++** br	\1
++** ...
++*/
++
+ /* { dg-final { check-function-bodies "**" "" "" { target *-*-* } {\.L.*|\.section|\.text} } } */
++
++/* AArch64 should NOT have trap section (use immediate instructions instead).  */
++/* { dg-final { scan-assembler-not {\.kcfi_traps} { target aarch64*-*-* } } } */
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-no-sanitize-inline.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-no-sanitize-inline.c
+index 9ed7e21fe8eb..98591ed9b145 100644
+--- a/gcc/testsuite/gcc.dg/kcfi/kcfi-no-sanitize-inline.c
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-no-sanitize-inline.c
+@@ -75,11 +75,16 @@ int main(void)
+ 
+ /* Verify correct number of KCFI checks: exactly 2 */
+ /* { dg-final { scan-assembler-times {ud2} 2 { target x86_64-*-* } } } */
++/* { dg-final { scan-assembler-times {brk\s+#0x[0-9a-f]+} 2 { target aarch64*-*-* } } } */
+ 
+ /* Positive controls: these should have KCFI checks.  */
+ /* { dg-final { scan-assembler {normal_function:.*ud2.*\.size\s+normal_function} { target x86_64-*-* } } } */
+ /* { dg-final { scan-assembler {wrap_normal_inline:.*ud2.*\.size\s+wrap_normal_inline} { target x86_64-*-* } } } */
++/* { dg-final { scan-assembler {normal_function:.*brk\s+#0x[0-9a-f]+.*\.size\s+normal_function} { target aarch64*-*-* } } } */
++/* { dg-final { scan-assembler {wrap_normal_inline:.*brk\s+#0x[0-9a-f]+.*\.size\s+wrap_normal_inline} { target aarch64*-*-* } } } */
+ 
+ /* Negative controls: these should NOT have KCFI checks.  */
+ /* { dg-final { scan-assembler-not {sensitive_non_inline_function:.*ud2.*\.size\s+sensitive_non_inline_function} { target x86_64-*-* } } } */
+ /* { dg-final { scan-assembler-not {wrap_sensitive_inline:.*ud2.*\.size\s+wrap_sensitive_inline} { target x86_64-*-* } } } */
++/* { dg-final { scan-assembler-not {sensitive_non_inline_function:.*brk\s+#0x[0-9a-f]+.*\.size\s+sensitive_non_inline_function} { target aarch64*-*-* } } } */
++/* { dg-final { scan-assembler-not {wrap_sensitive_inline:.*brk\s+#0x[0-9a-f]+.*\.size\s+wrap_sensitive_inline} { target aarch64*-*-* } } } */
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-no-sanitize.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-no-sanitize.c
+index 95a8e8419e00..af6d86803576 100644
+--- a/gcc/testsuite/gcc.dg/kcfi/kcfi-no-sanitize.c
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-no-sanitize.c
+@@ -34,3 +34,4 @@ int main() {
+    caller_no_checks() should NOT generate KCFI check (no_sanitize).
+    So a total of exactly 1 KCFI check in the entire program.  */
+ /* { dg-final { scan-assembler-times {addl\t-4\(%r[ad]x\), %r1[01]d} 1 { target x86_64-*-* } } } */
++/* { dg-final { scan-assembler-times {ldur\tw16, \[x[0-9]+, #-4\]} 1 { target aarch64-*-* } } } */
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-offset-validation.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-offset-validation.c
+index 97d964feebd3..0ced5c43ae92 100644
+--- a/gcc/testsuite/gcc.dg/kcfi/kcfi-offset-validation.c
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-offset-validation.c
+@@ -27,3 +27,6 @@ int main() {
+ /* x86_64: All call sites should use -4 offset for KCFI type ID loads, even
+    with -falign-functions=16 (we're not using patchable entries here).  */
+ /* { dg-final { scan-assembler {movl\t\$-?[0-9]+, %r10d\n\taddl\t-4\(%r[a-z0-9]+\), %r10d} { target x86_64-*-* } } } */
++
++/* AArch64: All call sites should use -4 offset.  */
++/* { dg-final { scan-assembler {ldur\tw16, \[x[0-9]+, #-4\]} { target aarch64*-*-* } } } */
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-entry-only.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-entry-only.c
+index 379356385a16..7a251cbdee3b 100644
+--- a/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-entry-only.c
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-entry-only.c
+@@ -28,6 +28,11 @@ int main() {
+ ** movl	\$0x[0-9a-f]+, %eax
+ */
+ 
++/*
++** __cfi_test_function: { target aarch64*-*-* }
++** .word	0x[0-9a-f]+
++*/
++
+ /*
+ ** main: { target x86_64-*-* }
+ ** ...
+@@ -35,4 +40,11 @@ int main() {
+ ** ...
+ */
+ 
++/*
++** main: { target aarch64*-*-* }
++** ...
++** ldur	w16, \[x[0-9]+, #-4\]
++** ...
++*/
++
+ /* { dg-final { check-function-bodies "**" "" "" { target *-*-* } {\.word} } } */
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-large.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-large.c
+index 06df3495bb23..3ed5d16c8e91 100644
+--- a/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-large.c
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-large.c
+@@ -17,6 +17,11 @@ int main() {
+ ** movl	\$0x[0-9a-f]+, %eax
+ */
+ 
++/*
++** __cfi_test_function: { target aarch64*-*-* }
++** .word	0x[0-9a-f]+
++*/
++
+ /*
+ ** main: { target x86_64-*-* }
+ ** ...
+@@ -24,4 +29,11 @@ int main() {
+ ** ...
+ */
+ 
++/*
++** main: { target aarch64*-*-* }
++** ...
++** ldur	w16, \[x[0-9]+, #-48\]
++** ...
++*/
++
+ /* { dg-final { check-function-bodies "**" "" "" { target *-*-* } {\.word} } } */
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-medium.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-medium.c
+index ef87b135934b..e354914209e9 100644
+--- a/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-medium.c
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-medium.c
+@@ -24,6 +24,11 @@ int main() {
+ ** movl	\$0x[0-9a-f]+, %eax
+ */
+ 
++/*
++** __cfi_test_function: { target aarch64*-*-* }
++** .word	0x[0-9a-f]+
++*/
++
+ /*
+ ** main: { target x86_64-*-* }
+ ** ...
+@@ -31,4 +36,11 @@ int main() {
+ ** ...
+ */
+ 
++/*
++** main: { target aarch64*-*-* }
++** ...
++** ldur	w16, \[x[0-9]+, #-20\]
++** ...
++*/
++
+ /* { dg-final { check-function-bodies "**" "" "" { target *-*-* } {\.word} } } */
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-prefix-only.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-prefix-only.c
+index 872814aa4171..7a1dc4fa0e07 100644
+--- a/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-prefix-only.c
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-prefix-only.c
+@@ -25,6 +25,11 @@ int main() {
+ ** movl	\$0x[0-9a-f]+, %eax
+ */
+ 
++/*
++** __cfi_test_function: { target aarch64*-*-* }
++** .word	0x[0-9a-f]+
++*/
++
+ /*
+ ** main: { target x86_64-*-* }
+ ** ...
+@@ -32,4 +37,11 @@ int main() {
+ ** ...
+ */
+ 
++/*
++** main: { target aarch64*-*-* }
++** ...
++** ldur	w16, \[x[0-9]+, #-16\]
++** ...
++*/
++
+ /* { dg-final { check-function-bodies "**" "" "" { target *-*-* } {\.word} } } */
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-tail-calls.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-tail-calls.c
+index 04a9eb1fd206..7ac40719504b 100644
+--- a/gcc/testsuite/gcc.dg/kcfi/kcfi-tail-calls.c
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-tail-calls.c
+@@ -78,3 +78,24 @@ int test_non_tail_indirect_call(func_ptr_t handler, int x) {
+ 
+ /* Should have exactly 1 regular call (non-tail call case).  */
+ /* { dg-final { scan-assembler-times {call\t\*%[a-z0-9]+} 1 { target x86_64-*-* } } } */
++
++/* Should have exactly 4 KCFI checks for indirect calls (load type ID from
++   -4 offset + compare).  The actual-type scratch register avoids the call
++   target, so it is w9 for the sibcall targets (x16) and w16 otherwise; the
++   expected type is in the other of w16/w17.  */
++/* { dg-final { scan-assembler-times {ldur\tw[0-9]+, \[x[0-9]+, #-4\]} 4 { target aarch64-*-* } } } */
++/* { dg-final { scan-assembler-times {cmp\tw[0-9]+, w1[67]} 4 { target aarch64-*-* } } } */
++
++/* Should have exactly 4 trap instructions.  */
++/* { dg-final { scan-assembler-times {brk\t#0x[0-9a-f]+} 4 { target aarch64-*-* } } } */
++
++/* Should have exactly 3 protected tail calls (br through register after
++   KCFI check).  */
++/* { dg-final { scan-assembler-times {br\tx[0-9]+} 3 { target aarch64-*-* } } } */
++
++/* Should have exactly 1 regular call (non-tail call case).  */
++/* { dg-final { scan-assembler-times {blr\tx[0-9]+} 1 { target aarch64-*-* } } } */
++
++/* Type ID loading should use mov + movk pattern for 32-bit constants.  */
++/* { dg-final { scan-assembler {mov\tw17, #[0-9]+} { target aarch64-*-* } } } */
++/* { dg-final { scan-assembler {movk\tw17, #[0-9]+, lsl #16} { target aarch64-*-* } } } */
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-trap-encoding.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-trap-encoding.c
+new file mode 100644
+index 000000000000..252e63c85760
+--- /dev/null
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-trap-encoding.c
+@@ -0,0 +1,43 @@
++/* Test AArch64 and ARM32 KCFI trap encoding in BRK/UDF instructions.  */
++/* { dg-do compile { target aarch64*-*-* } } */
++
++void target_function(int x, char y) {
++}
++
++int main() {
++    /* Volatile so the indirect call (and its KCFI check) survive -O2.  */
++    void (*volatile func_ptr)(int, char) = target_function;
++
++    /* This should generate trap with immediate encoding.  */
++    func_ptr(42, 'a');
++
++    return 0;
++}
++
++/* Should have KCFI preamble.  */
++/* { dg-final { scan-assembler "__cfi_target_function:" } } */
++
++/* AArch64 specific: Should have BRK instruction with proper ESR encoding
++   ESR format: 0x8000 | ((type_reg & 31) << 5) | (addr_reg & 31)
++
++   Test the ESR encoding by checking for the expected value.
++   Since we know this test uses x2, we expect
++   ESR = 0x8000 | (17<<5) | 2 = 0x8222 (33314)
++   */
++
++/*
++** main: { target aarch64*-*-* }
++** ...
++** ldur	w16, \[x[0-9]+, #-4\]
++** mov	w17, #[0-9]+
++** movk	w17, #[0-9]+, lsl #16
++** cmp	w16, w17
++** b\.eq	.Lkcfi_call[0-9]+
++** .Lkcfi_trap[0-9]+:
++** brk	#0x8222
++** .Lkcfi_call[0-9]+:
++** blr	x2
++** ...
++*/
++
++/* { dg-final { check-function-bodies "**" "" "" { target *-*-* } {\.L.*} } } */
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-trap-section.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-trap-section.c
+index 55c0829ccd7b..e92873e51321 100644
+--- a/gcc/testsuite/gcc.dg/kcfi/kcfi-trap-section.c
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-trap-section.c
+@@ -18,6 +18,10 @@ int main() {
+ 
+ /* Should have exactly 2 trap labels in code.  */
+ /* { dg-final { scan-assembler-times {\.L[^:]+:\n\s*ud2} 2 { target x86_64-*-* } } } */
++/* { dg-final { scan-assembler-times {\.L[^:]+:\n\s*brk} 2 { target aarch64*-*-* } } } */
+ 
+ /* x86_64 should exactly 2 .kcfi_traps sections.  */
+ /* { dg-final { scan-assembler-times {\.section\t\.kcfi_traps,"ao",@progbits,\.text} 2 { target x86_64-*-* } } } */
++
++/* AArch64 should NOT have .kcfi_traps section.  */
++/* { dg-final { scan-assembler-not {\.section\t+\.kcfi_traps} { target aarch64*-*-* } } } */
+-- 
+2.55.0
+
