@@ -1,49 +1,53 @@
-Return-Path: <SRS0=XJxZ=H3=kernel.org=kees@sourceware.org>
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by sourceware.org (Postfix) with ESMTPS id 84A694BAE7D5
-	for <gcc-patches@gcc.gnu.org>; Mon,  5 Oct 2026 15:40:45 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 84A694BAE7D5
+Return-Path: <SRS0=1WSI=KE=kernel.org=kees@sourceware.org>
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+	by sourceware.org (Postfix) with ESMTPS id 7D0974BA2E0D
+	for <gcc-patches@gcc.gnu.org>; Thu, 17 Dec 2026 06:53:41 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 7D0974BA2E0D
 Authentication-Results: sourceware.org;
  dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=kernel.org
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 84A694BAE7D5
-Authentication-Results: sourceware.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1791214845; cv=none;
-	b=W9GC8rgTLzvSdCTmd2HNLkYDK+/OXACQgzJz5dJqyU3f1Aa48ZK6CHyZmyIv6L6qzqHtTq5Td6fWimWY7UL5SVS4mWWtyxcxfosacFOZMrvZlHPdzuYSrRNg7mpy2PBgSSBRMj6wTa9U3f/46i2wSOfvG2qEw8G52IZe67AiWXQ=
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 7D0974BA2E0D
+Authentication-Results: sourceware.org;
+ arc=none smtp.remote-ip=2600:3c0a:e001:78e:0:1991:8:25
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1797490421; cv=none;
+	b=NWFOTE3ZZSRCQ8hCmJaA6G6EoqE8MEL5hotmxH3qkDpf0sCIxHz0ohJVvdwsSekteXxqH108QmlG/ktCsSxf+pXFXpwNDigIit8AXTCpFmmG1ckAGcVz18BqCRTiSAGQtgfZv2tXfy5aq/4/3Z1cYTlrfC0Gnf6LZB/d8AVTa2c=
 ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1791214845; c=relaxed/simple;
-	bh=J7oJJCNuF5+sFyS8ACN0D6opoHaj/MHb2yo95ukMZbk=;
+	t=1797490421; c=relaxed/simple;
+	bh=m8GzRlFDnnTBwoTDPG4jnTyMdDZEM59PXxNSKeDtUtY=;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
- b=soF/FT34LBUUT7ecPc71vqRg9mdySDJdvh2BRaPsFc0sNm/oLG+AmxDjQEc6p+9pLrGmyUw8Wi9vJu5vgzUjLiBzpZsGRBMb6GjI93n4VabwVm9tG/FiW5Dl+oW6Zpg9WwSEZ4rQrYdJea7FhRi+VUTg9qmInBmeWZHwBX2Mo3k=
+ b=UtjKyEu1tbeyN9o1wu2VhEgHpqR2n5PSPHgfA+d40/hFmb48N7dl3PTh0On+27DV8fqcR6onrSsDE7hbL6uOVb65lOglQ/GRg0Kc2XxlToxYIt+ZlfqCX7vFxUFNYgNmryLIOLz1oTOdlKag6cKHQa1TyYogAFgrtEM1AZ1Juvk=
 ARC-Authentication-Results: i=1; sourceware.org;
  dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=jgruTmON
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 84A694BAE7D5
+ header.s=k20260515 header.b=PYZm4RS1
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 7D0974BA2E0D
 Authentication-Results: sourceware.org;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=jgruTmON
+ header.s=k20260515 header.b=PYZm4RS1
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0A0B84479E;
-	Mon,  5 Oct 2026 15:40:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD8831F0089E;
-	Mon,  5 Oct 2026 15:40:39 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 20152467FA;
+	Thu, 17 Dec 2026 06:53:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01C321F0156C;
+	Thu, 17 Dec 2026 06:53:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1791214839;
-	bh=6GGkX4ugfDlQY4CVxXHHOFOIq4mpsGJ3MQJMM4J74uo=;
+	s=k20260515; t=1797490420;
+	bh=xtdRuzD2qkcGpbJRpPvp4w+tzJ+K20jqKpo3M6fmWxk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jgruTmONnVXCjyzAgta4x02f4Gp1Ii6FqUd0ykKNfypMZYCYeMH3QOp92/Sl+UPUH
-	 OOI0GjWaCZiW0053FwXhUn4Ww3nmcduZqmk01rnOhh+VuVAVkk0Ubr1Zq0Lo24/efu
-	 XgSl7C2LRbI/UZRwEclM67OYcIM6MDq1GSgS0o1iPFPlHE33FN3JYF59n0nIA8rnkF
-	 FOBHS0uh4UqSm//oQjSShl4+wnoR0SPw+DnkBNyTSTW3g8zNMlfOkwzTJQ3+DGWKXz
-	 5x0sgsTZN7CQZcTznld7JKwursqwMcTD42DIwJltV6gWigh5IP2hxnMcuN1gBkUA3Y
-	 0TgQgmMesNo/Q==
+	b=PYZm4RS1aWnBVAyg+ON4IKjmCQw5GQgWvga8wNXxKvKCMVGf6Vcx+QPtG5vUi/sWM
+	 0LM+d30QcpJbP93jSsArLUM27oIp3oK12UwCGNiIYlPo6KZsCtlJp1YW1igLFKLhFz
+	 eX5fvTf2FMZhpFiK0JUI9mJsTI+kqJrP+xNeuvvV47AC0pZ15olQGHVX9wDh2AhHee
+	 xuq7YR7vq0ZVh2r6A52EPWg+CPNeAb+u+qoy/j4mkpyje4M91oznDtyV4aF4XNAxLj
+	 v+jxaV/tJ08BLeCm2NYBxAH2hxp1lcw7lwNJppe+S9nS3qsqFZBypSsTcDEmkVQud4
+	 eBxFY9amsgf4Q==
 From: Kees Cook <kees@kernel.org>
 To: Andrea Pinski <andrew.pinski@oss.qualcomm.com>
 Cc: Kees Cook <kees@kernel.org>,
+	gcc-patches@gcc.gnu.org,
+	linux-hardening@vger.kernel.org,
+	Jeff Law <jeffrey.law@oss.qualcomm.com>,
 	Richard Biener <rguenther@suse.de>,
-	Jeffrey Law <jefflaw@qti.qualcomm.com>,
 	Joseph Myers <josmyers@redhat.com>,
 	Jakub Jelinek <jakub@redhat.com>,
 	Martin Uecker <uecker@tugraz.at>,
@@ -66,29 +70,29 @@ Cc: Kees Cook <kees@kernel.org>,
 	Joao Moreira <joao@overdrivepizza.com>,
 	Nathan Chancellor <nathan@kernel.org>,
 	Bill Wendling <morbo@google.com>,
-	"Osterlund Sebastian" <sebastian.osterlund@intel.com>,
-	"Constable Scott D" <scott.d.constable@intel.com>,
-	gcc-patches@gcc.gnu.org,
-	linux-hardening@vger.kernel.org
-Subject: [PATCH v17 5/7] aarch64: Add AArch64 Kernel Control Flow Integrity
+	Osterlund Sebastian <sebastian.osterlund@intel.com>,
+	Constable Scott D <scott.d.constable@intel.com>,
+	Siddhesh Poyarekar <siddhesh@gotplt.org>,
+	David Malcolm <dmalcolm@redhat.com>
+Subject: [PATCH v18 5/7] aarch64: Add AArch64 Kernel Control Flow Integrity
  implementation
-Date: Mon,  5 Oct 2026 08:40:34 -0700
-Message-ID: <20261005154039.1464721-5-kees@kernel.org>
+Date: Wed, 16 Dec 2026 22:53:35 -0800
+Message-ID: <20261217065339.314033-5-kees@kernel.org>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261005154028.out.839-kees@kernel.org>
-References: <20261005154028.out.839-kees@kernel.org>
+In-Reply-To: <20261217065331.too.717-kees@kernel.org>
+References: <20261217065331.too.717-kees@kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=37399; i=kees@kernel.org;
- h=from:subject; bh=J7oJJCNuF5+sFyS8ACN0D6opoHaj/MHb2yo95ukMZbk=;
- b=owGbwMvMwCVmps19z/KJym7G02pJDFmHj3y+X7FvatbOtFUlLCu+H80TU3x6Pd/lhWCymudOa
- 95Yy8mnOkpZGMS4GGTFFFmC7NzjXDzetoe7z1WEmcPKBDKEgYtTACbSJcHwP02nXbyndFtVk01L
- 3ctwexul22J3i2+tPlAS9rS3nU//PcP/uPSbhncu/hablLvkySO+r4atZUHHPyT4njG5LXqc4X0
- PDwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=37413; i=kees@kernel.org;
+ h=from:subject; bh=m8GzRlFDnnTBwoTDPG4jnTyMdDZEM59PXxNSKeDtUtY=;
+ b=owGbwMvMwCVmps19z/KJym7G02pJDNnKbR+2H/z8JC8si5t15by/N0QKV0hfWuZ5TGy5/7yQ/
+ HpVllbhjlIWBjEuBlkxRZYgO/c4F4+37eHucxVh5rAygQxh4OIUgIlcesTI8Hhna4V/kogjZw2X
+ yFLjBRf33MoMFFRQsWX1vnoqeueOIob/zpt1xfo33Dpk2lV09JTnkTibtqr+Dcw+u307W/dGL/3
+ GDgA=
 X-Developer-Key: i=kees@kernel.org; a=openpgp;
  fpr=A5C3F68F229DD60F723E6E138972F4DFDC6DC026
 Content-Transfer-Encoding: 8bit
 X-Spam-Status: No,
- score=-9.9 required=5.0 tests=BAYES_00,DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,LOTS_OF_MONEY,SPF_HELO_NONE,SPF_PASS,TXREP
+ score=-10.3 required=5.0 tests=BAYES_00,DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,LOTS_OF_MONEY,SPF_HELO_NONE,SPF_PASS,TXREP
  shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <gcc-patches.gcc.gnu.org>
@@ -207,10 +211,10 @@ Signed-off-by: Kees Cook <kees@kernel.org>
  create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-trap-encoding.c
 
 diff --git a/gcc/config/aarch64/aarch64-protos.h b/gcc/config/aarch64/aarch64-protos.h
-index e8ae3d427949..af00040b7abe 100644
+index ffafb7e80c51..7172edb6461d 100644
 --- a/gcc/config/aarch64/aarch64-protos.h
 +++ b/gcc/config/aarch64/aarch64-protos.h
-@@ -1316,4 +1316,7 @@ extern unsigned aarch64_stack_alignment (const_tree exp, unsigned align);
+@@ -1358,4 +1358,7 @@ extern unsigned aarch64_stack_alignment (const_tree exp, unsigned align);
  extern rtx aarch64_gen_compare_zero_and_branch (rtx_code code, rtx x,
  						rtx_code_label *label);
  
@@ -219,10 +223,10 @@ index e8ae3d427949..af00040b7abe 100644
 +
  #endif /* GCC_AARCH64_PROTOS_H */
 diff --git a/gcc/config/aarch64/aarch64.md b/gcc/config/aarch64/aarch64.md
-index 7c8915ec3890..4d7aaf8f8c6c 100644
+index 4a3b80aa0069..1bdda60f916d 100644
 --- a/gcc/config/aarch64/aarch64.md
 +++ b/gcc/config/aarch64/aarch64.md
-@@ -1604,6 +1604,20 @@
+@@ -1572,6 +1572,20 @@
    }"
  )
  
@@ -243,7 +247,7 @@ index 7c8915ec3890..4d7aaf8f8c6c 100644
  (define_insn "*call_insn"
    [(call (mem:DI (match_operand:DI 0 "aarch64_call_insn_operand"))
  	 (match_operand 1 "" ""))
-@@ -1631,6 +1645,22 @@
+@@ -1599,6 +1613,22 @@
    }"
  )
  
@@ -266,7 +270,7 @@ index 7c8915ec3890..4d7aaf8f8c6c 100644
  (define_insn "*call_value_insn"
    [(set (match_operand 0 "" "")
  	(call (mem:DI (match_operand:DI 1 "aarch64_call_insn_operand"))
-@@ -1671,6 +1701,23 @@
+@@ -1639,6 +1669,23 @@
    }
  )
  
@@ -290,7 +294,7 @@ index 7c8915ec3890..4d7aaf8f8c6c 100644
  (define_insn "*sibcall_insn"
    [(call (mem:DI (match_operand:DI 0 "aarch64_call_insn_operand" "Ucs, Usf"))
  	 (match_operand 1 ""))
-@@ -1686,6 +1733,25 @@
+@@ -1654,6 +1701,25 @@
     (set_attr "sls_length" "retbr,none")]
  )
  
@@ -317,10 +321,10 @@ index 7c8915ec3890..4d7aaf8f8c6c 100644
    [(set (match_operand 0 "")
  	(call (mem:DI
 diff --git a/gcc/config/aarch64/aarch64.cc b/gcc/config/aarch64/aarch64.cc
-index 107271b04045..1a8104e863f3 100644
+index 0401fffd4618..0ea81a79aff8 100644
 --- a/gcc/config/aarch64/aarch64.cc
 +++ b/gcc/config/aarch64/aarch64.cc
-@@ -100,6 +100,7 @@
+@@ -101,6 +101,7 @@
  #include "ipa-cp.h"
  #include "ipa-prop.h"
  #include "ipa-fnsummary.h"
@@ -328,7 +332,7 @@ index 107271b04045..1a8104e863f3 100644
  #include "hash-map.h"
  #include "ifcvt.h"
  #include "aarch64-sched-dispatch.h"
-@@ -12538,6 +12539,16 @@ aarch64_expand_call (rtx result, rtx mem, rtx cookie, bool sibcall)
+@@ -12960,6 +12961,16 @@ aarch64_expand_call (rtx result, rtx mem, rtx cookie, bool sibcall)
  
    call = gen_rtx_CALL (VOIDmode, mem, const0_rtx);
  
@@ -345,7 +349,7 @@ index 107271b04045..1a8104e863f3 100644
    if (result != NULL_RTX)
      call = gen_rtx_SET (result, call);
  
-@@ -34967,6 +34978,122 @@ aarch64_libgcc_floating_mode_supported_p
+@@ -36589,6 +36600,122 @@ aarch64_libgcc_floating_mode_supported_p
  #undef TARGET_DOCUMENTATION_NAME
  #define TARGET_DOCUMENTATION_NAME "AArch64"
  
@@ -362,7 +366,7 @@ index 107271b04045..1a8104e863f3 100644
 +  gcc_assert (REG_P (target_reg));
 +
 +  /* Get KCFI type ID from operand[3].  */
-+  uint32_t type_id = UINTVAL (operands[3]);
++  unsigned HOST_WIDE_INT type_id = UINTVAL (operands[3]);
 +
 +  /* Calculate typeid offset from call target.  */
 +  HOST_WIDE_INT offset = -kcfi_get_typeid_offset ();
@@ -469,10 +473,10 @@ index 107271b04045..1a8104e863f3 100644
  
  #include "gt-aarch64.h"
 diff --git a/gcc/doc/invoke.texi b/gcc/doc/invoke.texi
-index da258175b497..ee8b48a68517 100644
+index c4036fb77c58..5a7d9abdeb0a 100644
 --- a/gcc/doc/invoke.texi
 +++ b/gcc/doc/invoke.texi
-@@ -17597,6 +17597,20 @@ header MOVri instruction would become something like this:
+@@ -17668,6 +17668,20 @@ header MOVri instruction would become something like this:
  
  @code{movl    $199571451, %ebx	# hash of foo's type = 0xBE537FB}
  

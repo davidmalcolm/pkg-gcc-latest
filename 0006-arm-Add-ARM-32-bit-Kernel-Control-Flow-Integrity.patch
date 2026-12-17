@@ -1,51 +1,53 @@
-Return-Path: <SRS0=XJxZ=H3=kernel.org=kees@sourceware.org>
+Return-Path: <SRS0=1WSI=KE=kernel.org=kees@sourceware.org>
 Received: from sea.source.kernel.org (sea.source.kernel.org
  [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
-	by sourceware.org (Postfix) with ESMTPS id 86C8D4BAE7D9
-	for <gcc-patches@gcc.gnu.org>; Mon,  5 Oct 2026 15:40:45 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 86C8D4BAE7D9
+	by sourceware.org (Postfix) with ESMTPS id D1B034BA2E1C
+	for <gcc-patches@gcc.gnu.org>; Thu, 17 Dec 2026 06:53:44 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org D1B034BA2E1C
 Authentication-Results: sourceware.org;
  dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=kernel.org
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 86C8D4BAE7D9
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org D1B034BA2E1C
 Authentication-Results: sourceware.org;
  arc=none smtp.remote-ip=2600:3c0a:e001:78e:0:1991:8:25
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1791214845; cv=none;
-	b=c8hL3DndTw2iomvx2/pjuIzQKjYKw59UsF5NqFu5sgv0mlGffLzvK7eMIRiHHpyzbhFxFpjnMFAWWF/Re5+gtCCt/yFCdEfMnu1WijqUEa8WHkbQIrwG/bqbsRD1vVFKCI82+/qMJMiy1z/wfV0lzg0SqyphI+yJpfhcLa8IDDg=
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1797490425; cv=none;
+	b=vavtYYrSNqVgQqUNMjIQqch6JvufXNtfgjc2563KisAB336rQSUUl2zV+qLO4rJbMOP1lmCWAAh1apunuW0EIKVFCDDFodEyLF1xdiwxvnj2FJgmrpqfyZKwTdY9wleAg2kvh0gtL9O2G+RhCgsU+ZfG8Zdi15Gi8Xy3t3wm7GI=
 ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1791214845; c=relaxed/simple;
-	bh=AH2f9dFbPMQXQWUO0x6i5UEwxdwwsQd7oQBEXjJz/qU=;
+	t=1797490425; c=relaxed/simple;
+	bh=1nHngRCyZoHTqCzka9wV4clciXYxE6itWHd/Tk6y8ds=;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
- b=GBKit+XIYYcL9rp1gZrFd3dWsJqHUR0TIbhNmQpJAHnbTGsmmAV5N18o02+R1PcoQCnGE1mOu+bebvscdglVudzAHOJSzHQ4mS1tFTkHT0YvOTndEck1ZdNYGJY6EjqSIFlC4xwZwss3go7u5M+prAenfkREYfi6ubOPXgmtZjQ=
+ b=C+u/LOCbRwbN0W8DjqJ5YGjQA7nkOk6q5tucmIvN5gfKKRGOB3XP5YT0A7S7fyT61FReoqZYzu7o1i3fmWGNZP+wsUFm2v2dLJwLCQHpgZoS5c1WLEWU2iEmvwJ6ZZGFIp0CilYLDrbOqZql96NcGiuhygnQ3Jc61gSOaHvM0co=
 ARC-Authentication-Results: i=1; sourceware.org;
  dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=UoAREvQr
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 86C8D4BAE7D9
+ header.s=k20260515 header.b=Ddf0tUBj
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org D1B034BA2E1C
 Authentication-Results: sourceware.org;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=UoAREvQr
+ header.s=k20260515 header.b=Ddf0tUBj
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 12D2A447B0;
-	Mon,  5 Oct 2026 15:40:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8C321F0089B;
-	Mon,  5 Oct 2026 15:40:39 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 268E34680F;
+	Thu, 17 Dec 2026 06:53:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04A6B1F0156D;
+	Thu, 17 Dec 2026 06:53:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1791214840;
-	bh=+3NKSqQ4Vg9H3MidO73mEyEjLOZGZWtrENbdcd+VBOI=;
+	s=k20260515; t=1797490420;
+	bh=aZabgDcKZfwBXe2dMlrePxVzhBV+Vpuhd0hkmUrvz8c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UoAREvQry06a0Q6695//M4GB4jd+BEAFseKDDlVrODIjVXeUivYAQhvG5Shqz8PlE
-	 tgJO0r1uXX8AvCyvXpWl8ndd0TsdjR6Il0U/HcWyjBnjpvJ6jpmS2cSCwYMwbkRrcU
-	 Ro1n/05n0GDzS/ZfmOKgBQOPO9NhwKli9i/LtTJdKjekDT5Yb7TGIQNzOiRZz//q1E
-	 jHnT3OFQ33zhVZx+SfgEmpaZ3R59MSqCml1i0dj1xVQkEw++i+SWka3W6skSG6KPXB
-	 IltJpy2YWsIbEsniw6N1A+pFuMHM8AZMwtjt1XRL+za5K+tHi7xkGwHjbSM4M6VfeT
-	 O6LFtYBNtHyMg==
+	b=Ddf0tUBjLaprkej8F+V2A25/IKI2XQCLE38LyPw2ogEihZOLwdD9JsF/MRcG7zweN
+	 UvMK6rWOe03ertXOBH49cA1Ib+ok9nqaDZU5fgTBfPYW/YNu6LMOISrT5Xv5Tky6Ht
+	 EoQ+KMVsvFg4ryY/PrWTMrnJHekpIbtDYQhpcMKm/C2m1O0aEtSBUMb/IW20Gkf3r6
+	 q4jy7b8lPTMU9yrp6nj8jHHX66W3gtiaVuEytMUxyP0wTj37VjvBluX33zCMZ7fQNl
+	 iTwgY2iW4o6YkHpu6QOyuDWO2NXIMZMa8kLANZaFgy5iFRkT2TgOIcONVv8Q8SfZ7j
+	 P15g3dJ8Ef6aQ==
 From: Kees Cook <kees@kernel.org>
 To: Andrea Pinski <andrew.pinski@oss.qualcomm.com>
 Cc: Kees Cook <kees@kernel.org>,
+	gcc-patches@gcc.gnu.org,
+	linux-hardening@vger.kernel.org,
+	Jeff Law <jeffrey.law@oss.qualcomm.com>,
 	Richard Biener <rguenther@suse.de>,
-	Jeffrey Law <jefflaw@qti.qualcomm.com>,
 	Joseph Myers <josmyers@redhat.com>,
 	Jakub Jelinek <jakub@redhat.com>,
 	Martin Uecker <uecker@tugraz.at>,
@@ -68,29 +70,29 @@ Cc: Kees Cook <kees@kernel.org>,
 	Joao Moreira <joao@overdrivepizza.com>,
 	Nathan Chancellor <nathan@kernel.org>,
 	Bill Wendling <morbo@google.com>,
-	"Osterlund Sebastian" <sebastian.osterlund@intel.com>,
-	"Constable Scott D" <scott.d.constable@intel.com>,
-	gcc-patches@gcc.gnu.org,
-	linux-hardening@vger.kernel.org
-Subject: [PATCH v17 6/7] arm: Add ARM 32-bit Kernel Control Flow Integrity
+	Osterlund Sebastian <sebastian.osterlund@intel.com>,
+	Constable Scott D <scott.d.constable@intel.com>,
+	Siddhesh Poyarekar <siddhesh@gotplt.org>,
+	David Malcolm <dmalcolm@redhat.com>
+Subject: [PATCH v18 6/7] arm: Add ARM 32-bit Kernel Control Flow Integrity
  implementation
-Date: Mon,  5 Oct 2026 08:40:35 -0700
-Message-ID: <20261005154039.1464721-6-kees@kernel.org>
+Date: Wed, 16 Dec 2026 22:53:36 -0800
+Message-ID: <20261217065339.314033-6-kees@kernel.org>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261005154028.out.839-kees@kernel.org>
-References: <20261005154028.out.839-kees@kernel.org>
+In-Reply-To: <20261217065331.too.717-kees@kernel.org>
+References: <20261217065331.too.717-kees@kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=48543; i=kees@kernel.org;
- h=from:subject; bh=AH2f9dFbPMQXQWUO0x6i5UEwxdwwsQd7oQBEXjJz/qU=;
- b=owGbwMvMwCVmps19z/KJym7G02pJDFmHj3z+tpOl+v/UJY/aEljPl8n1zJovYn1o27VCsX1b1
- ioq96/l6ChlYRDjYpAVU2QJsnOPc/F42x7uPlcRZg4rE8gQBi5OAZiIERvDf49rP9wUVor1bnHn
- 0X/nMr12zZqQR9/7bz8xn9XIKahtHcLIsNO27JFl3NUpHGdNZk/z1DAP/J6WEuEVs1w7P2z9g2I
- BVgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=49496; i=kees@kernel.org;
+ h=from:subject; bh=1nHngRCyZoHTqCzka9wV4clciXYxE6itWHd/Tk6y8ds=;
+ b=owGbwMvMwCVmps19z/KJym7G02pJDNnKbR+2Gt9O3ylT/6ZjfrrrAVulV3+0hbtu9fceXJig9
+ CbmpLx6RykLgxgXg6yYIkuQnXuci8fb9nD3uYowc1iZQIYwcHEKwEQ+eDMy7FQSNfl+5lKCjlKf
+ 6f8DB93nn3Fm2rtHLP9v4wvJqje77zH8r21Sz3B+s/znVRH+tb7CRsGpybMeXb5zdNG6WF6P1E5
+ zJgA=
 X-Developer-Key: i=kees@kernel.org; a=openpgp;
  fpr=A5C3F68F229DD60F723E6E138972F4DFDC6DC026
 Content-Transfer-Encoding: 8bit
 X-Spam-Status: No,
- score=-10.9 required=5.0 tests=BAYES_00,DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,PROLO_LEO1,SPF_HELO_NONE,SPF_PASS,TXREP
+ score=-11.4 required=5.0 tests=BAYES_00,DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,SPF_HELO_NONE,SPF_PASS,TXREP
  shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <gcc-patches.gcc.gnu.org>
@@ -161,17 +163,19 @@ gcc/testsuite/ChangeLog:
 	* gcc.dg/kcfi/kcfi-arm-fixed-ip.c: New test.
 	* gcc.dg/kcfi/kcfi-arm-fixed-r12.c: New test.
 	* gcc.dg/kcfi/kcfi-arm-sibcall-r3.c: New test.
+	* gcc.dg/kcfi/kcfi-arm-thumb-preamble-align.c: New test.
 
 Signed-off-by: Kees Cook <kees@kernel.org>
 ---
  gcc/config/arm/arm-protos.h                   |   4 +
  gcc/config/arm/arm.md                         |  62 +++++
- gcc/config/arm/arm.cc                         | 217 +++++++++++++++++-
+ gcc/config/arm/arm.cc                         | 215 +++++++++++++++++-
  gcc/doc/invoke.texi                           |  27 ++-
- gcc/testsuite/gcc.dg/kcfi/kcfi-adjacency.c    |  38 +++
+ gcc/testsuite/gcc.dg/kcfi/kcfi-adjacency.c    |  38 ++++
  gcc/testsuite/gcc.dg/kcfi/kcfi-arm-fixed-ip.c |  15 ++
  .../gcc.dg/kcfi/kcfi-arm-fixed-r12.c          |  15 ++
  .../gcc.dg/kcfi/kcfi-arm-sibcall-r3.c         |  50 ++++
+ .../kcfi/kcfi-arm-thumb-preamble-align.c      |  11 +
  gcc/testsuite/gcc.dg/kcfi/kcfi-basics.c       |  42 +++-
  gcc/testsuite/gcc.dg/kcfi/kcfi-call-sharing.c |  17 +-
  .../gcc.dg/kcfi/kcfi-complex-addressing.c     |  22 ++
@@ -187,13 +191,14 @@ Signed-off-by: Kees Cook <kees@kernel.org>
  gcc/testsuite/gcc.dg/kcfi/kcfi-tail-calls.c   |  20 ++
  .../gcc.dg/kcfi/kcfi-trap-encoding.c          |  48 +++-
  gcc/testsuite/gcc.dg/kcfi/kcfi-trap-section.c |   5 +-
- 23 files changed, 659 insertions(+), 26 deletions(-)
+ 24 files changed, 669 insertions(+), 25 deletions(-)
  create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-arm-fixed-ip.c
  create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-arm-fixed-r12.c
  create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-arm-sibcall-r3.c
+ create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-arm-thumb-preamble-align.c
 
 diff --git a/gcc/config/arm/arm-protos.h b/gcc/config/arm/arm-protos.h
-index b607cdb3fcc0..295647a0efeb 100644
+index b33cc06c7494..87466b9a23c0 100644
 --- a/gcc/config/arm/arm-protos.h
 +++ b/gcc/config/arm/arm-protos.h
 @@ -608,6 +608,10 @@ void arm_initialize_isa (sbitmap, const enum isa_feature *);
@@ -208,10 +213,10 @@ index b607cdb3fcc0..295647a0efeb 100644
  
  opt_machine_mode arm_mve_data_mode (scalar_mode, poly_uint64);
 diff --git a/gcc/config/arm/arm.md b/gcc/config/arm/arm.md
-index febff17df0bf..a8cdb76f3ade 100644
+index 7536e3403159..f1ee78346a0a 100644
 --- a/gcc/config/arm/arm.md
 +++ b/gcc/config/arm/arm.md
-@@ -8635,6 +8635,7 @@
+@@ -8642,6 +8642,7 @@
      else
        {
  	pat = gen_call_internal (operands[0], operands[1], operands[2]);
@@ -219,7 +224,7 @@ index febff17df0bf..a8cdb76f3ade 100644
  	arm_emit_call_insn (pat, XEXP (operands[0], 0), false);
        }
  
-@@ -8693,6 +8694,20 @@
+@@ -8700,6 +8701,20 @@
    }
  )
  
@@ -240,7 +245,7 @@ index febff17df0bf..a8cdb76f3ade 100644
  (define_insn "*call_reg_armv5"
    [(call (mem:SI (match_operand:SI 0 "s_register_operand" "r"))
           (match_operand 1 "" ""))
-@@ -8759,6 +8774,7 @@
+@@ -8766,6 +8781,7 @@
        {
  	pat = gen_call_value_internal (operands[0], operands[1],
  				       operands[2], operands[3]);
@@ -248,7 +253,7 @@ index febff17df0bf..a8cdb76f3ade 100644
  	arm_emit_call_insn (pat, XEXP (operands[1], 0), false);
        }
  
-@@ -8805,6 +8821,21 @@
+@@ -8812,6 +8828,21 @@
        }
    }")
  
@@ -270,7 +275,7 @@ index febff17df0bf..a8cdb76f3ade 100644
  (define_insn "*call_value_reg_armv5"
    [(set (match_operand 0 "" "")
          (call (mem:SI (match_operand:SI 1 "s_register_operand" "r"))
-@@ -8907,6 +8938,7 @@
+@@ -8914,6 +8945,7 @@
        operands[2] = const0_rtx;
  
      pat = gen_sibcall_internal (operands[0], operands[1], operands[2]);
@@ -278,7 +283,7 @@ index febff17df0bf..a8cdb76f3ade 100644
      arm_emit_call_insn (pat, operands[0], true);
      DONE;
    }"
-@@ -8941,11 +8973,26 @@
+@@ -8948,11 +8980,26 @@
  
      pat = gen_sibcall_value_internal (operands[0], operands[1],
                                        operands[2], operands[3]);
@@ -305,7 +310,7 @@ index febff17df0bf..a8cdb76f3ade 100644
  (define_insn "*sibcall_insn"
   [(call (mem:SI (match_operand:SI 0 "call_insn_operand" "Cs, US"))
  	(match_operand 1 "" ""))
-@@ -8966,6 +9013,21 @@
+@@ -8973,6 +9020,21 @@
    [(set_attr "type" "call")]
  )
  
@@ -328,24 +333,21 @@ index febff17df0bf..a8cdb76f3ade 100644
   [(set (match_operand 0 "" "")
         (call (mem:SI (match_operand:SI 1 "call_insn_operand" "Cs,US"))
 diff --git a/gcc/config/arm/arm.cc b/gcc/config/arm/arm.cc
-index 33b64995442f..6203459f3bc9 100644
+index 348805280c47..0c4fcabb2b2d 100644
 --- a/gcc/config/arm/arm.cc
 +++ b/gcc/config/arm/arm.cc
-@@ -77,6 +77,8 @@
- #include "aarch-common-protos.h"
+@@ -78,6 +78,8 @@
  #include "machmode.h"
  #include "arm-builtins.h"
+ #include "minipool.h"
 +#include "kcfi.h"
 +#include "flags.h"
  
  /* This file should be included last.  */
  #include "target-def.h"
-@@ -23171,17 +23173,19 @@ thumb_force_lr_save (void)
-    we do have an indirect tailcall happening in this
-    particular case.  */
+@@ -21997,15 +21999,17 @@ thumb_force_lr_save (void)
  static bool
--is_indirect_tailcall_p (rtx call)
-+is_indirect_tailcall_p (rtx_insn *call)
+ is_indirect_tailcall_p (rtx_insn *call)
  {
 -  rtx pat = PATTERN (call);
 -
@@ -369,7 +371,7 @@ index 33b64995442f..6203459f3bc9 100644
  }
  
  /* Return true if r3 is used by any of the tail call insns in the
-@@ -36107,6 +36111,201 @@ arm_mode_base_reg_class (machine_mode mode)
+@@ -34950,6 +34954,201 @@ arm_mode_base_reg_class (machine_mode mode)
    return MODE_BASE_REG_REG_CLASS (mode);
  }
  
@@ -434,7 +436,7 @@ index 33b64995442f..6203459f3bc9 100644
 +arm_output_kcfi_insn (rtx_insn *insn, rtx *operands)
 +{
 +  /* KCFI type id.  */
-+  uint32_t type_id = UINTVAL (operands[2]);
++  unsigned HOST_WIDE_INT type_id = UINTVAL (operands[2]);
 +
 +  /* Calculate typeid offset from call target.  */
 +  HOST_WIDE_INT offset = -kcfi_get_typeid_offset ();
@@ -572,10 +574,10 @@ index 33b64995442f..6203459f3bc9 100644
  #define TARGET_DOCUMENTATION_NAME "ARM"
  
 diff --git a/gcc/doc/invoke.texi b/gcc/doc/invoke.texi
-index ee8b48a68517..f0b1314d1731 100644
+index 5a7d9abdeb0a..c057c7f3a3a8 100644
 --- a/gcc/doc/invoke.texi
 +++ b/gcc/doc/invoke.texi
-@@ -17611,6 +17611,26 @@ trap is taken, allowing the kernel to identify both the KCFI violation
+@@ -17682,6 +17682,26 @@ trap is taken, allowing the kernel to identify both the KCFI violation
  and the involved registers for detailed diagnostics (eliminating the need
  for a separate @code{.kcfi_traps} section as used on x86_64).
  
@@ -602,7 +604,7 @@ index ee8b48a68517..f0b1314d1731 100644
  KCFI is intended primarily for kernel code and may not be suitable
  for user-space applications that rely on techniques incompatible
  with strict type checking of indirect calls.
-@@ -17625,7 +17645,12 @@ For the same reason, the location of the type identifier relative to a
+@@ -17696,7 +17716,12 @@ For the same reason, the location of the type identifier relative to a
  function entry point is part of a whole-program ABI: a call site computes
  that offset from its own translation unit's settings, so every translation
  unit that may be reached through an instrumented indirect call must agree on
@@ -761,6 +763,23 @@ index 000000000000..dd1833d7b37b
 +   the body; doing so would clobber the target across the epilogue.  */
 +/* { dg-final { scan-assembler-not {push\t.r3,} } } */
 +/* { dg-final { scan-assembler-not {pop\t.r3,} } } */
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-arm-thumb-preamble-align.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-arm-thumb-preamble-align.c
+new file mode 100644
+index 000000000000..86cee81b55b7
+--- /dev/null
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-arm-thumb-preamble-align.c
+@@ -0,0 +1,11 @@
++/* Test that the KCFI preamble is aligned to 4 bytes so the type ID load
++   isn't misaligned, though Thumb functions only need 2 and -Os doesn't
++   align them further.  */
++/* { dg-do compile { target arm*-*-* } } */
++/* { dg-require-effective-target arm_arch_v7a_ok } */
++/* { dg-add-options arm_arch_v7a } */
++/* { dg-additional-options "-Os -mthumb" } */
++
++void test_function (void) {}
++
++/* { dg-final { scan-assembler {\t\.align\t2\n\t\.global\ttest_function\n\t\.global\t__cfi_test_function\n\t\.type\t__cfi_test_function, %function\n__cfi_test_function:\n} } } */
 diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-basics.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-basics.c
 index 7f1c45f1fe94..a917e1c70089 100644
 --- a/gcc/testsuite/gcc.dg/kcfi/kcfi-basics.c

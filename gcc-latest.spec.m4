@@ -136,7 +136,14 @@ done
 
 
 %changelog
-* Tue Dec 15 2026 David Malcolm <dmalcolm@redhat.com> - VERSION-PKGREL.SNAPINFO
+* Thu Dec 17 2026 David Malcolm <dmalcolm@redhat.com> - VERSION-PKGREL.SNAPINFO
+- Update to Kees Cook's kCFI v18 patch series (PR107048), posted to
+  gcc-patches on 2026-12-17:
+  https://inbox.sourceware.org/gcc-patches/20261217065331.too.717-kees@kernel.org/
+- Snapshot from upstream git r17-7704-g7d5456d9a11e78 (trunk as of
+  2026-12-17, which the v18 series applies cleanly to).
+
+* Tue Dec 15 2026 David Malcolm <dmalcolm@redhat.com> - 17.0.0-1.kcfi_v17.r17_4907_gce4b6019b8758b
 - Add Kees Cook's kCFI v17 patch series (PR107048), posted to gcc-patches
   on 2026-10-05: https://lwn.net/ml/all/20261005154028.out.839-kees@kernel.org/
 - Snapshot from upstream git r17-4907-gce4b6019b8758b (trunk as of 2026-10-05,

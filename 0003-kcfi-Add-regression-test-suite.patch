@@ -1,51 +1,53 @@
-Return-Path: <SRS0=XJxZ=H3=kernel.org=kees@sourceware.org>
+Return-Path: <SRS0=1WSI=KE=kernel.org=kees@sourceware.org>
 Received: from sea.source.kernel.org (sea.source.kernel.org
  [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
-	by sourceware.org (Postfix) with ESMTPS id 024494BAE7CF
-	for <gcc-patches@gcc.gnu.org>; Mon,  5 Oct 2026 15:40:41 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 024494BAE7CF
+	by sourceware.org (Postfix) with ESMTPS id 024684BA2E09
+	for <gcc-patches@gcc.gnu.org>; Thu, 17 Dec 2026 06:53:40 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 024684BA2E09
 Authentication-Results: sourceware.org;
  dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=kernel.org
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 024494BAE7CF
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 024684BA2E09
 Authentication-Results: sourceware.org;
  arc=none smtp.remote-ip=2600:3c0a:e001:78e:0:1991:8:25
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1791214841; cv=none;
-	b=jZIX39NXvTVUxT3zPHKI5kQoAgx5/lrEaicP2oEQLl513QdItOXwZz1NiU0BPxTbi+zqQk85vOOUSPEnCB4O4eYQZkt9g0DiBe5WLa5+aJ/7wmQ8reBiLsqxL7QwuwY+MhtXzKaYPfYV7iwacr7sa2baYa9JJa+qeX/xfOCco+0=
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1797490421; cv=none;
+	b=rTptSNGqnZxiXFYn8B4O3X79m8Bundc7Zz0I3jMZ0VJy9w1BtY7rqjquMAewIesQIpfMxJwXxT85NLACmWrpfQFSJ5K0JXjEvESXXxm4pcluc+7UBs8tW1mC0oh4Lw6xtjULdh7sX9QpsRPo4GSGqXq9fb/WH3kbtk7wky52JV4=
 ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1791214841; c=relaxed/simple;
-	bh=AHpHtn+lvrFbQdHMMYtay+tkeDJo3zC3bQhV1mpfICk=;
+	t=1797490421; c=relaxed/simple;
+	bh=Lsh5x1T39CVksvLDJcl4kHWFUCSTmVp7HiLTayIhdCg=;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
- b=QRjg30ZQb/pAI/PKETSA3xa+P5domSJAnf+sNnM7ZTS9R+3bvRAcB2lQ+bXFATIEs6GgZ/P1g+4W3rHgEf73eOTqAemvEIIP/uY/X7/jzapzsVxBPGcvVGuQO1cLjxOODiad9WUk+B8jEBjyMRYXDUei3hB6BXs8xd7EYZyTxfU=
+ b=T8QW1umGLd4cvvA01Wg46XrSnqhoenNQlKfVh2hydNQdkSn8y0MeU+T8HGOcLbQTCr9iks6NUruXv6PbfIyG4tPlkjlF3u/GBYH/N6L3ahmcQ5rLrh9Au7VgIm9PozZuFsoKFIGiOQ809DG0mKFm1ZzzpEpgG6Ldmt+uxr47aVo=
 ARC-Authentication-Results: i=1; sourceware.org;
  dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=jHVOdk2E
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 024494BAE7CF
+ header.s=k20260515 header.b=PxBaG88q
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 024684BA2E09
 Authentication-Results: sourceware.org;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=jHVOdk2E
+ header.s=k20260515 header.b=PxBaG88q
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E966444084;
-	Mon,  5 Oct 2026 15:40:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C52481F008A0;
-	Mon,  5 Oct 2026 15:40:39 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 02832467E2;
+	Thu, 17 Dec 2026 06:53:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D51211F01569;
+	Thu, 17 Dec 2026 06:53:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1791214839;
-	bh=CNHdZerAqOBdFP04D54hSwEp0QeZyNXBqJMxchiOEQE=;
+	s=k20260515; t=1797490419;
+	bh=2L9Bl5iLbuFUCXbbRAMFXRk867ZggrxFpagpo1v7Yfo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jHVOdk2E8fh+Y0mNQEjvEUNZKYkXoSJi7IcCEJmqbZvPGCfEBvi1wRnHQMEjk8qn5
-	 gfONXv6D3N9qddNI1QEzsHU/JWexb1LKGJsyNx/XjH1Sy282nc2v7+gdcLPRa7SkIe
-	 C6T5aTn02gWJSLN41NAPHrJNSIgU6WK0TrMLbHejNkhuY/frZJES6YGqPd9ozojEEm
-	 gOqGnur+4FVWcNR3JXFP42swIkdMq1Hepaz2fZcuflLmKuuBqbBZg121MZz0NixDoU
-	 fKB5bFIVHxf31VjiK5KRxpb/WCqvdE04D7D/nmY3jezF/lATJmHbnvIEE5hd8yAvq/
-	 0iwzWxDSuOPvg==
+	b=PxBaG88qvwHs55k8ejwzUZqD/c9iaERBE5Ow5bghwNOdJy+3kthmdyVk6YgArwLpS
+	 33BqQWc2JuaVyRjn5i9S4MQaHcsPgb9MEcGm536j18RD88xg840xzD52zGCGLPoBlz
+	 ESW+tqf8x0lOGmZnQBBg2R05T2ZV++JPFOYBU9e0vAwtesN+NEM2cfH3CJCReiH4sI
+	 KMl2n8X+zF51PsiGnvzM8yPdDCWgYFG5COljVJvhsTkmPTObwn4NzGKz0RWwlTY395
+	 7XLN1W7tUojohjHjZHoSIF4suA8TxIa68cLCHzSPvyTSSG/ygusXQI9JvwQlquE05Z
+	 Erjla9HbN7iDg==
 From: Kees Cook <kees@kernel.org>
 To: Andrea Pinski <andrew.pinski@oss.qualcomm.com>
 Cc: Kees Cook <kees@kernel.org>,
+	gcc-patches@gcc.gnu.org,
+	linux-hardening@vger.kernel.org,
+	Jeff Law <jeffrey.law@oss.qualcomm.com>,
 	Richard Biener <rguenther@suse.de>,
-	Jeffrey Law <jefflaw@qti.qualcomm.com>,
 	Joseph Myers <josmyers@redhat.com>,
 	Jakub Jelinek <jakub@redhat.com>,
 	Martin Uecker <uecker@tugraz.at>,
@@ -68,29 +70,29 @@ Cc: Kees Cook <kees@kernel.org>,
 	Joao Moreira <joao@overdrivepizza.com>,
 	Nathan Chancellor <nathan@kernel.org>,
 	Bill Wendling <morbo@google.com>,
-	"Osterlund Sebastian" <sebastian.osterlund@intel.com>,
-	"Constable Scott D" <scott.d.constable@intel.com>,
-	gcc-patches@gcc.gnu.org,
-	linux-hardening@vger.kernel.org
-Subject: [PATCH v17 3/7] kcfi: Add regression test suite
-Date: Mon,  5 Oct 2026 08:40:32 -0700
-Message-ID: <20261005154039.1464721-3-kees@kernel.org>
+	Osterlund Sebastian <sebastian.osterlund@intel.com>,
+	Constable Scott D <scott.d.constable@intel.com>,
+	Siddhesh Poyarekar <siddhesh@gotplt.org>,
+	David Malcolm <dmalcolm@redhat.com>
+Subject: [PATCH v18 3/7] kcfi: Add regression test suite
+Date: Wed, 16 Dec 2026 22:53:33 -0800
+Message-ID: <20261217065339.314033-3-kees@kernel.org>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261005154028.out.839-kees@kernel.org>
-References: <20261005154028.out.839-kees@kernel.org>
+In-Reply-To: <20261217065331.too.717-kees@kernel.org>
+References: <20261217065331.too.717-kees@kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=70699; i=kees@kernel.org;
- h=from:subject; bh=AHpHtn+lvrFbQdHMMYtay+tkeDJo3zC3bQhV1mpfICk=;
- b=owGbwMvMwCVmps19z/KJym7G02pJDFmHj3zKUDpZ7F9zPUjTVfDF2W9TlW5VPXtYuNQlKYir/
- GTsJhfvjlIWBjEuBlkxRZYgO/c4F4+37eHucxVh5rAygQxh4OIUgInwbmZkeHj6gZPku01LVpe7
- 6zhLT3BsX+9vtLr/i5KC7enjicq5Lgz/HWfEr9RqDtqQ8DxvF2fbgss5U7gY367vnHFnr9Mjpym
- WPAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=73177; i=kees@kernel.org;
+ h=from:subject; bh=Lsh5x1T39CVksvLDJcl4kHWFUCSTmVp7HiLTayIhdCg=;
+ b=owGbwMvMwCVmps19z/KJym7G02pJDNnKbe9TDvW+nO37/l7a0xrttC0mO7sD1Q2/zGi4zJuRx
+ 8fEeMe0o5SFQYyLQVZMkSXIzj3OxeNte7j7XEWYOaxMIEMYuDgFYCIbTBgZPrPJtJal/MwzW8D/
+ 22W22k413cS9sdL7v5m8uuZW3D1tISPDjOqrdhdbFsz5d/EhS8Jm+zX7e3Xbq+x2hv9+b100LTa
+ XEwA=
 X-Developer-Key: i=kees@kernel.org; a=openpgp;
  fpr=A5C3F68F229DD60F723E6E138972F4DFDC6DC026
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Spam-Status: No,
- score=-10.9 required=5.0 tests=BAYES_00,DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,KAM_SHORT,SPF_HELO_NONE,SPF_PASS,TXREP
+ score=-11.3 required=5.0 tests=BAYES_00,DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,KAM_SHORT,SPF_HELO_NONE,SPF_PASS,TXREP
  shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <gcc-patches.gcc.gnu.org>
@@ -143,6 +145,7 @@ gcc/testsuite/ChangeLog:
 	* gcc.dg/kcfi-compat/kcfi-indirect-1_y.c: New test target half.
 	* gcc.dg/pch/kcfi-1.c: New test.
 	* gcc.dg/pch/kcfi-1.hs: New test header.
+	* gcc.dg/tree-prof/kcfi-speculative-call.c: New test.
 
 Signed-off-by: Kees Cook <kees@kernel.org>
 ---
@@ -157,7 +160,7 @@ Signed-off-by: Kees Cook <kees@kernel.org>
  gcc/testsuite/gcc.dg/kcfi/kcfi-asm-name.c     |  16 +
  gcc/testsuite/gcc.dg/kcfi/kcfi-basics.c       |  74 +++++
  gcc/testsuite/gcc.dg/kcfi/kcfi-call-sharing.c |  61 ++++
- .../gcc.dg/kcfi/kcfi-cold-partition.c         | 126 ++++++++
+ .../gcc.dg/kcfi/kcfi-cold-partition.c         | 138 +++++++++
  .../gcc.dg/kcfi/kcfi-complex-addressing.c     | 131 +++++++++
  .../gcc.dg/kcfi/kcfi-direct-call-shapes.c     |  28 ++
  .../gcc.dg/kcfi/kcfi-ipa-robustness.c         |  54 ++++
@@ -179,7 +182,8 @@ Signed-off-by: Kees Cook <kees@kernel.org>
  gcc/testsuite/gcc.dg/kcfi/kcfi-trap-section.c |  17 ++
  gcc/testsuite/gcc.dg/pch/kcfi-1.c             |  50 ++++
  gcc/testsuite/gcc.dg/pch/kcfi-1.hs            |  20 ++
- 33 files changed, 1653 insertions(+)
+ .../gcc.dg/tree-prof/kcfi-speculative-call.c  |  50 ++++
+ 34 files changed, 1715 insertions(+)
  create mode 100644 gcc/testsuite/gcc.dg/kcfi-compat/kcfi-compat.exp
  create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi.exp
  create mode 100644 gcc/testsuite/gcc.dg/kcfi-compat/kcfi-indirect-1.h
@@ -212,6 +216,7 @@ Signed-off-by: Kees Cook <kees@kernel.org>
  create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-trap-section.c
  create mode 100644 gcc/testsuite/gcc.dg/pch/kcfi-1.c
  create mode 100644 gcc/testsuite/gcc.dg/pch/kcfi-1.hs
+ create mode 100644 gcc/testsuite/gcc.dg/tree-prof/kcfi-speculative-call.c
 
 diff --git a/gcc/testsuite/gcc.dg/kcfi-compat/kcfi-compat.exp b/gcc/testsuite/gcc.dg/kcfi-compat/kcfi-compat.exp
 new file mode 100644
@@ -364,10 +369,10 @@ index 000000000000..8c7f9421071c
 +  unset DEFAULT_CFLAGS
 +}
 diff --git a/gcc/testsuite/lib/target-supports.exp b/gcc/testsuite/lib/target-supports.exp
-index ae04b6a8daa1..6b6db81da2bb 100644
+index b4c7b33e8aa5..7b7b51d41168 100644
 --- a/gcc/testsuite/lib/target-supports.exp
 +++ b/gcc/testsuite/lib/target-supports.exp
-@@ -14436,6 +14436,20 @@ proc check_effective_target_no_fsanitize_address {} {
+@@ -14999,6 +14999,20 @@ proc check_effective_target_no_fsanitize_address {} {
      return 0;
  }
  
@@ -769,10 +774,10 @@ index 000000000000..f72344f77124
 +   2. KCFI check for is_bin_visible and is_bin_visible_again call with type ID B.  */
 diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-cold-partition.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-cold-partition.c
 new file mode 100644
-index 000000000000..87ffdba1f0ae
+index 000000000000..ac298eb62df0
 --- /dev/null
 +++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-cold-partition.c
-@@ -0,0 +1,126 @@
+@@ -0,0 +1,138 @@
 +/* Test KCFI cold function and cold partition behavior.  */
 +/* { dg-do compile } */
 +/* { dg-additional-options "-O2" } */
@@ -787,6 +792,13 @@ index 000000000000..87ffdba1f0ae
 +__attribute__((cold))
 +void cold_attributed_function(void) {
 +    /* This function has cold attribute but should still get KCFI preamble.  */
++}
++
++/* A cold function with an explicit section starts in the cold section
++   (decide_function_section), but it is never partitioned, so it should
++   still get its preamble.  */
++__attribute__((cold, section(".text.kcfi_cold_section")))
++void cold_section_function(void) {
 +}
 +
 +/* Hot-attributed function should get preamble.  */
@@ -859,10 +871,12 @@ index 000000000000..87ffdba1f0ae
 +    void (*regular_ptr)(void) = regular_function;
 +    void (*cold_ptr)(void) = cold_attributed_function;
 +    void (*hot_ptr)(void) = hot_attributed_function;
++    void (*cold_section_ptr)(void) = cold_section_function;
 +
 +    regular_ptr();
 +    cold_ptr();
 +    hot_ptr();
++    cold_section_ptr();
 +}
 +
 +int main() {
@@ -880,6 +894,9 @@ index 000000000000..87ffdba1f0ae
 +
 +/* Cold-attributed function should STILL have preamble (it's a legitimate function) */
 +/* { dg-final { scan-assembler "__cfi_cold_attributed_function:" } } */
++
++/* Cold function with an explicit section should have preamble.  */
++/* { dg-final { scan-assembler "__cfi_cold_section_function:" } } */
 +
 +/* Hot-attributed function should have preamble.  */
 +/* { dg-final { scan-assembler "__cfi_hot_attributed_function:" } } */
@@ -2069,6 +2086,62 @@ index 000000000000..5a32e2bc1dc9
 +extern int add (int, int);
 +extern long deref (long *);
 +extern void take (struct s *);
+diff --git a/gcc/testsuite/gcc.dg/tree-prof/kcfi-speculative-call.c b/gcc/testsuite/gcc.dg/tree-prof/kcfi-speculative-call.c
+new file mode 100644
+index 000000000000..88332f688113
+--- /dev/null
++++ b/gcc/testsuite/gcc.dg/tree-prof/kcfi-speculative-call.c
+@@ -0,0 +1,50 @@
++/* Verify that when indirect call profiling makes an indirect call a
++   speculative direct call, the indirect call left for the other targets
++   still gets its KCFI check, and that both paths run without trapping.  */
++/* { dg-require-effective-target kcfi } */
++/* { dg-options "-O2 -fsanitize=kcfi -save-temps -fdump-ipa-profile-optimized" } */
++
++static int __attribute__ ((noinline))
++a1 (void)
++{
++  return 10;
++}
++
++static int __attribute__ ((noinline))
++a2 (void)
++{
++  return 0;
++}
++
++typedef int (*tp) (void);
++
++static tp aa[] = { a2, a1, a1, a1, a1 };
++
++void __attribute__ ((noinline))
++setp (tp *pp, int i)
++{
++  if (!i)
++    *pp = aa[i];
++  else
++    *pp = aa[(i & 2) + 1];
++}
++
++int
++main (void)
++{
++  tp p;
++  int i, sum = 0;
++
++  for (i = 0; i < 100000; i++)
++    {
++      setp (&p, i);
++      sum += p ();
++    }
++
++  return sum != 10 * (100000 - 1);
++}
++
++/* { dg-final-use-not-autofdo { scan-ipa-dump "Indirect call -> direct call.* a1 .will resolve by ipa-profile" "profile" } } */
++/* The one indirect call left is checked.  */
++/* { dg-final-use-not-autofdo { scan-assembler-times {movl\t\$-?[0-9]+, %r10d\n\taddl\t-4\(%r[a-z0-9]+\), %r10d\n\tje\t\.Lkcfi_call[0-9]+\n\.Lkcfi_trap[0-9]+:\n\tud2} 1 { target x86_64-*-* } } } */
++/* { dg-final-use-not-autofdo { scan-assembler {\nmain:\n.*movl\t\$-?[0-9]+, %r10d\n\taddl\t-4\(%r[a-z0-9]+\), %r10d\n\tje\t\.Lkcfi_call[0-9]+\n.*\.size\tmain,} { target x86_64-*-* } } } */
 -- 
 2.55.0
 

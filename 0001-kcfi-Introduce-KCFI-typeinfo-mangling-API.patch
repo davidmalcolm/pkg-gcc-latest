@@ -1,49 +1,51 @@
-Return-Path: <SRS0=XJxZ=H3=kernel.org=kees@sourceware.org>
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by sourceware.org (Postfix) with ESMTPS id ED9884B9DB69
-	for <gcc-patches@gcc.gnu.org>; Mon,  5 Oct 2026 15:40:40 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org ED9884B9DB69
+Return-Path: <SRS0=1WSI=KE=kernel.org=kees@sourceware.org>
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by sourceware.org (Postfix) with ESMTPS id B46764BA5434
+	for <gcc-patches@gcc.gnu.org>; Thu, 17 Dec 2026 06:53:40 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org B46764BA5434
 Authentication-Results: sourceware.org;
  dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=kernel.org
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org ED9884B9DB69
-Authentication-Results: sourceware.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1791214841; cv=none;
-	b=l+p2fnxM+zDxH12cRy6RSpoxIe4M5OkXsbcErCTwJmRFDWcrouBjiLr6CrtTVGdsF0XShduyLdU9/PDLwZ8uYxk/o5LN5NxZCRpEHXuhc3nXSCi6YOQioc4sQf+MOyAof5Gkb7MEkc5Q6PRBpo/Lc8U76WmkecX2cv7phB0YBr8=
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org B46764BA5434
+Authentication-Results: sourceware.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1797490420; cv=none;
+	b=DpjJDm4CgTkNRQahgR+Z/hdFq6bT35cKPeganF/CyxP8MdrZIlnQ8hAEhs9aBnaovmPWJtVQJ7Gwi8+bWq8Eju5YwNkZk/lFAXfYfNgiOLl5+1cfR1NDKbO8vjqWmGe3ptRYQ8Lp22+/oK5IbVSvwjVh0+iZzez/DzIwKOtnHZk=
 ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1791214841; c=relaxed/simple;
-	bh=xeMXy9bNzz67mag0nDiN/zlSguLB/eRseBd1rQL4MvU=;
+	t=1797490420; c=relaxed/simple;
+	bh=D6Ib/M5VPp6x95JeAEcBI2fp/2VuZP1imqfKvK+LM7Y=;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
- b=FEVpzlG2TMmCmPkfmQ3cHM6KgZNVAf5ghzm0QUz1Ommmegxb1aSDuyThE6Y4ZaeA6+4L4X58SFnVUtN0dVH+0jv5Ah2W3Aj1k/5/BSI03h2n0KUqc7tvPX1dZCPf4x864jsejyceDKPHeZvBZRlSxCuv9A/cpBeP5n10bjLgaKw=
+ b=bFV6cR6RkEV9dTgfc6Ok+0+IU/8PfWFPAcNCmtqIQxVyB8liC/IK2sXakIbSv648dqYTB2XE1UanUReY3HSXuknpUNqYpRJJZkc6g8jvEB7XzaPPZ35DThQ2bFzJNEoyEfT/rAMptqbQEsjGiql9DI8MfpKwh/VWrFaEVVhsBCw=
 ARC-Authentication-Results: i=1; sourceware.org;
  dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=eGkqkf5B
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org ED9884B9DB69
+ header.s=k20260515 header.b=cez+gyat
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org B46764BA5434
 Authentication-Results: sourceware.org;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=eGkqkf5B
+ header.s=k20260515 header.b=cez+gyat
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C06FD4156E;
-	Mon,  5 Oct 2026 15:40:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F20C1F00893;
-	Mon,  5 Oct 2026 15:40:39 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1499D60F97;
+	Thu, 17 Dec 2026 06:53:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA9951F01564;
+	Thu, 17 Dec 2026 06:53:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1791214839;
-	bh=dR+LNxRihnRt5gywcXrzPa5VoBhYfbsNQANRNxku+gM=;
+	s=k20260515; t=1797490419;
+	bh=BOkxdJGBuj1fPVYFS9Zytb/5GySuKb0tHNPKoauysMU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eGkqkf5BZCv9o04mabOxZsaTtu5dt1Bi3QLquwTdJjot9AeWGvpFVCvXuTbF90XKb
-	 mvBlLHMBIC9NGtMKJjn9fO/tkOGNDdDOl6+rzJpwm5OMf1Aj8uvO3GyVMxb/mRvgPS
-	 VphbgY7russMiT4eVtTe/0SHpMUA5rQmFjJi6biC3OKEyV1yVpKtHL5/XJ3Fehkd6q
-	 o8cnz7Buoh5WyFIEP6CN2sk7tvnedahtBmygYOKWwecjMVSFrvOup9dyu/G507AEaT
-	 IsuqZoIDkWSt2qLA39OfDGOeA++iFauGf9pioq+4iwj/z3Ov9TKDSttKF8Fe0eqNxB
-	 I9caRvvzDd5KA==
+	b=cez+gyat0zCal6A4sF6s8teypn/8x2F+1lK94H9jCeHp7KZzpJkr2CslwNY3opTFS
+	 Lb5bb4QvljIHcsK3fXYPGw4egsvFHfeTDOPMHQcRlwERtmjQuP6AbGEVxtkTfdb8fY
+	 YYr0PAIJRhgMoNpKQByQeTt66m8DADgcmH6PaQBs1oa7qSzhYx3fnVfEvT09Uozo7P
+	 97iZGla3BFCZ6rccCvJ1yzSXHk8VyoxXxUCq0ns2CNUSFHy27QZ2V6s63j1xWTQ+rt
+	 Dlrbz1MJrI2f+61ai9Vo7nM6oVMPPmCE/9PCE6EYJmZH2uWhUh5wLwzNt8MqGG+tHL
+	 WQ46Pidzdnejw==
 From: Kees Cook <kees@kernel.org>
 To: Andrea Pinski <andrew.pinski@oss.qualcomm.com>
 Cc: Kees Cook <kees@kernel.org>,
+	gcc-patches@gcc.gnu.org,
+	linux-hardening@vger.kernel.org,
+	Jeff Law <jeffrey.law@oss.qualcomm.com>,
 	Richard Biener <rguenther@suse.de>,
-	Jeffrey Law <jefflaw@qti.qualcomm.com>,
 	Joseph Myers <josmyers@redhat.com>,
 	Jakub Jelinek <jakub@redhat.com>,
 	Martin Uecker <uecker@tugraz.at>,
@@ -66,28 +68,28 @@ Cc: Kees Cook <kees@kernel.org>,
 	Joao Moreira <joao@overdrivepizza.com>,
 	Nathan Chancellor <nathan@kernel.org>,
 	Bill Wendling <morbo@google.com>,
-	"Osterlund Sebastian" <sebastian.osterlund@intel.com>,
-	"Constable Scott D" <scott.d.constable@intel.com>,
-	gcc-patches@gcc.gnu.org,
-	linux-hardening@vger.kernel.org
-Subject: [PATCH v17 1/7] kcfi: Introduce KCFI typeinfo mangling API
-Date: Mon,  5 Oct 2026 08:40:30 -0700
-Message-ID: <20261005154039.1464721-1-kees@kernel.org>
+	Osterlund Sebastian <sebastian.osterlund@intel.com>,
+	Constable Scott D <scott.d.constable@intel.com>,
+	Siddhesh Poyarekar <siddhesh@gotplt.org>,
+	David Malcolm <dmalcolm@redhat.com>
+Subject: [PATCH v18 1/7] kcfi: Introduce KCFI typeinfo mangling API
+Date: Wed, 16 Dec 2026 22:53:31 -0800
+Message-ID: <20261217065339.314033-1-kees@kernel.org>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261005154028.out.839-kees@kernel.org>
-References: <20261005154028.out.839-kees@kernel.org>
+In-Reply-To: <20261217065331.too.717-kees@kernel.org>
+References: <20261217065331.too.717-kees@kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=86819; i=kees@kernel.org;
- h=from:subject; bh=xeMXy9bNzz67mag0nDiN/zlSguLB/eRseBd1rQL4MvU=;
- b=owGbwMvMwCVmps19z/KJym7G02pJDFmHj3xaq3DSaNnxjZYFtzm0d5iLblrBuEPYt+z3qrear
- jabv5/S6ChlYRDjYpAVU2QJsnOPc/F42x7uPlcRZg4rE8gQBi5OAZiIGzsjwynmpN41RcUaO2vu
- /Pbr9J+zoLu/fFpr0yufmrlL8r5P6GD4p/X9pcgsnZ1Wb4oXWJftK/GduE32ydSu5SeZv06aYm4
- 7jwUA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=87072; i=kees@kernel.org;
+ h=from:subject; bh=D6Ib/M5VPp6x95JeAEcBI2fp/2VuZP1imqfKvK+LM7Y=;
+ b=owGbwMvMwCVmps19z/KJym7G02pJDNnKbe8vb9K+bqmh//5mRjXHx8qTbIEsFofaO6/dmZDHt
+ IFd7PiHjlIWBjEuBlkxRZYgO/c4F4+37eHucxVh5rAygQxh4OIUgIm4fWf4K+Zzrt9o6+oL52Z6
+ FFc+v5BuvlSPp8jl//aqx80Ovzc9VmX4pxhR77u/NLOvfUe7XNT9rc7W36+esGaI/r5XIW7r9ph
+ APgA=
 X-Developer-Key: i=kees@kernel.org; a=openpgp;
  fpr=A5C3F68F229DD60F723E6E138972F4DFDC6DC026
 Content-Transfer-Encoding: 8bit
 X-Spam-Status: No,
- score=-10.5 required=5.0 tests=BAYES_00,DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,KAM_ASCII_DIVIDERS,KAM_SHORT,SPF_HELO_NONE,SPF_PASS,TXREP
+ score=-11.1 required=5.0 tests=BAYES_00,DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,KAM_ASCII_DIVIDERS,KAM_SHORT,RCVD_IN_DNSWL_LOW,SPF_HELO_NONE,SPF_PASS,TXREP
  shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <gcc-patches.gcc.gnu.org>
@@ -151,16 +153,16 @@ Signed-off-by: Kees Cook <kees@kernel.org>
  gcc/testsuite/gcc.dg/builtin-typeinfo-c23.c   |   72 ++
  .../gcc.dg/builtin-typeinfo-errors.c          |   28 +
  gcc/testsuite/gcc.dg/builtin-typeinfo-fixed.c |   58 +
- gcc/testsuite/gcc.dg/builtin-typeinfo.c       |  429 +++++++
+ gcc/testsuite/gcc.dg/builtin-typeinfo.c       |  433 +++++++
  gcc/Makefile.in                               |    1 +
  gcc/c-family/c-common.h                       |    1 +
  gcc/kcfi-typeinfo.h                           |   31 +
  gcc/selftest.h                                |    1 +
  gcc/c-family/c-common.cc                      |    2 +
- gcc/c/c-parser.cc                             |   72 ++
- gcc/kcfi-typeinfo.cc                          | 1071 +++++++++++++++++
+ gcc/c/c-parser.cc                             |   73 ++
+ gcc/kcfi-typeinfo.cc                          | 1072 +++++++++++++++++
  gcc/selftest-run-tests.cc                     |    1 +
- 14 files changed, 1948 insertions(+)
+ 14 files changed, 1954 insertions(+)
  create mode 100644 gcc/testsuite/gcc.dg/builtin-typeinfo-bitint.c
  create mode 100644 gcc/testsuite/gcc.dg/builtin-typeinfo-c23.c
  create mode 100644 gcc/testsuite/gcc.dg/builtin-typeinfo-errors.c
@@ -170,14 +172,14 @@ Signed-off-by: Kees Cook <kees@kernel.org>
  create mode 100644 gcc/kcfi-typeinfo.cc
 
 diff --git a/gcc/doc/extend.texi b/gcc/doc/extend.texi
-index cc182b850140..6491de935eda 100644
+index c07c0f74c110..de10324a5393 100644
 --- a/gcc/doc/extend.texi
 +++ b/gcc/doc/extend.texi
-@@ -18185,6 +18185,105 @@ which will cause a @code{NULL} pointer to be used for the unsafe case.
+@@ -18315,6 +18315,105 @@ which will cause a @code{NULL} pointer to be used for the unsafe case.
  
  @enddefbuiltin
  
-+@defbuiltin{{unsigned int} __builtin_linux_abi_kcfi_hash (@var{type})}
++@defbuiltin{uint32_t __builtin_linux_abi_kcfi_hash (@var{type})}
 +
 +The built-in function @code{__builtin_linux_abi_kcfi_hash} returns a hash value
 +for the given type @var{type} (which is a type, not an expression).
@@ -212,12 +214,12 @@ index cc182b850140..6491de935eda 100644
 +For example:
 +@smallexample
 +typedef struct @{ int x; @} mytype_t;
-+unsigned int hash1 = __builtin_linux_abi_kcfi_hash (mytype_t);
-+unsigned int hash2 = __builtin_linux_abi_kcfi_hash (struct @{ int x; @});
++uint32_t hash1 = __builtin_linux_abi_kcfi_hash (mytype_t);
++uint32_t hash2 = __builtin_linux_abi_kcfi_hash (struct @{ int x; @});
 +/* hash1 != hash2 because the typedef name is preserved */
 +
 +void func(int x, char y);
-+unsigned int hash3 = __builtin_linux_abi_kcfi_hash (typeof (func));
++uint32_t hash3 = __builtin_linux_abi_kcfi_hash (typeof (func));
 +/* Returns hash for function type "void(int, char)" */
 +@end smallexample
 +
@@ -545,10 +547,10 @@ index 000000000000..02ad44d76767
 +}
 diff --git a/gcc/testsuite/gcc.dg/builtin-typeinfo.c b/gcc/testsuite/gcc.dg/builtin-typeinfo.c
 new file mode 100644
-index 000000000000..d39bfb0438ad
+index 000000000000..8ccd092eb77c
 --- /dev/null
 +++ b/gcc/testsuite/gcc.dg/builtin-typeinfo.c
-@@ -0,0 +1,429 @@
+@@ -0,0 +1,433 @@
 +/* Test KCFI type mangling using __builtin_linux_abi_kcfi_name.  */
 +/* { dg-do run } */
 +/* { dg-options "-std=gnu99" } */
@@ -577,6 +579,10 @@ index 000000000000..d39bfb0438ad
 +
 +#define TEST_STRING(expr, expected_string) \
 +  TEST_STRING_FULL(expr, "_ZTS" expected_string)
++
++/* The hash is a 32-bit value, whatever the size of int.  */
++_Static_assert (sizeof (__builtin_linux_abi_kcfi_hash (int)) == 4,
++		"__builtin_linux_abi_kcfi_hash is not 32 bits");
 +
 +int main(void)
 +{
@@ -979,10 +985,10 @@ index 000000000000..d39bfb0438ad
 +    return fail;
 +}
 diff --git a/gcc/Makefile.in b/gcc/Makefile.in
-index 83cb4884eb13..2560addbcf64 100644
+index 0e49270cda29..d8755633cd8f 100644
 --- a/gcc/Makefile.in
 +++ b/gcc/Makefile.in
-@@ -1624,6 +1624,7 @@ OBJS = \
+@@ -1638,6 +1638,7 @@ OBJS = \
  	ira-emit.o \
  	ira-lives.o \
  	jump.o \
@@ -991,13 +997,13 @@ index 83cb4884eb13..2560addbcf64 100644
  	late-combine.o \
  	lcm.o \
 diff --git a/gcc/c-family/c-common.h b/gcc/c-family/c-common.h
-index 197db508c163..7dbc1b16057f 100644
+index 1adfe3954474..2af01a9818ce 100644
 --- a/gcc/c-family/c-common.h
 +++ b/gcc/c-family/c-common.h
-@@ -113,6 +113,7 @@ enum rid
-   RID_BUILTIN_HAS_ATTRIBUTE,   RID_BUILTIN_ASSOC_BARRIER,  RID_BUILTIN_STDC,
+@@ -114,6 +114,7 @@ enum rid
    RID_BUILTIN_COUNTED_BY_REF,  RID_BUILTIN_BSWAPG,
-   RID_BUILTIN_BITREVERSEG,
+   RID_BUILTIN_BITREVERSEG,     RID_BUILTIN_CLMULG,
+   RID_BUILTIN_BITCOMPRESSG,    RID_BUILTIN_BITEXPANDG,
 +  RID_BUILTIN_LINUX_ABI_KCFI_NAME,  RID_BUILTIN_LINUX_ABI_KCFI_HASH,
    RID_DFLOAT32, RID_DFLOAT64, RID_DFLOAT128, RID_DFLOAT64X,
  
@@ -1040,10 +1046,10 @@ index 000000000000..092a682276af
 +
 +#endif /* GCC_KCFI_TYPEINFO_H */
 diff --git a/gcc/selftest.h b/gcc/selftest.h
-index acfc4a46e49b..a17a6fe1b789 100644
+index ff1dd5e31f7c..78a661986155 100644
 --- a/gcc/selftest.h
 +++ b/gcc/selftest.h
-@@ -240,6 +240,7 @@ extern void ipa_modref_tree_cc_tests ();
+@@ -242,6 +242,7 @@ extern void ipa_modref_tree_cc_tests ();
  extern void json_cc_tests ();
  extern void json_parser_cc_tests ();
  extern void json_pointer_parsing_cc_tests ();
@@ -1052,10 +1058,10 @@ index acfc4a46e49b..a17a6fe1b789 100644
  extern void optinfo_emit_json_cc_tests ();
  extern void opts_cc_tests ();
 diff --git a/gcc/c-family/c-common.cc b/gcc/c-family/c-common.cc
-index 6380bec4515d..4836b60811d2 100644
+index 01462a319c2b..7a322287f0c5 100644
 --- a/gcc/c-family/c-common.cc
 +++ b/gcc/c-family/c-common.cc
-@@ -466,6 +466,8 @@ const struct c_common_resword c_common_reswords[] =
+@@ -469,6 +469,8 @@ const struct c_common_resword c_common_reswords[] =
    { "__builtin_stdc_trailing_zeros", RID_BUILTIN_STDC, D_CONLY },
    { "__builtin_tgmath", RID_BUILTIN_TGMATH, D_CONLY },
    { "__builtin_offsetof", RID_OFFSETOF, 0 },
@@ -1065,7 +1071,7 @@ index 6380bec4515d..4836b60811d2 100644
    { "__builtin_c23_va_start", RID_C23_VA_START,	D_C23 | D_CXX26 },
    { "__builtin_va_arg",	RID_VA_ARG,	0 },
 diff --git a/gcc/c/c-parser.cc b/gcc/c/c-parser.cc
-index 927aff6d5b8e..20a5f0e0a237 100644
+index 207a5f79a37f..6900ea843255 100644
 --- a/gcc/c/c-parser.cc
 +++ b/gcc/c/c-parser.cc
 @@ -77,6 +77,7 @@ along with GCC; see the file COPYING3.  If not see
@@ -1076,7 +1082,7 @@ index 927aff6d5b8e..20a5f0e0a237 100644
  
  /* We need to walk over decls with incomplete struct/union/enum types
     after parsing the whole translation unit.
-@@ -11245,6 +11246,38 @@ c_parser_has_attribute_expression (c_parser *parser)
+@@ -11260,6 +11261,38 @@ c_parser_has_attribute_expression (c_parser *parser)
    return result;
  }
  
@@ -1115,7 +1121,7 @@ index 927aff6d5b8e..20a5f0e0a237 100644
  /* Helper function to read arguments of builtins which are interfaces
     for the middle-end nodes like COMPLEX_EXPR, VEC_PERM_EXPR and
     others.  The name of the builtin is passed using BNAME parameter.
-@@ -12283,6 +12316,45 @@ c_parser_postfix_expression (c_parser *parser)
+@@ -12298,6 +12331,46 @@ c_parser_postfix_expression (c_parser *parser)
  	    set_c_expr_source_range (&expr, loc, close_paren_loc);
  	  }
  	  break;
@@ -1152,9 +1158,10 @@ index 927aff6d5b8e..20a5f0e0a237 100644
 +		break;
 +	      }
 +
-+	    /* Call the typeinfo hash function.  */
++	    /* Call the typeinfo hash function.  The hash is a 32-bit value,
++	       whatever the size of int.  */
 +	    uint32_t type_hash = kcfi_typeinfo_get_hash (type);
-+	    expr.value = build_int_cst (unsigned_type_node, type_hash);
++	    expr.value = build_int_cst (uint32_type_node, type_hash);
 +	    set_c_expr_source_range (&expr, loc, close_paren_loc);
 +	  }
 +	  break;
@@ -1163,10 +1170,10 @@ index 927aff6d5b8e..20a5f0e0a237 100644
  	    vec<c_expr_t, va_gc> *cexpr_list;
 diff --git a/gcc/kcfi-typeinfo.cc b/gcc/kcfi-typeinfo.cc
 new file mode 100644
-index 000000000000..735cbdbd3205
+index 000000000000..61758aa7b216
 --- /dev/null
 +++ b/gcc/kcfi-typeinfo.cc
-@@ -0,0 +1,1071 @@
+@@ -0,0 +1,1072 @@
 +/* KCFI-compatible type mangling, based on Itanium C++ ABI.
 +   Copyright (C) 2026 Free Software Foundation, Inc.
 +
@@ -1543,9 +1550,10 @@ index 000000000000..735cbdbd3205
 +static tree
 +strip_param_qualifiers (tree type)
 +{
-+  int quals = TYPE_QUALS (type) & ~(TYPE_QUAL_CONST | TYPE_QUAL_VOLATILE
-+				    | TYPE_QUAL_RESTRICT);
-+  return build_qualified_type (type, quals);
++  return build_qualified_type (type,
++			       TYPE_QUALS (type).without (TYPE_QUAL_CONST
++							  | TYPE_QUAL_VOLATILE
++							  | TYPE_QUAL_RESTRICT));
 +}
 +
 +/* Recursively mangle a C type following Itanium C++ ABI.  TYPE is the
@@ -1570,11 +1578,11 @@ index 000000000000..735cbdbd3205
 +  if (TYPE_QUALS (type) != TYPE_UNQUALIFIED)
 +    {
 +      /* Emit qualifiers in Itanium ABI order: restrict, volatile, const.  */
-+      if (TYPE_QUALS (type) & TYPE_QUAL_RESTRICT)
++      if (TYPE_QUALS (type).has (TYPE_QUAL_RESTRICT))
 +	append_char ('r', out_str, hash_state);
-+      if (TYPE_QUALS (type) & TYPE_QUAL_VOLATILE)
++      if (TYPE_QUALS (type).has (TYPE_QUAL_VOLATILE))
 +	append_char ('V', out_str, hash_state);
-+      if (TYPE_QUALS (type) & TYPE_QUAL_CONST)
++      if (TYPE_QUALS (type).has (TYPE_QUAL_CONST))
 +	append_char ('K', out_str, hash_state);
 +
 +      /* Get unqualified version for further processing.  */
@@ -2239,10 +2247,10 @@ index 000000000000..735cbdbd3205
 +
 +#endif /* CHECKING_P */
 diff --git a/gcc/selftest-run-tests.cc b/gcc/selftest-run-tests.cc
-index 07eb984e918e..c2b85493327b 100644
+index ffe0f635cc4d..556e089d6dac 100644
 --- a/gcc/selftest-run-tests.cc
 +++ b/gcc/selftest-run-tests.cc
-@@ -92,6 +92,7 @@ selftest::run_tests ()
+@@ -93,6 +93,7 @@ selftest::run_tests ()
    input_cc_tests ();
    vec_perm_indices_cc_tests ();
    tree_cc_tests ();

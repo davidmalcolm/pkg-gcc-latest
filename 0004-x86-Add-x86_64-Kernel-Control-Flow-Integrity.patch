@@ -1,49 +1,51 @@
-Return-Path: <SRS0=XJxZ=H3=kernel.org=kees@sourceware.org>
+Return-Path: <SRS0=1WSI=KE=kernel.org=kees@sourceware.org>
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by sourceware.org (Postfix) with ESMTPS id 10FE64BAE7D3
-	for <gcc-patches@gcc.gnu.org>; Mon,  5 Oct 2026 15:40:41 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 10FE64BAE7D3
+	by sourceware.org (Postfix) with ESMTPS id 49FC54BA2E0C
+	for <gcc-patches@gcc.gnu.org>; Thu, 17 Dec 2026 06:53:41 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 49FC54BA2E0C
 Authentication-Results: sourceware.org;
  dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=kernel.org
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 10FE64BAE7D3
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 49FC54BA2E0C
 Authentication-Results: sourceware.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1791214841; cv=none;
-	b=pcYQnXn454f5uu4hy1/n5QGbdLTQM7U3FSUMi24V3o/inxVOl+CBDH82kSJe5sxy3ZMoo+/ftRl6c1cWg0+8rK62F11GoKgHnP1uRpt0cYiuh0asXn3Cok7l5TiL9T6HOORsNNWLNkrRLTdXCjROK/M9oEDCaUGwKccNp3Pm7fA=
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1797490421; cv=none;
+	b=Ug4MljckxGE1ddWSKgGtYbctgNOSUSWDykY6GI3vJMhyes9e4sHVtOVS+9s1/OhG7tq/GNBFpiVIVd7AxilC868qxGCwN5y3ljhSQ9xPtCb7SnVVMGQz8howapd0Qrylni1C67/hr5Gel+gvomn0/kZjui+0veenGpB+8hQYI14=
 ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1791214841; c=relaxed/simple;
-	bh=ssb8ADQjAjMNPZcnUC1585ifhulvLGqFpqQU3vCMBKc=;
+	t=1797490421; c=relaxed/simple;
+	bh=8v6thurPOkDw06kuCAXclp/PififfEGTgmTzQjXliyM=;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
- b=ndEIRmtt9Vhm7iZ27iQFqqt5Un33TnJfqyw9teuNueqGBFhr4lz9WIo8hSf89+fZfL5sNOPYO+5dPv7CWOuqcNMGa0V8CcgJx/2oels2m0B+8AQwRmIpqz/WlwDteBKD5znzbYoM9bM5VyCpXDgP2CLlgOQ0kgdvtfdT8PTJaSc=
+ b=KXniD+/6/Mw2dUOz+U/siq1WppJt8DjOXXhPOMpn2ieiHa+4r33pHe0b7dARONaduw0S/1ta7nc59Wp5ozYiXNYJaHlm/xtjSBQco/APvZsI6t3oMheaUcpY78bnM3GG2tcx1FNr+b0P8gP36LU/IpBfqaWpDIS87fWfje4XgAY=
 ARC-Authentication-Results: i=1; sourceware.org;
  dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=a3LttGfT
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 10FE64BAE7D3
+ header.s=k20260515 header.b=Xwj87qqG
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 49FC54BA2E0C
 Authentication-Results: sourceware.org;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=a3LttGfT
+ header.s=k20260515 header.b=Xwj87qqG
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 029DE4478B;
-	Mon,  5 Oct 2026 15:40:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D68191F008A3;
-	Mon,  5 Oct 2026 15:40:39 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1266840BFA;
+	Thu, 17 Dec 2026 06:53:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E534C1F0156F;
+	Thu, 17 Dec 2026 06:53:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1791214839;
-	bh=M9uBshGmf/6cViGU+shvHB1Aw/y5tdxd2+ICqPJvLao=;
+	s=k20260515; t=1797490420;
+	bh=ovfddbCajR8Z+Y/39v9x2w2R2jWe3BhFwZ7eL6fUU+I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a3LttGfTI/BOYUNKm/j2HcCQgO4v5GjRV9KwdwAFC3uV75Nd/E0SSL556N0XrDoVT
-	 eC6W+NflPaBkNMhDQxKqd/b8NRHX3J/L74zm6CyTxaUv2jeHzvriT98L1py7oz1T6y
-	 uZbvrjopPdCG56zENU1O0M3vH52Ou4gp1czVQzf6SBuYJIqhsIsuuKWyYMyClYZa0w
-	 r+GM0934c5z9UoDNfRpHSctCn3q3NgYybzUz6LTM22wf3zOq3RS5vz1OjDClpY4VEJ
-	 5QLgFo0OszjELfxC1FqFcATaB2A31ap9JCMOvdN06DNQmZ1/5bZlho3BUybzHV1stZ
-	 28j+61tOmHpmA==
+	b=Xwj87qqGQ0EDmzu5CCZMZocL3JSmVOffIJllQrel2oXgM/50foJA1gkTJHi+R3+JV
+	 gdG6MyGQwd1u4SeeuMbCU12jYpNgFxdI9v+tC6K9otNSwk/6n9V6B20Bjk7rwFveIQ
+	 5DTcLFZ0pK21vxLg73kmxpBtBpk9kCtOT/eWNXQSkr3wQ9tehd+kDJ0iYYB5EuKrCG
+	 7FMRNC9pTrvKNm8VuKNPYTkmGYc7mcZ4iXq1GpXSuL9J3mqmh6T9Vgr7q45YV7BBj7
+	 UYZleP1P5PwVBNY8YuE7VOPUEjJbKV4V5wQqNQeBus4WBtndBUVsRX0d4ZrFyfEZpL
+	 x/7zyN96SIDTQ==
 From: Kees Cook <kees@kernel.org>
 To: Andrea Pinski <andrew.pinski@oss.qualcomm.com>
 Cc: Kees Cook <kees@kernel.org>,
+	gcc-patches@gcc.gnu.org,
+	linux-hardening@vger.kernel.org,
+	Jeff Law <jeffrey.law@oss.qualcomm.com>,
 	Richard Biener <rguenther@suse.de>,
-	Jeffrey Law <jefflaw@qti.qualcomm.com>,
 	Joseph Myers <josmyers@redhat.com>,
 	Jakub Jelinek <jakub@redhat.com>,
 	Martin Uecker <uecker@tugraz.at>,
@@ -66,30 +68,30 @@ Cc: Kees Cook <kees@kernel.org>,
 	Joao Moreira <joao@overdrivepizza.com>,
 	Nathan Chancellor <nathan@kernel.org>,
 	Bill Wendling <morbo@google.com>,
-	"Osterlund Sebastian" <sebastian.osterlund@intel.com>,
-	"Constable Scott D" <scott.d.constable@intel.com>,
-	gcc-patches@gcc.gnu.org,
-	linux-hardening@vger.kernel.org
-Subject: [PATCH v17 4/7] x86: Add x86_64 Kernel Control Flow Integrity
+	Osterlund Sebastian <sebastian.osterlund@intel.com>,
+	Constable Scott D <scott.d.constable@intel.com>,
+	Siddhesh Poyarekar <siddhesh@gotplt.org>,
+	David Malcolm <dmalcolm@redhat.com>
+Subject: [PATCH v18 4/7] x86: Add x86_64 Kernel Control Flow Integrity
  implementation
-Date: Mon,  5 Oct 2026 08:40:33 -0700
-Message-ID: <20261005154039.1464721-4-kees@kernel.org>
+Date: Wed, 16 Dec 2026 22:53:34 -0800
+Message-ID: <20261217065339.314033-4-kees@kernel.org>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261005154028.out.839-kees@kernel.org>
-References: <20261005154028.out.839-kees@kernel.org>
+In-Reply-To: <20261217065331.too.717-kees@kernel.org>
+References: <20261217065331.too.717-kees@kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=57508; i=kees@kernel.org;
- h=from:subject; bh=ssb8ADQjAjMNPZcnUC1585ifhulvLGqFpqQU3vCMBKc=;
- b=owGbwMvMwCVmps19z/KJym7G02pJDFmHj3zOWHP6QMHGFuO+I3fOSPw5rfd3EUfhh+C4dyF1E
- xie33iwoKOUhUGMi0FWTJElyM49zsXjbXu4+1xFmDmsTCBDGLg4BWAi/amMDFuufl5rLFiu7dky
- XV1u34uAVPFtqWL3JhS9Wn7lStKeB+kM/8zPRW51Otd3V/SM4aLY3dW7VIXuVzRPCn7VX6izy2/
- BNW4A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=57429; i=kees@kernel.org;
+ h=from:subject; bh=8v6thurPOkDw06kuCAXclp/PififfEGTgmTzQjXliyM=;
+ b=owGbwMvMwCVmps19z/KJym7G02pJDNnKbR+MCz615ImcLP/JUq5Tb234/eJh5cVnYyU/T5nUc
+ 2vp3BOlHaUsDGJcDLJiiixBdu5xLh5v28Pd5yrCzGFlAhnCwMUpABNpDmdkmOP0bYH153aHkxoT
+ 3/PpPEjW5HjLJHgn5GDoilM/+H/MWczIMNf4482/rC/Xn/G4m/fIta/4XnTRuwhdrrwHO/pDZlo
+ 9ZgEA
 X-Developer-Key: i=kees@kernel.org; a=openpgp;
  fpr=A5C3F68F229DD60F723E6E138972F4DFDC6DC026
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Spam-Status: No,
- score=-9.9 required=5.0 tests=BAYES_00,DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,LOTS_OF_MONEY,SPF_HELO_NONE,SPF_PASS,TXREP
+ score=-10.3 required=5.0 tests=BAYES_00,DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,LOTS_OF_MONEY,RCVD_IN_DNSWL_NONE,SPF_HELO_NONE,SPF_PASS,TXREP
  shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <gcc-patches.gcc.gnu.org>
@@ -176,7 +178,7 @@ Signed-off-by: Kees Cook <kees@kernel.org>
  gcc/config/i386/i386.h                        |   3 +-
  gcc/config/i386/i386.md                       |  63 ++++--
  gcc/config/i386/i386-expand.cc                |  28 ++-
- gcc/config/i386/i386.cc                       | 210 +++++++++++++++++-
+ gcc/config/i386/i386.cc                       | 208 +++++++++++++++++-
  gcc/doc/invoke.texi                           |  46 ++++
  gcc/testsuite/gcc.dg/kcfi/kcfi-adjacency.c    |  17 ++
  gcc/testsuite/gcc.dg/kcfi/kcfi-basics.c       |  21 ++
@@ -202,7 +204,7 @@ Signed-off-by: Kees Cook <kees@kernel.org>
  .../gcc.dg/kcfi/kcfi-x86-retpoline-r11.c      |  40 ++++
  gcc/common.opt                                |   8 +
  gcc/opts.cc                                   |   1 +
- 30 files changed, 782 insertions(+), 27 deletions(-)
+ 30 files changed, 780 insertions(+), 27 deletions(-)
  create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-trap-section-per-func.c
  create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-x86-32bit.c
  create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-x86-arity.c
@@ -212,10 +214,10 @@ Signed-off-by: Kees Cook <kees@kernel.org>
  create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-x86-retpoline-r11.c
 
 diff --git a/gcc/config/i386/i386-protos.h b/gcc/config/i386/i386-protos.h
-index 4e56bf70c8d5..dbf40eaa3c67 100644
+index 5ac19622f865..b0abaae6aeab 100644
 --- a/gcc/config/i386/i386-protos.h
 +++ b/gcc/config/i386/i386-protos.h
-@@ -376,7 +376,7 @@ extern enum attr_cpu ix86_schedule;
+@@ -380,7 +380,7 @@ extern enum attr_cpu ix86_schedule;
  #endif
  
  extern bool ix86_nopic_noplt_attribute_p (rtx call_op);
@@ -225,10 +227,10 @@ index 4e56bf70c8d5..dbf40eaa3c67 100644
  extern const char * ix86_output_function_return (bool long_p);
  extern const char * ix86_output_indirect_function_return (rtx ret_op);
 diff --git a/gcc/config/i386/i386.h b/gcc/config/i386/i386.h
-index 47725c560906..678aff983bcb 100644
+index 04237e91764e..fc6cf0a24716 100644
 --- a/gcc/config/i386/i386.h
 +++ b/gcc/config/i386/i386.h
-@@ -3108,7 +3108,8 @@ extern void debug_dispatch_window (int);
+@@ -3109,7 +3109,8 @@ extern void debug_dispatch_window (int);
  
  #define TARGET_INDIRECT_BRANCH_REGISTER \
    (ix86_indirect_branch_register \
@@ -239,10 +241,10 @@ index 47725c560906..678aff983bcb 100644
  #define IX86_HLE_ACQUIRE (1 << 16)
  #define IX86_HLE_RELEASE (1 << 17)
 diff --git a/gcc/config/i386/i386.md b/gcc/config/i386/i386.md
-index 0d4749e6e091..4b249d234c76 100644
+index fe6e3a7ff0ed..07f76dc9778b 100644
 --- a/gcc/config/i386/i386.md
 +++ b/gcc/config/i386/i386.md
-@@ -21165,11 +21165,19 @@
+@@ -21529,11 +21529,19 @@
    DONE;
  })
  
@@ -264,7 +266,7 @@ index 0d4749e6e091..4b249d234c76 100644
    [(set_attr "type" "call")])
  
  ;; This covers both call and sibcall since only GOT slot is allowed.
-@@ -21180,7 +21188,8 @@
+@@ -21544,7 +21552,8 @@
    "TARGET_X32 && !TARGET_INDIRECT_BRANCH_REGISTER"
  {
    rtx fnaddr = gen_const_mem (DImode, XEXP (operands[0], 0));
@@ -274,7 +276,7 @@ index 0d4749e6e091..4b249d234c76 100644
  }
    [(set_attr "type" "call")])
  
-@@ -21198,15 +21207,17 @@
+@@ -21562,15 +21571,17 @@
  {
    rtx fnaddr = gen_rtx_PLUS (SImode, operands[0], operands[1]);
    fnaddr = gen_const_mem (SImode, fnaddr);
@@ -295,7 +297,7 @@ index 0d4749e6e091..4b249d234c76 100644
    [(set_attr "type" "call")])
  
  (define_insn "*sibcall_memory"
-@@ -21214,7 +21225,7 @@
+@@ -21578,7 +21589,7 @@
  	 (match_operand 1))
     (unspec [(const_int 0)] UNSPEC_PEEPSIB)]
    "!TARGET_X32 && !TARGET_INDIRECT_BRANCH_REGISTER"
@@ -304,7 +306,7 @@ index 0d4749e6e091..4b249d234c76 100644
    [(set_attr "type" "call")])
  
  (define_peephole2
-@@ -21265,7 +21276,7 @@
+@@ -21629,7 +21640,7 @@
  	(plus:SI (reg:SI SP_REG)
  		 (match_operand:SI 2 "immediate_operand" "i")))]
    "!TARGET_64BIT && !SIBLING_CALL_P (insn)"
@@ -313,7 +315,7 @@ index 0d4749e6e091..4b249d234c76 100644
    [(set_attr "type" "call")])
  
  (define_insn "*sibcall_pop"
-@@ -21275,7 +21286,7 @@
+@@ -21639,7 +21650,7 @@
  	(plus:SI (reg:SI SP_REG)
  		 (match_operand:SI 2 "immediate_operand" "i")))]
    "!TARGET_64BIT && SIBLING_CALL_P (insn)"
@@ -322,7 +324,7 @@ index 0d4749e6e091..4b249d234c76 100644
    [(set_attr "type" "call")])
  
  (define_insn "*sibcall_pop_memory"
-@@ -21286,7 +21297,7 @@
+@@ -21650,7 +21661,7 @@
  		 (match_operand:SI 2 "immediate_operand" "i")))
     (unspec [(const_int 0)] UNSPEC_PEEPSIB)]
    "!TARGET_64BIT && !TARGET_INDIRECT_BRANCH_REGISTER"
@@ -331,7 +333,7 @@ index 0d4749e6e091..4b249d234c76 100644
    [(set_attr "type" "call")])
  
  (define_peephole2
-@@ -21363,12 +21374,22 @@
+@@ -21727,12 +21738,22 @@
    DONE;
  })
  
@@ -356,7 +358,7 @@ index 0d4749e6e091..4b249d234c76 100644
    [(set_attr "type" "callv")])
  
  ;; This covers both call and sibcall since only GOT slot is allowed.
-@@ -21381,7 +21402,8 @@
+@@ -21745,7 +21766,8 @@
    "TARGET_X32 && !TARGET_INDIRECT_BRANCH_REGISTER"
  {
    rtx fnaddr = gen_const_mem (DImode, XEXP (operands[1], 0));
@@ -366,7 +368,7 @@ index 0d4749e6e091..4b249d234c76 100644
  }
    [(set_attr "type" "callv")])
  
-@@ -21400,16 +21422,17 @@
+@@ -21764,16 +21786,17 @@
  {
    rtx fnaddr = gen_rtx_PLUS (SImode, operands[1], operands[2]);
    fnaddr = gen_const_mem (SImode, fnaddr);
@@ -387,7 +389,7 @@ index 0d4749e6e091..4b249d234c76 100644
    [(set_attr "type" "callv")])
  
  (define_insn "*sibcall_value_memory"
-@@ -21418,7 +21441,7 @@
+@@ -21782,7 +21805,7 @@
  	      (match_operand 2)))
     (unspec [(const_int 0)] UNSPEC_PEEPSIB)]
    "!TARGET_X32 && !TARGET_INDIRECT_BRANCH_REGISTER"
@@ -396,7 +398,7 @@ index 0d4749e6e091..4b249d234c76 100644
    [(set_attr "type" "callv")])
  
  (define_peephole2
-@@ -21475,7 +21498,7 @@
+@@ -21839,7 +21862,7 @@
  	(plus:SI (reg:SI SP_REG)
  		 (match_operand:SI 3 "immediate_operand" "i")))]
    "!TARGET_64BIT && !SIBLING_CALL_P (insn)"
@@ -405,7 +407,7 @@ index 0d4749e6e091..4b249d234c76 100644
    [(set_attr "type" "callv")])
  
  (define_insn "*sibcall_value_pop"
-@@ -21486,7 +21509,7 @@
+@@ -21850,7 +21873,7 @@
  	(plus:SI (reg:SI SP_REG)
  		 (match_operand:SI 3 "immediate_operand" "i")))]
    "!TARGET_64BIT && SIBLING_CALL_P (insn)"
@@ -414,7 +416,7 @@ index 0d4749e6e091..4b249d234c76 100644
    [(set_attr "type" "callv")])
  
  (define_insn "*sibcall_value_pop_memory"
-@@ -21498,7 +21521,7 @@
+@@ -21862,7 +21885,7 @@
  		 (match_operand:SI 3 "immediate_operand" "i")))
     (unspec [(const_int 0)] UNSPEC_PEEPSIB)]
    "!TARGET_64BIT && !TARGET_INDIRECT_BRANCH_REGISTER"
@@ -424,7 +426,7 @@ index 0d4749e6e091..4b249d234c76 100644
  
  (define_peephole2
 diff --git a/gcc/config/i386/i386-expand.cc b/gcc/config/i386/i386-expand.cc
-index 9e112d017345..a93f81f29518 100644
+index c2e2e8dee537..12082b9ffcf4 100644
 --- a/gcc/config/i386/i386-expand.cc
 +++ b/gcc/config/i386/i386-expand.cc
 @@ -94,6 +94,7 @@ along with GCC; see the file COPYING3.  If not see
@@ -435,7 +437,7 @@ index 9e112d017345..a93f81f29518 100644
  #include "function-abi.h"
  
  /* Split one or more double-mode RTL references into pairs of half-mode
-@@ -11348,9 +11349,10 @@ ix86_expand_call (rtx retval, rtx fnaddr, rtx callarg1,
+@@ -11574,9 +11575,10 @@ ix86_expand_call (rtx retval, rtx fnaddr, rtx callarg1,
    rtx vec[3];
    rtx use = NULL, call;
    unsigned int vec_len = 0;
@@ -447,7 +449,7 @@ index 9e112d017345..a93f81f29518 100644
      {
        fndecl = SYMBOL_REF_DECL (XEXP (fnaddr, 0));
        if (fndecl)
-@@ -11374,7 +11376,7 @@ ix86_expand_call (rtx retval, rtx fnaddr, rtx callarg1,
+@@ -11600,7 +11602,7 @@ ix86_expand_call (rtx retval, rtx fnaddr, rtx callarg1,
    if (TARGET_MACHO && !TARGET_64BIT)
      {
  #if TARGET_MACHO
@@ -456,7 +458,7 @@ index 9e112d017345..a93f81f29518 100644
  	fnaddr = machopic_indirect_call_target (fnaddr);
  #endif
      }
-@@ -11458,7 +11460,7 @@ ix86_expand_call (rtx retval, rtx fnaddr, rtx callarg1,
+@@ -11684,7 +11686,7 @@ ix86_expand_call (rtx retval, rtx fnaddr, rtx callarg1,
    if (ix86_cmodel == CM_LARGE_PIC
        && !TARGET_PECOFF
        && MEM_P (fnaddr)
@@ -465,7 +467,7 @@ index 9e112d017345..a93f81f29518 100644
        && !local_symbolic_operand (XEXP (fnaddr, 0), VOIDmode))
      fnaddr = gen_rtx_MEM (QImode, construct_plt_address (XEXP (fnaddr, 0)));
    /* Since x32 GOT slot is 64 bit with zero upper 32 bits, indirect
-@@ -11490,6 +11492,26 @@ ix86_expand_call (rtx retval, rtx fnaddr, rtx callarg1,
+@@ -11716,6 +11718,26 @@ ix86_expand_call (rtx retval, rtx fnaddr, rtx callarg1,
  
    call = gen_rtx_CALL (VOIDmode, fnaddr, callarg1);
  
@@ -493,7 +495,7 @@ index 9e112d017345..a93f81f29518 100644
      call = gen_rtx_SET (retval, call);
    vec[vec_len++] = call;
 diff --git a/gcc/config/i386/i386.cc b/gcc/config/i386/i386.cc
-index e9015d2427e7..2de84b7a3253 100644
+index eabc592d5620..d1504118f732 100644
 --- a/gcc/config/i386/i386.cc
 +++ b/gcc/config/i386/i386.cc
 @@ -99,6 +99,7 @@ along with GCC; see the file COPYING3.  If not see
@@ -531,7 +533,7 @@ index e9015d2427e7..2de84b7a3253 100644
  /* Define parameter passing and return registers.  */
  
  static int const x86_64_int_parameter_registers[6] =
-@@ -17760,11 +17781,89 @@ ix86_output_indirect_function_return (rtx ret_op)
+@@ -18304,11 +18325,87 @@ ix86_output_indirect_function_return (rtx ret_op)
    return "";
  }
  
@@ -583,16 +585,14 @@ index e9015d2427e7..2de84b7a3253 100644
 +      rtx scratch_reg = gen_rtx_REG (SImode, target_is_r10 ? R11_REG : R10_REG);
 +
 +      /* Get KCFI type ID from operand 2.  */
-+      uint32_t type_id = UINTVAL (operands[2]);
-+
-+      /* Convert to inverse for the check (0 - hash).  */
-+      uint32_t inverse_type_id = (uint32_t)(0 - type_id);
++      unsigned HOST_WIDE_INT type_id = UINTVAL (operands[2]);
 +
 +      /* Calculate offset to typeid from target address.  */
 +      HOST_WIDE_INT offset = -kcfi_get_typeid_offset ();
 +
-+      /* Output complete KCFI check sequence.  */
-+      rtx inverse_type_id_rtx = gen_int_mode (inverse_type_id, SImode);
++      /* Output complete KCFI check sequence, starting with the inverse of
++	 the type ID (0 - hash).  */
++      rtx inverse_type_id_rtx = gen_int_mode (-type_id, SImode);
 +      rtx mov_operands[2] = { inverse_type_id_rtx, scratch_reg };
 +      output_asm_insn ("movl\t$%c0, %1", mov_operands);
 +
@@ -623,7 +623,7 @@ index e9015d2427e7..2de84b7a3253 100644
    bool direct_p = constant_call_address_operand (call_op, VOIDmode);
    bool output_indirect_p
      = (!TARGET_SEH
-@@ -29632,6 +29731,113 @@ ix86_set_handled_components (sbitmap components)
+@@ -30705,6 +30802,113 @@ ix86_set_handled_components (sbitmap components)
        }
  }
  
@@ -647,11 +647,11 @@ index e9015d2427e7..2de84b7a3253 100644
 +/* Return x86-64 specific function arity (number of integer register
 +   arguments) of the given FNDECL.  */
 +
-+static uint8_t
++static int
 +ix86_kcfi_compute_type_arity (tree fndecl)
 +{
 +  tree args;
-+  uint8_t arity = 0;
++  int arity = 0;
 +
 +  /* Only count arity if requested.  */
 +  if (!flag_sanitize_kcfi_arity)
@@ -691,11 +691,11 @@ index e9015d2427e7..2de84b7a3253 100644
 +ix86_kcfi_emit_type_id (FILE *file, uint32_t type_id, tree fndecl)
 +{
 +  /* Compute function arity.  */
-+  uint8_t arity = ix86_kcfi_compute_type_arity (fndecl);
++  int arity = ix86_kcfi_compute_type_arity (fndecl);
 +
 +  /* Choose register for movl instruction.  */
-+  gcc_assert (arity <= KCFI_ARITY_MAX_INDICATOR);
-+  uint32_t regno = kcfi_arity_register_map[arity];
++  gcc_assert (arity >= 0 && arity <= KCFI_ARITY_MAX_INDICATOR);
++  unsigned int regno = kcfi_arity_register_map[arity];
 +
 +  if (file)
 +    fprintf (file, "\tmovl\t$0x%08x, %%e%s\n", type_id, reg_names[regno]);
@@ -738,12 +738,12 @@ index e9015d2427e7..2de84b7a3253 100644
  #define TARGET_SHRINK_WRAP_GET_SEPARATE_COMPONENTS ix86_get_separate_components
  #undef TARGET_SHRINK_WRAP_COMPONENTS_FOR_BB
 diff --git a/gcc/doc/invoke.texi b/gcc/doc/invoke.texi
-index f8a325b5153a..da258175b497 100644
+index 1c4224947523..c4036fb77c58 100644
 --- a/gcc/doc/invoke.texi
 +++ b/gcc/doc/invoke.texi
-@@ -17551,6 +17551,52 @@ The type identifier is placed before the function entry point,
- allowing runtime verification without additional metadata structures,
- and without changing the entry points of the target functions.
+@@ -17622,6 +17622,52 @@ and without changing the entry points of the target functions.  The
+ type identifier is aligned to at least 4 bytes, so that it can be loaded
+ without an unaligned access.
  
 +Platform-specific implementation details:
 +
@@ -1455,7 +1455,7 @@ index 000000000000..056068b4f197
 +/* Should have exactly 2 KCFI traps (one per function) */
 +/* { dg-final { scan-assembler-times {ud2} 2 } } */
 diff --git a/gcc/common.opt b/gcc/common.opt
-index 69a55b8d40d6..1dde799a932c 100644
+index 321b689a3949..be4f03eb6e21 100644
 --- a/gcc/common.opt
 +++ b/gcc/common.opt
 @@ -1165,6 +1165,14 @@ Enum(sanitize_coverage) String(trace-pc) Value(SANITIZE_COV_TRACE_PC)
@@ -1474,10 +1474,10 @@ index 69a55b8d40d6..1dde799a932c 100644
  Common Joined RejectNegative Var(common_deferred_options) Defer
  -fasan-shadow-offset=<number>	Use custom shadow memory offset.
 diff --git a/gcc/opts.cc b/gcc/opts.cc
-index ad1fd54d2792..6382550110ac 100644
+index 624ad1d1cac4..f21c4c8bd12a 100644
 --- a/gcc/opts.cc
 +++ b/gcc/opts.cc
-@@ -2853,6 +2853,7 @@ common_handle_option (struct gcc_options *opts,
+@@ -2854,6 +2854,7 @@ common_handle_option (struct gcc_options *opts,
  	  SET_OPTION_IF_UNSET (opts, opts_set, param_asan_stack, 0);
  	  SET_OPTION_IF_UNSET (opts, opts_set, param_asan_protect_allocas, 0);
  	  SET_OPTION_IF_UNSET (opts, opts_set, param_asan_use_after_return, 0);

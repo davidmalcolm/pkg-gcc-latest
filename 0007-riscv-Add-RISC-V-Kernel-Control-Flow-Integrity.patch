@@ -1,51 +1,53 @@
-Return-Path: <SRS0=XJxZ=H3=kernel.org=kees@sourceware.org>
+Return-Path: <SRS0=1WSI=KE=kernel.org=kees@sourceware.org>
 Received: from sea.source.kernel.org (sea.source.kernel.org
  [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
-	by sourceware.org (Postfix) with ESMTPS id 30A824BA79A4
-	for <gcc-patches@gcc.gnu.org>; Mon,  5 Oct 2026 15:40:49 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 30A824BA79A4
+	by sourceware.org (Postfix) with ESMTPS id C523B4BA2E16
+	for <gcc-patches@gcc.gnu.org>; Thu, 17 Dec 2026 06:53:44 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org C523B4BA2E16
 Authentication-Results: sourceware.org;
  dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=kernel.org
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 30A824BA79A4
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org C523B4BA2E16
 Authentication-Results: sourceware.org;
  arc=none smtp.remote-ip=2600:3c0a:e001:78e:0:1991:8:25
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1791214849; cv=none;
-	b=qZuClfgu725/sFfdOeQlF/VsPyNkHgAX/AmiJGDyf8jkQvk5QNLGE7ZlSJqRZY26N+ItGjAwVzrONKsT8Kef/cZDjyGTJqdqoOV1S46RpcXnKPYJomiew5M6V27yc234eu2L53ZAOsZs0iJCR1tBbaL/scwj6iuxoldoaqAMKLk=
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1797490425; cv=none;
+	b=KXruKmMhU5F67TgauLF3pb4ZyW/U/fZXsPgHI/D5h1b8Mu6NCDZi2lB5/BuZT1KZZxC/l/u5zcdlby7kOfzpWns/CFNX+AF9pUvyYrKOhmcWZDp9NpTGYCgb71bROwOZe+VrcB8fNL8SEw7pfoThkewJGK5pS5qiSXiEqYXOfHs=
 ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1791214849; c=relaxed/simple;
-	bh=AjGjofX4tNj4NATIU1oL0UUQ8HxtXkWCab+U1YO4fcM=;
+	t=1797490425; c=relaxed/simple;
+	bh=mfcbasaDOj0NndQmENfu24b/1ztuj2X2MuJMqfGhk1k=;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
- b=BPzxR7+jcJiJORoP0822UghHhKl51ENI3TuHied05BkfOnOtsd+C7bET1zrSACFTQYuxaCi7QxFKSJc878tbBqSwKyWi8XQH2lALuYnnJvgsTfm/BY0NUIZpahcYq0AxrGms13cGir+/0O16YaSqsG84wPiLFlRKQ5WMlo0F6U8=
+ b=wRUVDYQWOk7aqfHegjtEpqeuknfX9zxGXOmAO7Zn+guRIjoJ527gNMbS6qaMLOtTcm+qEstlB5LMpGe6DzZuSes9ekj9Eff29abxrJnePsFU2ioCLvmlLm9p+YhflQtQmXJWVRyHacKHhEJy+s2zL0MAmtKuoEPZKzh52vQruzI=
 ARC-Authentication-Results: i=1; sourceware.org;
  dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=hljzJrpF
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 30A824BA79A4
+ header.s=k20260515 header.b=Uz7K07Ug
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org C523B4BA2E16
 Authentication-Results: sourceware.org;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=hljzJrpF
+ header.s=k20260515 header.b=Uz7K07Ug
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1D706447BC;
-	Mon,  5 Oct 2026 15:40:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00AF41F008A1;
-	Mon,  5 Oct 2026 15:40:40 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 305B246821;
+	Thu, 17 Dec 2026 06:53:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DB3F1F01566;
+	Thu, 17 Dec 2026 06:53:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1791214840;
-	bh=7x3nIH/VhwYOlXaEgzirr8LEVMKrUneMDjg+nDOumoE=;
+	s=k20260515; t=1797490420;
+	bh=KS4nW+NZBZ1U4G1XFCf3k5V5wyp0uu240/ug7NaOy0I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hljzJrpFS2FCiEp8wPvhc2GllCgmVOAsKLMZcUHcpSDAx/i2ku9hjnaxn5msj9o3n
-	 IAWlE6Vvqxkt0qg6AVfpPo2nX6VUKJqLFuKflI6yDPIhyryKeFdNspJ6UoFwzDBj3S
-	 cxtBOUQXC97PO5STGnX7T2fHcK8aIkLqlBNUzsqCWfU9AGjkBpEe2p34TeoXVvkQx7
-	 WfOlLpVkOE/uEDq8csUdmKTzznLB3AioAU1cbfGRPlrX+GmDW8bGjaXlp+h8UqdCPC
-	 S2Hd1gWCZxvWKIaCUJrAUJDNcKuzvruXgpLn5wJftauwlleorCy5L4TJ6OhWxzmZhN
-	 vQ9XLj6n5BfEw==
+	b=Uz7K07UgzfAziZtxXxp3234z3bT7A+rGA2qMD0SqgXMmCRrdy/UDC3ifDhl0JHE8L
+	 nI0MPD5PYhPQoduaj7PGsx1wBRvl7DpF+IyPoRe4lsXEws7OplRKvCS+Ba/ql/Vc4N
+	 fBHFeq2BNVch9SRr5ynOxYtm+/CEtiByA/UCVvQ9irqEzJqU4vd1oaPfYHpqBv2o0m
+	 4oD6yN5vrHShXLgyMVLrQ5S5Y0975dM0svomJEIT/8dstf880x5YA6V1pvhkkwGozR
+	 6pY52/4QtzdhP4qn4e2s56M4EcAaa79mq9Y5sePI1Z0skOCyJT3zSVD4Oc2uuMMgRr
+	 mJDwLsSkTF48Q==
 From: Kees Cook <kees@kernel.org>
 To: Andrea Pinski <andrew.pinski@oss.qualcomm.com>
 Cc: Kees Cook <kees@kernel.org>,
+	gcc-patches@gcc.gnu.org,
+	linux-hardening@vger.kernel.org,
+	Jeff Law <jeffrey.law@oss.qualcomm.com>,
 	Richard Biener <rguenther@suse.de>,
-	Jeffrey Law <jefflaw@qti.qualcomm.com>,
 	Joseph Myers <josmyers@redhat.com>,
 	Jakub Jelinek <jakub@redhat.com>,
 	Martin Uecker <uecker@tugraz.at>,
@@ -68,29 +70,29 @@ Cc: Kees Cook <kees@kernel.org>,
 	Joao Moreira <joao@overdrivepizza.com>,
 	Nathan Chancellor <nathan@kernel.org>,
 	Bill Wendling <morbo@google.com>,
-	"Osterlund Sebastian" <sebastian.osterlund@intel.com>,
-	"Constable Scott D" <scott.d.constable@intel.com>,
-	gcc-patches@gcc.gnu.org,
-	linux-hardening@vger.kernel.org
-Subject: [PATCH v17 7/7] riscv: Add RISC-V Kernel Control Flow Integrity
+	Osterlund Sebastian <sebastian.osterlund@intel.com>,
+	Constable Scott D <scott.d.constable@intel.com>,
+	Siddhesh Poyarekar <siddhesh@gotplt.org>,
+	David Malcolm <dmalcolm@redhat.com>
+Subject: [PATCH v18 7/7] riscv: Add RISC-V Kernel Control Flow Integrity
  implementation
-Date: Mon,  5 Oct 2026 08:40:36 -0700
-Message-ID: <20261005154039.1464721-7-kees@kernel.org>
+Date: Wed, 16 Dec 2026 22:53:37 -0800
+Message-ID: <20261217065339.314033-7-kees@kernel.org>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261005154028.out.839-kees@kernel.org>
-References: <20261005154028.out.839-kees@kernel.org>
+In-Reply-To: <20261217065331.too.717-kees@kernel.org>
+References: <20261217065331.too.717-kees@kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=40744; i=kees@kernel.org;
- h=from:subject; bh=AjGjofX4tNj4NATIU1oL0UUQ8HxtXkWCab+U1YO4fcM=;
- b=owGbwMvMwCVmps19z/KJym7G02pJDFmHj3xRVzkocUJsRc2vmOwbr5YaLND54RmS22saeVZtz
- ZYws6V6HaUsDGJcDLJiiixBdu5xLh5v28Pd5yrCzGFlAhnCwMUpABP538zIsPX+rDdr/N2WfdAw
- t9qyWFgy9gHXLpPajUwKp7nW7+yY5MTwv0Tu+bm/D66/PiT19+O09fMrm5+wzzab3dpTqS/efOt
- /CC8A
+X-Developer-Signature: v=1; a=openpgp-sha256; l=44187; i=kees@kernel.org;
+ h=from:subject; bh=mfcbasaDOj0NndQmENfu24b/1ztuj2X2MuJMqfGhk1k=;
+ b=owGbwMvMwCVmps19z/KJym7G02pJDNnKbR+vJR/fwfZuhz9/7/s3p37tjY8Km7/LiVfK7kKV5
+ sayI//+dZSyMIhxMciKKbIE2bnHuXi8bQ93n6sIM4eVCWQIAxenAExExYnhn7V1e7LQf5kjAcvm
+ fyg6sfPmBZuV077OUxVZdf31u4kGyU0MfzhbDv6YY1bInWfY57PP4Nlh6S+v+SSPN7wt3L834kn
+ IIRYA
 X-Developer-Key: i=kees@kernel.org; a=openpgp;
  fpr=A5C3F68F229DD60F723E6E138972F4DFDC6DC026
 Content-Transfer-Encoding: 8bit
 X-Spam-Status: No,
- score=-11.0 required=5.0 tests=BAYES_00,DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,SPF_HELO_NONE,SPF_PASS,TXREP
+ score=-11.4 required=5.0 tests=BAYES_00,DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,SPF_HELO_NONE,SPF_PASS,TXREP
  shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <gcc-patches.gcc.gnu.org>
@@ -131,6 +133,8 @@ gcc/ChangeLog:
 	(riscv_maybe_wrap_call_value_with_kcfi): New function, to
 	wrap calls with return values.
 	(riscv_output_kcfi_insn): New function to emit KCFI assembly.
+	(riscv_kcfi_nop_size): New function.
+	(TARGET_KCFI_NOP_SIZE): Define.
 	* config/riscv/riscv.md: Add KCFI RTL patterns and hook expansion.
 	* doc/invoke.texi: Document riscv nuances.
 
@@ -156,12 +160,14 @@ gcc/testsuite/ChangeLog:
 	* gcc.dg/kcfi/kcfi-riscv-fixed-t1.c: New test.
 	* gcc.dg/kcfi/kcfi-riscv-fixed-t2.c: New test.
 	* gcc.dg/kcfi/kcfi-riscv-fixed-t3.c: New test.
+	* gcc.dg/kcfi/kcfi-riscv-patchable-norvc.c: New test.
+	* gcc.dg/kcfi/kcfi-riscv-preamble-align.c: New test.
 
 Signed-off-by: Kees Cook <kees@kernel.org>
 ---
  gcc/config/riscv/riscv-protos.h               |   3 +
  gcc/config/riscv/riscv.md                     |  76 ++++++-
- gcc/config/riscv/riscv.cc                     | 199 ++++++++++++++++++
+ gcc/config/riscv/riscv.cc                     | 200 ++++++++++++++++++
  gcc/doc/invoke.texi                           |  17 ++
  gcc/testsuite/gcc.dg/kcfi/kcfi-adjacency.c    |  18 ++
  gcc/testsuite/gcc.dg/kcfi/kcfi-basics.c       |  22 +-
@@ -173,24 +179,28 @@ Signed-off-by: Kees Cook <kees@kernel.org>
  gcc/testsuite/gcc.dg/kcfi/kcfi-no-sanitize.c  |   1 +
  .../gcc.dg/kcfi/kcfi-offset-validation.c      |   3 +
  .../gcc.dg/kcfi/kcfi-patchable-entry-only.c   |   9 +-
- .../gcc.dg/kcfi/kcfi-patchable-large.c        |  10 +-
- .../gcc.dg/kcfi/kcfi-patchable-medium.c       |   9 +-
- .../gcc.dg/kcfi/kcfi-patchable-prefix-only.c  |   9 +-
+ .../gcc.dg/kcfi/kcfi-patchable-large.c        |  13 +-
+ .../gcc.dg/kcfi/kcfi-patchable-medium.c       |  12 +-
+ .../gcc.dg/kcfi/kcfi-patchable-prefix-only.c  |  12 +-
  gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-32bit.c  |   7 +
  .../gcc.dg/kcfi/kcfi-riscv-fixed-t1.c         |   7 +
  .../gcc.dg/kcfi/kcfi-riscv-fixed-t2.c         |   7 +
  .../gcc.dg/kcfi/kcfi-riscv-fixed-t3.c         |   7 +
+ .../gcc.dg/kcfi/kcfi-riscv-patchable-norvc.c  |  23 ++
+ .../gcc.dg/kcfi/kcfi-riscv-preamble-align.c   |   8 +
  gcc/testsuite/gcc.dg/kcfi/kcfi-tail-calls.c   |  23 ++
  .../gcc.dg/kcfi/kcfi-trap-section-per-func.c  |   2 +-
  gcc/testsuite/gcc.dg/kcfi/kcfi-trap-section.c |   5 +-
- 24 files changed, 466 insertions(+), 17 deletions(-)
+ 26 files changed, 507 insertions(+), 17 deletions(-)
  create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-32bit.c
  create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-fixed-t1.c
  create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-fixed-t2.c
  create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-fixed-t3.c
+ create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-patchable-norvc.c
+ create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-preamble-align.c
 
 diff --git a/gcc/config/riscv/riscv-protos.h b/gcc/config/riscv/riscv-protos.h
-index c0fb28397809..44f497882ff7 100644
+index 415db39a4b99..0040476c0898 100644
 --- a/gcc/config/riscv/riscv-protos.h
 +++ b/gcc/config/riscv/riscv-protos.h
 @@ -127,6 +127,9 @@ extern void riscv_split_doubleword_move (rtx, rtx);
@@ -204,10 +214,10 @@ index c0fb28397809..44f497882ff7 100644
  extern void riscv_declare_function_size (FILE *, const char *, tree);
  extern void riscv_asm_output_alias (FILE *, const tree, const tree);
 diff --git a/gcc/config/riscv/riscv.md b/gcc/config/riscv/riscv.md
-index cfac4c960bf1..e02b3fc33dfc 100644
+index 898865231723..e2ebeee59808 100644
 --- a/gcc/config/riscv/riscv.md
 +++ b/gcc/config/riscv/riscv.md
-@@ -4237,10 +4237,24 @@
+@@ -4260,10 +4260,24 @@
    ""
  {
    rtx target = riscv_legitimize_call_address (XEXP (operands[0], 0), true);
@@ -233,7 +243,7 @@ index cfac4c960bf1..e02b3fc33dfc 100644
  (define_insn "sibcall_internal"
    [(call (mem:SI (match_operand 0 "call_insn_operand" "j,S,U"))
  	 (match_operand 1 "" ""))]
-@@ -4259,11 +4273,25 @@
+@@ -4282,11 +4296,25 @@
    ""
  {
    rtx target = riscv_legitimize_call_address (XEXP (operands[1], 0), true);
@@ -261,7 +271,7 @@ index cfac4c960bf1..e02b3fc33dfc 100644
  (define_insn "sibcall_value_internal"
    [(set (match_operand 0 "" "")
  	(call (mem:SI (match_operand 1 "call_insn_operand" "j,S,U"))
-@@ -4281,15 +4309,31 @@
+@@ -4304,15 +4332,31 @@
  	      (use (match_operand 2 ""))])]
    ""
  {
@@ -295,7 +305,7 @@ index cfac4c960bf1..e02b3fc33dfc 100644
  (define_insn "call_internal"
    [(call (mem:SI (match_operand 0 "call_insn_operand" "l,S,U"))
  	 (match_operand 1 "" ""))
-@@ -4339,16 +4383,32 @@
+@@ -4362,16 +4406,32 @@
  	      (use (match_operand 3 ""))])]
    ""
  {
@@ -332,7 +342,7 @@ index cfac4c960bf1..e02b3fc33dfc 100644
    [(set (match_operand 0 "" "")
  	(call (mem:SI (match_operand 1 "call_insn_operand" "l,S,U"))
 diff --git a/gcc/config/riscv/riscv.cc b/gcc/config/riscv/riscv.cc
-index ae3fd8e3d72b..13907a90d7f1 100644
+index 78b3f02030d3..75300fed7d04 100644
 --- a/gcc/config/riscv/riscv.cc
 +++ b/gcc/config/riscv/riscv.cc
 @@ -82,6 +82,7 @@ along with GCC; see the file COPYING3.  If not see
@@ -343,7 +353,7 @@ index ae3fd8e3d72b..13907a90d7f1 100644
  
  /* This file should be included last.  */
  #include "target-def.h"
-@@ -12344,6 +12345,180 @@ riscv_convert_vector_chunks (struct gcc_options *opts)
+@@ -12746,6 +12747,168 @@ riscv_convert_vector_chunks (struct gcc_options *opts)
      return 1;
  }
  
@@ -421,8 +431,9 @@ index ae3fd8e3d72b..13907a90d7f1 100644
 +  rtx target_reg = operands[0];
 +  gcc_assert (REG_P (target_reg));
 +
-+  /* Get KCFI type ID.  */
-+  uint32_t expected_type = UINTVAL (operands[2]);
++  /* Get KCFI type ID, sign-extended from bit 31 as the lw that loads the
++     actual type ID and the addiw that builds the expected one do.  */
++  HOST_WIDE_INT expected_type = sext_hwi (INTVAL (operands[2]), 32);
 +
 +  /* Calculate typeid offset from call target.  */
 +  HOST_WIDE_INT offset = -kcfi_get_typeid_offset ();
@@ -445,24 +456,13 @@ index ae3fd8e3d72b..13907a90d7f1 100644
 +  ASM_GENERATE_INTERNAL_LABEL (trap_name, "Lkcfi_trap", labelno);
 +  ASM_GENERATE_INTERNAL_LABEL (call_name, "Lkcfi_call", labelno);
 +
-+  /* Split expected_type for RISC-V immediate encoding.
-+     If bit 11 is set, increment upper 20 bits to compensate for sign
-+     extension.  */
-+  int32_t lo12 = ((int32_t)(expected_type << 20)) >> 20;
-+  uint32_t hi20 = ((expected_type >> 12)
-+		    + ((expected_type & 0x800) ? 1 : 0)) & 0xFFFFF;
++  /* Split expected_type for RISC-V immediate encoding.  Adding 0x800
++     before the shift increments the upper 20 bits when bit 11 is set, to
++     compensate for addiw sign-extending the lower 12.  */
++  HOST_WIDE_INT lo12 = sext_hwi (expected_type, 12);
++  HOST_WIDE_INT hi20 = ((expected_type + 0x800) >> 12) & 0xFFFFF;
 +
 +  rtx temp_operands[3];
-+
-+  /* The check sequence (typeid load through indirect jump) must be emitted
-+     as a single atomic unit: a mismatch must be caught before the jalr
-+     executes, with no opportunity for the linker or assembler to interleave
-+     anything.  Disable linker relaxation (which can rewrite jalr/call forms
-+     and shift offsets) and the C extension (which can shrink instructions
-+     and perturb sizes the length attribute reports) for the duration.  */
-+  output_asm_insn (".option push", operands);
-+  output_asm_insn (".option norelax", operands);
-+  output_asm_insn (".option norvc", operands);
 +
 +  /* Load actual type from memory at offset.  */
 +  temp_operands[0] = gen_rtx_REG (SImode, temp1_regnum);
@@ -516,17 +516,15 @@ index ae3fd8e3d72b..13907a90d7f1 100644
 +      output_asm_insn ("jalr\t%0, %1, %2", temp_operands);
 +    }
 +
-+  output_asm_insn (".option pop", operands);
-+
 +  return "";
 +}
 +
  /* 'Unpack' up the internal tuning structs and update the options
      in OPTS.  The caller must have set up selected_tune and selected_arch
      as all the other target-specific codegen decisions are
-@@ -17360,6 +17535,30 @@ riscv_memtag_tag_bitsize ()
- #undef TARGET_MEMTAG_TAG_BITSIZE
- #define TARGET_MEMTAG_TAG_BITSIZE riscv_memtag_tag_bitsize
+@@ -17998,6 +18161,43 @@ riscv_memtag_tag_bitsize ()
+ #undef TARGET_UNSPEC_MAY_TRAP_P
+ #define TARGET_UNSPEC_MAY_TRAP_P riscv_unspec_may_trap_p
  
 +/* Return true if the target supports KCFI.
 +   KCFI requires 64-bit mode and the T1, T2, and T3 registers.  */
@@ -552,24 +550,37 @@ index ae3fd8e3d72b..13907a90d7f1 100644
 +#undef TARGET_KCFI_SUPPORTED
 +#define TARGET_KCFI_SUPPORTED riscv_kcfi_supported_p
 +
++/* Return the size of the NOPs the assembler emits for patchable function
++   entries and KCFI preamble padding: with compressed instructions it
++   emits c.nop, which the 4-byte length of the nop insn doesn't show.  */
++
++static int
++riscv_kcfi_nop_size (void)
++{
++  return (TARGET_RVC || TARGET_ZCA) ? 2 : 4;
++}
++
++#undef TARGET_KCFI_NOP_SIZE
++#define TARGET_KCFI_NOP_SIZE riscv_kcfi_nop_size
++
  #undef TARGET_DOCUMENTATION_NAME
  #define TARGET_DOCUMENTATION_NAME "RISC-V"
  
 diff --git a/gcc/doc/invoke.texi b/gcc/doc/invoke.texi
-index f0b1314d1731..b1ebae37ed89 100644
+index c057c7f3a3a8..56afbecf8da4 100644
 --- a/gcc/doc/invoke.texi
 +++ b/gcc/doc/invoke.texi
-@@ -17631,6 +17631,23 @@ allowing the kernel to identify both the KCFI violation and the involved
+@@ -17702,6 +17702,23 @@ allowing the kernel to identify both the KCFI violation and the involved
  registers for detailed diagnostics (eliminating the need for a separate
  @code{.kcfi_traps} section as used on x86_64).
  
 +On 64-bit RISC-V, KCFI type identifiers are emitted as a @code{.word ID}
 +directive (a 32-bit constant) before the function entry, similar to AArch64.
-+RISC-V's natural instruction alignment eliminates the need for
-+additional alignment NOPs.  When used with @option{-fpatchable-function-entry},
-+the type identifier is placed before any prefix NOPs.  The runtime check
-+loads the actual type using @code{lw t1, OFFSET(target_reg)}, where the
-+offset accounts for any prefix NOPs, constructs the expected type using
++When used with @option{-fpatchable-function-entry}, the type identifier is
++placed before any prefix NOPs.  The runtime check loads the actual type
++using @code{lw t1, OFFSET(target_reg)}, where the offset accounts for any
++prefix NOPs (2 bytes each when compressed instructions are enabled, and 4
++bytes otherwise), constructs the expected type using
 +@code{lui} and @code{addiw} instructions into @code{t2}, and compares them
 +with @code{beq}.  @code{t3} is used as an alternative when @code{t1} or
 +@code{t2} is the target call register.  Because of the use of these
@@ -820,10 +831,20 @@ index 612140a0f509..db2ec8a5b64f 100644
 +
  /* { dg-final { check-function-bodies "**" "" "" { target *-*-* } {\.word} } } */
 diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-large.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-large.c
-index 7f7ada17cc14..49a684b7ee15 100644
+index 7f7ada17cc14..02d4bdb7e13b 100644
 --- a/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-large.c
 +++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-large.c
-@@ -21,7 +21,7 @@ int main() {
+@@ -5,6 +5,9 @@
+ /* The typeid offset depends on patchable NOP size (4 bytes in ARM mode,
+    2 bytes in Thumb mode).  Force ARM mode for deterministic offsets.  */
+ /* { dg-additional-options "-marm" { target arm*-*-* } } */
++/* Likewise, RISC-V NOPs are 2 bytes with compressed instructions and 4
++   bytes without (see kcfi-riscv-patchable-norvc.c).  */
++/* { dg-additional-options "-march=rv64gc -mabi=lp64d" { target riscv*-*-* } } */
+ 
+ void test_function(void) {
+ }
+@@ -21,7 +24,7 @@ int main() {
  */
  
  /*
@@ -832,7 +853,7 @@ index 7f7ada17cc14..49a684b7ee15 100644
  ** .word	0x[0-9a-f]+
  */
  
-@@ -46,4 +46,12 @@ int main() {
+@@ -46,4 +49,12 @@ int main() {
  ** ...
  */
  
@@ -840,16 +861,26 @@ index 7f7ada17cc14..49a684b7ee15 100644
 +/*
 +** main: { target riscv*-*-* }
 +** ...
-+** lw	t1, -48\(a[0-9]+\)
++** lw	t1, -26\(a[0-9]+\)
 +** ...
 +*/
 +
  /* { dg-final { check-function-bodies "**" "" "" { target *-*-* } {\.word} } } */
 diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-medium.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-medium.c
-index 0a1f4e20851f..8d53407789cf 100644
+index 0a1f4e20851f..bb2110d3730f 100644
 --- a/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-medium.c
 +++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-medium.c
-@@ -28,7 +28,7 @@ int main() {
+@@ -5,6 +5,9 @@
+ /* The typeid offset depends on patchable NOP size (4 bytes in ARM mode,
+    2 bytes in Thumb mode).  Force ARM mode for deterministic offsets.  */
+ /* { dg-additional-options "-marm" { target arm*-*-* } } */
++/* Likewise, RISC-V NOPs are 2 bytes with compressed instructions and 4
++   bytes without (see kcfi-riscv-patchable-norvc.c).  */
++/* { dg-additional-options "-march=rv64gc -mabi=lp64d" { target riscv*-*-* } } */
+ 
+ void test_function(void) {
+ }
+@@ -28,7 +31,7 @@ int main() {
  */
  
  /*
@@ -858,23 +889,33 @@ index 0a1f4e20851f..8d53407789cf 100644
  ** .word	0x[0-9a-f]+
  */
  
-@@ -53,4 +53,11 @@ int main() {
+@@ -53,4 +56,11 @@ int main() {
  ** ...
  */
  
 +/*
 +** main: { target riscv*-*-* }
 +** ...
-+** lw	t1, -20\(a[0-9]+\)
++** lw	t1, -12\(a[0-9]+\)
 +** ...
 +*/
 +
  /* { dg-final { check-function-bodies "**" "" "" { target *-*-* } {\.word} } } */
 diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-prefix-only.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-prefix-only.c
-index 548a2f5d8b84..d85f7f907ce5 100644
+index 548a2f5d8b84..6a267d89d05e 100644
 --- a/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-prefix-only.c
 +++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-prefix-only.c
-@@ -29,7 +29,7 @@ int main() {
+@@ -5,6 +5,9 @@
+ /* The typeid offset depends on patchable NOP size (4 bytes in ARM mode,
+    2 bytes in Thumb mode).  Force ARM mode for deterministic offsets.  */
+ /* { dg-additional-options "-marm" { target arm*-*-* } } */
++/* Likewise, RISC-V NOPs are 2 bytes with compressed instructions and 4
++   bytes without (see kcfi-riscv-patchable-norvc.c).  */
++/* { dg-additional-options "-march=rv64gc -mabi=lp64d" { target riscv*-*-* } } */
+ 
+ void test_function(void) {
+ }
+@@ -29,7 +32,7 @@ int main() {
  */
  
  /*
@@ -883,14 +924,14 @@ index 548a2f5d8b84..d85f7f907ce5 100644
  ** .word	0x[0-9a-f]+
  */
  
-@@ -54,4 +54,11 @@ int main() {
+@@ -54,4 +57,11 @@ int main() {
  ** ...
  */
  
 +/*
 +** main: { target riscv*-*-* }
 +** ...
-+** lw	t1, -16\(a[0-9]+\)
++** lw	t1, -10\(a[0-9]+\)
 +** ...
 +*/
 +
@@ -947,6 +988,49 @@ index 000000000000..98b579867a48
 +/* { dg-message "sorry, unimplemented: .-fsanitize=kcfi. not supported" "" { target *-*-* } 0 } */
 +
 +void foo (void) { }
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-patchable-norvc.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-patchable-norvc.c
+new file mode 100644
+index 000000000000..d3f3a58664a0
+--- /dev/null
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-patchable-norvc.c
+@@ -0,0 +1,23 @@
++/* Test the KCFI typeid offset with prefix NOPs and no compressed
++   instructions, where each NOP is 4 bytes (with them, the assembler emits
++   2-byte c.nop; see kcfi-patchable-prefix-only.c).  */
++/* { dg-do compile { target riscv*-*-* } } */
++/* { dg-additional-options "-march=rv64g -mabi=lp64d -fpatchable-function-entry=3,3" } */
++
++void test_function(void) {
++}
++
++int main() {
++    void (*func_ptr)(void) = test_function;
++    func_ptr();
++    return 0;
++}
++
++/*
++** main:
++** ...
++** lw	t1, -16\(a[0-9]+\)
++** ...
++*/
++
++/* { dg-final { check-function-bodies "**" "" "" { target *-*-* } } } */
+diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-preamble-align.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-preamble-align.c
+new file mode 100644
+index 000000000000..feea5aca84f8
+--- /dev/null
++++ b/gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-preamble-align.c
+@@ -0,0 +1,8 @@
++/* Test that the KCFI preamble is aligned to 4 bytes so the type ID load
++   isn't misaligned, though compressed instructions only need 2.  */
++/* { dg-do compile { target riscv*-*-* } } */
++/* { dg-additional-options "-Os -march=rv64gc -mabi=lp64d" } */
++
++void test_function (void) {}
++
++/* { dg-final { scan-assembler {\t\.align\t2\n\t\.globl\ttest_function\n\t\.globl\t__cfi_test_function\n\t\.type\t__cfi_test_function, @function\n__cfi_test_function:\n} } } */
 diff --git a/gcc/testsuite/gcc.dg/kcfi/kcfi-tail-calls.c b/gcc/testsuite/gcc.dg/kcfi/kcfi-tail-calls.c
 index 544ae7807297..f8a76d3ac4f6 100644
 --- a/gcc/testsuite/gcc.dg/kcfi/kcfi-tail-calls.c

@@ -1,51 +1,53 @@
-Return-Path: <SRS0=XJxZ=H3=kernel.org=kees@sourceware.org>
+Return-Path: <SRS0=1WSI=KE=kernel.org=kees@sourceware.org>
 Received: from sea.source.kernel.org (sea.source.kernel.org
  [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
-	by sourceware.org (Postfix) with ESMTPS id EE8644BAE7CC
-	for <gcc-patches@gcc.gnu.org>; Mon,  5 Oct 2026 15:40:40 +0000 (GMT)
-DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org EE8644BAE7CC
+	by sourceware.org (Postfix) with ESMTPS id 07FD44BA2E0B
+	for <gcc-patches@gcc.gnu.org>; Thu, 17 Dec 2026 06:53:40 +0000 (GMT)
+DMARC-Filter: OpenDMARC Filter v1.4.2 sourceware.org 07FD44BA2E0B
 Authentication-Results: sourceware.org;
  dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: sourceware.org; spf=pass smtp.mailfrom=kernel.org
-ARC-Filter: OpenARC Filter v1.0.0 sourceware.org EE8644BAE7CC
+ARC-Filter: OpenARC Filter v1.0.0 sourceware.org 07FD44BA2E0B
 Authentication-Results: sourceware.org;
  arc=none smtp.remote-ip=2600:3c0a:e001:78e:0:1991:8:25
-ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1791214841; cv=none;
-	b=wAmQQ8LJBUDt/5frb/NIdyzfaeHzJ4WFWcWnM70ZmhX8Zit20ISVMvD/FyeNh4JxPPq+1sPD0J9sYO1Scn2nGk9fDF2LapR52iWk91/+aDFfETV0XcLOTXIjOqSFLjnjR0i3kFdvV5qOrZcBJgjHy6Yz3f2ykjGWsTrl/xMKlU8=
+ARC-Seal: i=1; a=rsa-sha256; d=sourceware.org; s=key; t=1797490421; cv=none;
+	b=fol1bGaz5YSkOeGPSMJngmfZ/sS2+NJFzs1oPnbR0EPhCTmmBKniXOFphlOzg5l5/9+Mh/BpPE6d1Wff09tCJ62drERTG019+w9AGVisFVt9/cNrPteh9LWtzdgmCGjYYYh6h0R9yzjLJ9C9zHUJ+5MCPLhjyhn9iRrhtvHsXfw=
 ARC-Message-Signature: i=1; a=rsa-sha256; d=sourceware.org; s=key;
-	t=1791214841; c=relaxed/simple;
-	bh=s0hF4zOxT0EhoQzbmDV4Srmjmwt7PkvOVdCLsmKglzw=;
+	t=1797490421; c=relaxed/simple;
+	bh=gHhMKnkn8sS8fZrqqZpDNYJMZRblGbYvnLGSsp+A7Us=;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
- b=F/F+sB47ZdA6lDnGnzFvKb9ACRIFgPqQw2GuP1hrzQsShU/FYwkZiGSINOYMMDeE4kOzSyFp9SnZJD3ILJsjnMv2O4RsezAN2VpPp1c+H8vMLa/mOlYh/EF5OZW/xhYKKlwx1jvyCX7ciEBjRGhZrA2uxVGsmwFk72c6JBvbZD0=
+ b=JfMlEdM9ZHe43drJ9EHKLA0JUM1dza0RvHlAEGk24rs7DZC4vkwnHFO77W7wQcftN2co6m6eNX2YSkrkVweyd3Ll/adp7qlBcYJCNeNMrkZQbUKNf8TWgyhGdAnPXVdYIK/2QzegY1Dr9cckenIMAWT+iVjMJixNfAbS8WHgELo=
 ARC-Authentication-Results: i=1; sourceware.org;
  dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=grYUME6m
-DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org EE8644BAE7CC
+ header.s=k20260515 header.b=kUi30Oku
+DKIM-Filter: OpenDKIM Filter v2.11.0 sourceware.org 07FD44BA2E0B
 Authentication-Results: sourceware.org;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=grYUME6m
+ header.s=k20260515 header.b=kUi30Oku
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DB00D43C06;
-	Mon,  5 Oct 2026 15:40:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5AD31F00899;
-	Mon,  5 Oct 2026 15:40:39 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id EE1E7467D7;
+	Thu, 17 Dec 2026 06:53:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C35711F01565;
+	Thu, 17 Dec 2026 06:53:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1791214839;
-	bh=dV1lt5xcqZB/12/fFB9uyHr7OhxhiYFp5nETYfDWbEA=;
+	s=k20260515; t=1797490419;
+	bh=JZTOhnP0TSpsFCA8tC0PGChCVQGB6Zhr9vWERpPtAqY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=grYUME6mY7y7fduwQ4fRlmTgL1p92q40m76oIR17zZoKmAZBtG/hcrDzDIO5ecXo0
-	 x//0NzWiyohp1BUJLOT4UR8E4ixOHSwg30gBgIXcfEkHXbO9X4JnKowuMCIPigBY3j
-	 YeNmDubWZ6MCKhawmjbML+/DneWy+4/KWhCnBLlhP/hkzNCHEOFXR4P5yGJVjs6OsO
-	 +/PY7w8Xhg2s0/AkLPA1qvw/fpYoBY3651vCFMp42Ld34cjQoTM8oU3EaLDgnXWdjd
-	 RSZ75R7lOoyxHLrU6RLyjR6LRtcYF+ZsKKWXKzgNDvKDlTP6CobsvV7zVGRUR1cb7j
-	 HygsX46qQsveA==
+	b=kUi30OkuNsTV32rLx1oH6vVmRqchJsk/thmQo/880oLrx90XnWoxz3HDtQH1S9jNs
+	 sHeW8aWhe/NoGlPMBtZ1ReBboRDDJvY1wuGE9iaNBIfa2hyh62besJWlBkn6w1FUIG
+	 vL/DVT1H7POIYfQi79ZFSDfRj4M6h9mfkuCnjjgDeo9eGU2Zfq4bdXbm9Fi4oSBtuv
+	 7CfEEZssaHMCNDXR47dQhuglo/vP6t16Ijykl4yPmDQApY7pihbHUB8s7A6vhbjnI5
+	 Kl3Uxb9n5JcL8MKwqDauuPtxt7zSMLyb40MpLrc/HSMW4gs4v8qRaqpr2yVgXwvuRH
+	 ZkIjagJ/76W6g==
 From: Kees Cook <kees@kernel.org>
 To: Andrea Pinski <andrew.pinski@oss.qualcomm.com>
 Cc: Kees Cook <kees@kernel.org>,
+	gcc-patches@gcc.gnu.org,
+	linux-hardening@vger.kernel.org,
+	Jeff Law <jeffrey.law@oss.qualcomm.com>,
 	Richard Biener <rguenther@suse.de>,
-	Jeffrey Law <jefflaw@qti.qualcomm.com>,
 	Joseph Myers <josmyers@redhat.com>,
 	Jakub Jelinek <jakub@redhat.com>,
 	Martin Uecker <uecker@tugraz.at>,
@@ -68,29 +70,29 @@ Cc: Kees Cook <kees@kernel.org>,
 	Joao Moreira <joao@overdrivepizza.com>,
 	Nathan Chancellor <nathan@kernel.org>,
 	Bill Wendling <morbo@google.com>,
-	"Osterlund Sebastian" <sebastian.osterlund@intel.com>,
-	"Constable Scott D" <scott.d.constable@intel.com>,
-	gcc-patches@gcc.gnu.org,
-	linux-hardening@vger.kernel.org
-Subject: [PATCH v17 2/7] kcfi: Add core Kernel Control Flow Integrity
+	Osterlund Sebastian <sebastian.osterlund@intel.com>,
+	Constable Scott D <scott.d.constable@intel.com>,
+	Siddhesh Poyarekar <siddhesh@gotplt.org>,
+	David Malcolm <dmalcolm@redhat.com>
+Subject: [PATCH v18 2/7] kcfi: Add core Kernel Control Flow Integrity
  infrastructure
-Date: Mon,  5 Oct 2026 08:40:31 -0700
-Message-ID: <20261005154039.1464721-2-kees@kernel.org>
+Date: Wed, 16 Dec 2026 22:53:32 -0800
+Message-ID: <20261217065339.314033-2-kees@kernel.org>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261005154028.out.839-kees@kernel.org>
-References: <20261005154028.out.839-kees@kernel.org>
+In-Reply-To: <20261217065331.too.717-kees@kernel.org>
+References: <20261217065331.too.717-kees@kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=56908; i=kees@kernel.org;
- h=from:subject; bh=s0hF4zOxT0EhoQzbmDV4Srmjmwt7PkvOVdCLsmKglzw=;
- b=owGbwMvMwCVmps19z/KJym7G02pJDFmHj3wqXmV4vbbj+q+OKUeWaGSwszZaKYUviY1aHFb/w
- t4zfvOOjlIWBjEuBlkxRZYgO/c4F4+37eHucxVh5rAygQxh4OIUgImknmb4w/3F1XBnwrtdHAI/
- vOrWl22/c+it8TLLl6knfX3CXt7Wn8PI8LpFKzncIt5qXVEJa8n5Lfd8ms77bIhqFXrg+1v8zd5
- dXAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=62868; i=kees@kernel.org;
+ h=from:subject; bh=gHhMKnkn8sS8fZrqqZpDNYJMZRblGbYvnLGSsp+A7Us=;
+ b=owGbwMvMwCVmps19z/KJym7G02pJDNnKbe8vnEyNTz5//v7704pnFmt+6psxq1+nffVvm7pEJ
+ b438Yq1HaUsDGJcDLJiiixBdu5xLh5v28Pd5yrCzGFlAhnCwMUpABMRF2X473GGr+6TnO/kZybz
+ d3NqTv881ZhpgfLMC/6CG2Zekpt56z3DHy7JvcpZpVzbOOPe2693t97ztvHP5eSXXZ0Xtt68bxb
+ eywQA
 X-Developer-Key: i=kees@kernel.org; a=openpgp;
  fpr=A5C3F68F229DD60F723E6E138972F4DFDC6DC026
 Content-Transfer-Encoding: 8bit
 X-Spam-Status: No,
- score=-10.9 required=5.0 tests=BAYES_00,DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,KAM_SHORT,SPF_HELO_NONE,SPF_PASS,TXREP
+ score=-11.3 required=5.0 tests=BAYES_00,DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,GIT_PATCH_0,KAM_SHORT,SPF_HELO_NONE,SPF_PASS,TXREP
  shortcircuit=no autolearn=ham autolearn_force=no version=3.4.6
 X-Spam-Checker-Version: SpamAssassin 3.4.6 (2021-04-09) on sourceware.org
 List-Id: <gcc-patches.gcc.gnu.org>
@@ -120,7 +122,7 @@ gcc/ChangeLog:
 	sanitizer option.
 	* doc/tm.texi.in: Add Kernel Control Flow Integrity section with
 	TARGET_KCFI_SUPPORTED, TARGET_KCFI_MASK_TYPE_ID,
-	TARGET_KCFI_EMIT_TYPE_ID hooks.
+	TARGET_KCFI_EMIT_TYPE_ID, TARGET_KCFI_NOP_SIZE hooks.
 	* doc/tm.texi: Regenerate.
 	* final.cc (call_from_call_insn): Add KCFI case to handle
 	KCFI-wrapped calls. Add kcfi_next_labelno().
@@ -136,7 +138,8 @@ gcc/ChangeLog:
 	* tree-ssa-tail-merge.cc: Include kcfi.h.
 	(gimple_equal_p): Don't treat calls that get different KCFI
 	checks as equal.
-	* varasm.cc (assemble_start_function): Emit KCFI preambles.
+	* varasm.cc (assemble_start_function): Emit KCFI preambles,
+	aligned to at least 4 bytes.
 	(assemble_external_real): Emit KCFI typeid symbols.
 	(default_elf_asm_named_section): Handle .kcfi_traps using
 	SECTION_LINK_ORDER flag.
@@ -150,36 +153,36 @@ gcc/c-family/ChangeLog:
 
 Signed-off-by: Kees Cook <kees@kernel.org>
 ---
- gcc/kcfi.h                 |  71 ++++
- gcc/kcfi.cc                | 650 +++++++++++++++++++++++++++++++++++++
+ gcc/kcfi.h                 |  74 ++++
+ gcc/kcfi.cc                | 735 +++++++++++++++++++++++++++++++++++++
  gcc/doc/extend.texi        |  42 +++
- gcc/doc/invoke.texi        |  39 +++
- gcc/doc/tm.texi            |  32 ++
+ gcc/doc/invoke.texi        |  41 +++
+ gcc/doc/tm.texi            |  44 +++
  gcc/Makefile.in            |   2 +
  gcc/flag-types.h           |   2 +
  gcc/gimple.h               |  22 ++
  gcc/c-family/c-attribs.cc  |  17 +-
  gcc/df-scan.cc             |   7 +
- gcc/doc/tm.texi.in         |  12 +
+ gcc/doc/tm.texi.in         |  14 +
  gcc/final.cc               |  17 +
  gcc/opts.cc                |   4 +-
  gcc/rtl.def                |   6 +
  gcc/rtlanal.cc             |   5 +
- gcc/target.def             |  39 +++
+ gcc/target.def             |  53 +++
  gcc/toplev.cc              |  12 +
  gcc/tree-inline.cc         |  10 +
  gcc/tree-ssa-tail-merge.cc |   6 +
- gcc/varasm.cc              |  44 ++-
- 20 files changed, 1027 insertions(+), 12 deletions(-)
+ gcc/varasm.cc              |  48 ++-
+ 20 files changed, 1149 insertions(+), 12 deletions(-)
  create mode 100644 gcc/kcfi.h
  create mode 100644 gcc/kcfi.cc
 
 diff --git a/gcc/kcfi.h b/gcc/kcfi.h
 new file mode 100644
-index 000000000000..ab6abb4adfa8
+index 000000000000..4d072d4ee9c4
 --- /dev/null
 +++ b/gcc/kcfi.h
-@@ -0,0 +1,71 @@
+@@ -0,0 +1,74 @@
 +/* Kernel Control Flow Integrity (KCFI) support for GCC.
 +   Copyright (C) 2026 Free Software Foundation, Inc.
 +
@@ -202,14 +205,14 @@ index 000000000000..ab6abb4adfa8
 +#ifndef GCC_KCFI_H
 +#define GCC_KCFI_H
 +
-+#include "coretypes.h"
-+#include "rtl.h"
++/* Size in bytes of a type ID: the KCFI ABI defines type IDs as 32-bit
++   values, in the preamble and at the call site alike.  */
++#define KCFI_TYPE_ID_SIZE 4
 +
 +/* Common helper for RTL patterns to emit .kcfi_traps section entry.
 +   Call after emitting trap label and instruction with the trap symbol
 +   reference.  */
-+extern void kcfi_emit_traps_section (FILE *file, rtx trap_label_sym,
-+				      int labelno);
++extern void kcfi_emit_traps_section (FILE *, rtx, int);
 +
 +/* Extract KCFI type ID from current GIMPLE statement.  */
 +extern rtx internal_kcfi_get_type_id_for_expanding_gimple_call (void);
@@ -219,7 +222,7 @@ index 000000000000..ab6abb4adfa8
 +kcfi_get_type_id_for_expanding_gimple_call (void)
 +{
 +  if (!(flag_sanitize & SANITIZE_KCFI))
-+    return NULL_RTX;
++    return NULL;
 +  return internal_kcfi_get_type_id_for_expanding_gimple_call ();
 +}
 +
@@ -236,11 +239,14 @@ index 000000000000..ab6abb4adfa8
 +}
 +
 +/* Emit KCFI type ID symbol for external address-taken functions.  */
-+extern void kcfi_emit_typeid_symbol (FILE *asm_file, tree fndecl);
++extern void kcfi_emit_typeid_symbol (FILE *, tree);
++
++/* Return true if the function whose output is starting gets a KCFI
++   preamble.  */
++extern bool kcfi_function_has_preamble_p (tree);
 +
 +/* Emit KCFI preamble for potential indirect call targets.  */
-+extern void kcfi_emit_preamble (FILE *asm_file, tree fndecl,
-+				const char *actual_fname);
++extern void kcfi_emit_preamble (FILE *, tree, const char *);
 +
 +/* Get next KCFI label number for trap/call/entry label numbering.  This
 +   output-phase counter lives with the other unique-label counters in
@@ -253,10 +259,10 @@ index 000000000000..ab6abb4adfa8
 +#endif /* GCC_KCFI_H */
 diff --git a/gcc/kcfi.cc b/gcc/kcfi.cc
 new file mode 100644
-index 000000000000..0b2d49f0d78e
+index 000000000000..32dcad25adb7
 --- /dev/null
 +++ b/gcc/kcfi.cc
-@@ -0,0 +1,650 @@
+@@ -0,0 +1,735 @@
 +/* Kernel Control Flow Integrity (KCFI) support for GCC.
 +   Copyright (C) 2026 Free Software Foundation, Inc.
 +
@@ -349,6 +355,38 @@ index 000000000000..0b2d49f0d78e
 +  "permissive" checking mode automatically: the trap gets handled,
 +  a warning emitted, and then execution continues after the trap to
 +  the call.
++
++  The sequence is emitted by each target's output routine for its KCFI
++  call patterns, not built from separate RTL insns, because:
++
++  - The checked target must stay in the checked register until the
++    call.  If the register allocator spilled it after the check and
++    reloaded it (or rematerialized it) before the call, memory an
++    attacker can write would supply an unchecked target, effectively
++    restoring the "pop %target; call %target" gadget that KCFI seeks to
++    remove.  Separate insns would give reload and the post-reload passes
++    the freedom to create it again, which needs to be avoided.  The
++    scratch registers can't be left to the allocator either: LRA allows
++    no output reloads in a CALL_INSN, so under register pressure it
++    can't provide one, and each backend instead picks scratch registers
++    that are dead at the call.
++
++  - The trap isn't noreturn.  It is designed to be continuable: Linux
++    has a permissive (warn-only) mode where the trap handler reports the
++    mismatch and returns, and execution continues into the call right
++    after it.  So the trap can't be gen_trap () with a barrier after it,
++    and the trap block must not be moved out of line by bb-reorder or
++    hot/cold partitioning, even though it looks cold.
++
++  - The kernel depends on the exact layout.  Its trap handlers decode the
++    instructions around the trap to report the target and the expected
++    type ID (for example, RISC-V reads the beq before the ebreak and the
++    jalr after it), and x86 may rewrite the caller sequence in place into
++    FineIBT at boot, patching a fixed number of bytes before the call.
++
++  Clang's implementation is built the same way: a check pseudo
++  instruction that must immediately precede the call, expanded when the
++  assembly is printed.
 +
 +- KCFI check-call instrumentation must survive tail call optimization.
 +  If an indirect call is turned into an indirect jump, KCFI checking
@@ -487,7 +525,6 @@ index 000000000000..0b2d49f0d78e
 +#include "gimple.h"
 +#include "gimple-iterator.h"
 +#include "cgraph.h"
-+#include "kcfi.h"
 +#include "stringpool.h"
 +#include "attribs.h"
 +#include "rtl.h"
@@ -502,11 +539,11 @@ index 000000000000..0b2d49f0d78e
 +#include "builtins.h"
 +#include "varasm.h"
 +#include "opts.h"
-+#include "target.h"
 +#include "flags.h"
 +#include "kcfi-typeinfo.h"
 +#include "insn-config.h"
 +#include "recog.h"
++#include "kcfi.h"
 +
 +/* Callsite typeid loading offset.  */
 +static HOST_WIDE_INT kcfi_typeid_offset = 0;
@@ -647,7 +684,7 @@ index 000000000000..0b2d49f0d78e
 +       [function body]
 +
 +   */
-+  kcfi_typeid_offset = sizeof (uint32_t);
++  kcfi_typeid_offset = KCFI_TYPE_ID_SIZE;
 +
 +  /* When Patchable Function Entry (PFE) is enabled, there may be NOP
 +     instructions between the typeid and the function entry point.
@@ -671,7 +708,13 @@ index 000000000000..0b2d49f0d78e
 +     output routine's static scratch buffer, and nop_insn is GC-allocated, so we
 +     must not cache the raw pointer for the life of the compilation.  */
 +  kcfi_nop = xstrdup (get_insn_template (code_num, nop_insn));
-+  int nop_insn_bytes = get_attr_length (nop_insn);
++  /* Insn lengths are upper bounds, and some targets don't track them at
++     all, so a target whose assembler can emit a shorter NOP must say how
++     long it is.  */
++  int nop_insn_bytes = (targetm.kcfi.nop_size
++			? targetm.kcfi.nop_size ()
++			: get_attr_length (nop_insn));
++  gcc_assert (nop_insn_bytes > 0);
 +
 +  /* Adjust the offset by how many NOP bytes may be between the typeid
 +     and the function entry point.
@@ -717,7 +760,7 @@ index 000000000000..0b2d49f0d78e
 +     resulting alignment padding calculation.  */
 +  int typeid_insn_bytes = targetm.kcfi.emit_type_id
 +			  ? targetm.kcfi.emit_type_id (NULL, 0, NULL)
-+			  : sizeof (uint32_t);
++			  : KCFI_TYPE_ID_SIZE;
 +
 +  /* Calculate needed architecture-specific alignment padding bytes.  */
 +  int needed_alignment_bytes = (function_entry_alignment
@@ -733,6 +776,41 @@ index 000000000000..0b2d49f0d78e
 +  kcfi_alignment_padding_nops = needed_alignment_bytes / nop_insn_bytes;
 +}
 +
++/* Return true if all the code being compiled came from C.  KCFI type IDs
++   are defined only for C function types, and other languages make
++   functions that KCFI doesn't handle (C++ thunks, Fortran entry points).
++   process_options rejects other front ends, but with LTO the front end
++   is GNU GIMPLE, so check the language of each translation unit the IL
++   came from, once, and name the first one that isn't C.  */
++
++static bool
++kcfi_c_only_p (void)
++{
++  static int c_only = -1;
++  if (c_only >= 0)
++    return c_only;
++
++  c_only = 1;
++  unsigned i;
++  tree tu;
++  FOR_EACH_VEC_SAFE_ELT (all_translation_units, i, tu)
++    {
++      const char *lang = TRANSLATION_UNIT_LANGUAGE (tu);
++      /* Like lang_GNU_C: "GNU C" followed by nothing or a version.  */
++      if (lang
++	  && startswith (lang, "GNU C")
++	  && (lang[5] == '\0' || ISDIGIT (lang[5])))
++	continue;
++      sorry ("%<-fsanitize=kcfi%> is only supported for C, but %qs was "
++	     "compiled by the %s front end",
++	     DECL_NAME (tu) ? IDENTIFIER_POINTER (DECL_NAME (tu)) : "",
++	     lang ? lang : "unknown");
++      c_only = 0;
++      break;
++    }
++  return c_only;
++}
++
 +/* Return true if call statement CALL_STMT in the current function gets a
 +   KCFI check, storing the type ID it checks against in *TYPE_ID.  Return
 +   false if it gets no check.  */
@@ -741,7 +819,7 @@ index 000000000000..0b2d49f0d78e
 +kcfi_call_type_id (const gcall *call_stmt, uint32_t *type_id)
 +{
 +  /* Internally checks for no_sanitize("kcfi") with current_function_decl.  */
-+  if (!sanitize_flags_p (SANITIZE_KCFI))
++  if (!sanitize_flags_p (SANITIZE_KCFI) || !kcfi_c_only_p ())
 +    return false;
 +
 +  /* Only indirect calls need KCFI instrumentation.  */
@@ -802,7 +880,8 @@ index 000000000000..0b2d49f0d78e
 +kcfi_emit_typeid_symbol (FILE *asm_file, tree fndecl)
 +{
 +  /* Only emit for external function declarations.  */
-+  if (TREE_CODE (fndecl) != FUNCTION_DECL || DECL_INITIAL (fndecl))
++  if (TREE_CODE (fndecl) != FUNCTION_DECL || DECL_INITIAL (fndecl)
++      || !kcfi_c_only_p ())
 +    return;
 +
 +  /* Only emit for functions that are address-taken.  */
@@ -826,6 +905,41 @@ index 000000000000..0b2d49f0d78e
 +  ASM_OUTPUT_DEF (asm_file, symbol_name.c_str (), val);
 +}
 +
++/* Return true if function FNDECL, whose assembly output is starting, gets
++   a KCFI preamble.  */
++
++bool
++kcfi_function_has_preamble_p (tree fndecl)
++{
++  if (!kcfi_c_only_p ())
++    return false;
++
++  /* Skip functions with nocf_check attribute.  */
++  if (lookup_attribute ("nocf_check", TYPE_ATTRIBUTES (TREE_TYPE (fndecl))))
++    return false;
++
++  struct cgraph_node *node = cgraph_node::get (fndecl);
++
++  /* Ignore cold partition functions: not reached via indirect call.  */
++  if (node && node->split_part)
++    return false;
++
++  /* Ignore cold partition sections: cold partitions are never indirect call
++     targets.  Only skip preambles for cold partitions (has_bb_partition = true)
++     not for entire cold-attributed functions (has_bb_partition = false).  */
++  if (in_cold_section_p && crtl && crtl->has_bb_partition)
++    return false;
++
++  /* Check if function is truly address-taken using cgraph node analysis.  */
++  bool addr_taken = (node && node->address_taken);
++
++  /* Only instrument functions that can be targets of indirect calls:
++     - Public functions (can be called externally)
++     - External declarations (from other modules)
++     - Functions with true address-taken status from cgraph analysis.  */
++  return TREE_PUBLIC (fndecl) || DECL_EXTERNAL (fndecl) || addr_taken;
++}
++
 +/* Emit KCFI preamble before the function label.  ASM_FILE is the output
 +   assembly file stream.  FNDECL is the function declaration tree node.
 +   ACTUAL_FNAME is the actual function name to use, or NULL to use the
@@ -835,30 +949,7 @@ index 000000000000..0b2d49f0d78e
 +void
 +kcfi_emit_preamble (FILE *asm_file, tree fndecl, const char *actual_fname)
 +{
-+  /* Skip functions with nocf_check attribute.  */
-+  if (lookup_attribute ("nocf_check", TYPE_ATTRIBUTES (TREE_TYPE (fndecl))))
-+    return;
-+
-+  struct cgraph_node *node = cgraph_node::get (fndecl);
-+
-+  /* Ignore cold partition functions: not reached via indirect call.  */
-+  if (node && node->split_part)
-+    return;
-+
-+  /* Ignore cold partition sections: cold partitions are never indirect call
-+     targets.  Only skip preambles for cold partitions (has_bb_partition = true)
-+     not for entire cold-attributed functions (has_bb_partition = false).  */
-+  if (in_cold_section_p && crtl && crtl->has_bb_partition)
-+    return;
-+
-+  /* Check if function is truly address-taken using cgraph node analysis.  */
-+  bool addr_taken = (node && node->address_taken);
-+
-+  /* Only instrument functions that can be targets of indirect calls:
-+     - Public functions (can be called externally)
-+     - External declarations (from other modules)
-+     - Functions with true address-taken status from cgraph analysis.  */
-+  if (!(TREE_PUBLIC (fndecl) || DECL_EXTERNAL (fndecl) || addr_taken))
++  if (!kcfi_function_has_preamble_p (fndecl))
 +    return;
 +
 +  /* Use actual function name if provided, otherwise fall back to
@@ -908,10 +999,10 @@ index 000000000000..0b2d49f0d78e
 +
 +#include "gt-kcfi.h"
 diff --git a/gcc/doc/extend.texi b/gcc/doc/extend.texi
-index 6491de935eda..348e14a0ae7d 100644
+index de10324a5393..9a03d0392468 100644
 --- a/gcc/doc/extend.texi
 +++ b/gcc/doc/extend.texi
-@@ -3746,6 +3746,44 @@ void __attribute__ ((no_sanitize ("alignment,object-size")))
+@@ -3796,6 +3796,44 @@ void __attribute__ ((no_sanitize ("alignment,object-size")))
  g () @{ /* @r{Do something.} */; @}
  @end smallexample
  
@@ -956,7 +1047,7 @@ index 6491de935eda..348e14a0ae7d 100644
  @atindex @code{no_sanitize_address}
  @cindex functions that should not be sanitized
  @item no_sanitize_address
-@@ -4348,6 +4386,10 @@ script to place the sections with the @code{.persistent} prefix in the
+@@ -4398,6 +4436,10 @@ script to place the sections with the @code{.persistent} prefix in the
  right location.  Specifically, some type of non-volatile, writable
  memory is required.
  
@@ -968,10 +1059,10 @@ index 6491de935eda..348e14a0ae7d 100644
  @cindex functions that have no side effects
  @item pure
 diff --git a/gcc/doc/invoke.texi b/gcc/doc/invoke.texi
-index f89b984fd25f..f8a325b5153a 100644
+index c451d4b8e278..1c4224947523 100644
 --- a/gcc/doc/invoke.texi
 +++ b/gcc/doc/invoke.texi
-@@ -17531,6 +17531,45 @@ the available options are shown at startup of the instrumented program.
+@@ -17600,6 +17600,47 @@ the available options are shown at startup of the instrumented program.
  The option cannot be combined with @option{-fsanitize=thread} or
  @option{-fsanitize=address}, and is currently only available on AArch64.
  
@@ -993,7 +1084,9 @@ index f89b984fd25f..f8a325b5153a 100644
 +runtime library support, making it suitable for kernel environments.
 +The type identifier is placed before the function entry point,
 +allowing runtime verification without additional metadata structures,
-+and without changing the entry points of the target functions.
++and without changing the entry points of the target functions.  The
++type identifier is aligned to at least 4 bytes, so that it can be loaded
++without an unaligned access.
 +
 +KCFI is intended primarily for kernel code and may not be suitable
 +for user-space applications that rely on techniques incompatible
@@ -1018,10 +1111,10 @@ index f89b984fd25f..f8a325b5153a 100644
  @item -fsanitize=kernel-hwaddress
  Enable Hardware-assisted AddressSanitizer for compilation of the Linux kernel.
 diff --git a/gcc/doc/tm.texi b/gcc/doc/tm.texi
-index 97afd0175220..8bea8b01e401 100644
+index 6d7539c5c494..f7869ef638a4 100644
 --- a/gcc/doc/tm.texi
 +++ b/gcc/doc/tm.texi
-@@ -3221,6 +3221,7 @@ This describes the stack layout and calling conventions.
+@@ -3242,6 +3242,7 @@ This describes the stack layout and calling conventions.
  * Tail Calls::
  * Shrink-wrapping separate components::
  * Stack Smashing Protection::
@@ -1029,7 +1122,7 @@ index 97afd0175220..8bea8b01e401 100644
  * Miscellaneous Register Hooks::
  @end menu
  
-@@ -5498,6 +5499,37 @@ should be allocated from heap memory and consumers should release them.
+@@ -5519,6 +5520,49 @@ should be allocated from heap memory and consumers should release them.
  The result will be pruned to cases with PREFIX if not NULL.
  @end deftypefn
  
@@ -1064,14 +1157,26 @@ index 97afd0175220..8bea8b01e401 100644
 +targets can use to compute architecture-specific arity or other properties.
 +@end deftypefn
 +
++@deftypefn {Target Hook} int TARGET_KCFI_NOP_SIZE (void)
++Return the size in bytes of the NOP instruction as the assembler emits
++it.  KCFI counts the bytes of the @option{-fpatchable-function-entry}
++prefix NOPs between a function's type ID and its entry, and of the
++alignment padding NOPs in its preamble, in units of this size.  Call
++sites load the type ID at an offset computed from it, so it must be
++exact, not the upper bound that insn lengths may be (for example, when
++the assembler emits a compressed form of the instruction).  If not
++overridden, KCFI uses the length attribute of the target's @code{nop}
++insn, which must then be exact and nonzero.
++@end deftypefn
++
  @node Miscellaneous Register Hooks
  @subsection Miscellaneous register hooks
  @cindex miscellaneous register hooks
 diff --git a/gcc/Makefile.in b/gcc/Makefile.in
-index 2560addbcf64..63a47c30aac5 100644
+index d8755633cd8f..6e8325c2c704 100644
 --- a/gcc/Makefile.in
 +++ b/gcc/Makefile.in
-@@ -1625,6 +1625,7 @@ OBJS = \
+@@ -1639,6 +1639,7 @@ OBJS = \
  	ira-lives.o \
  	jump.o \
  	kcfi-typeinfo.o \
@@ -1079,7 +1184,7 @@ index 2560addbcf64..63a47c30aac5 100644
  	langhooks.o \
  	late-combine.o \
  	lcm.o \
-@@ -3186,6 +3187,7 @@ GTFILES = $(CPPLIB_H) $(srcdir)/input.h $(srcdir)/coretypes.h \
+@@ -3199,6 +3200,7 @@ GTFILES = $(CPPLIB_H) $(srcdir)/input.h $(srcdir)/coretypes.h \
    $(srcdir)/tsan.cc \
    $(srcdir)/sanopt.cc \
    $(srcdir)/sancov.cc \
@@ -1088,7 +1193,7 @@ index 2560addbcf64..63a47c30aac5 100644
    $(srcdir)/ipa-strub.cc \
    $(srcdir)/internal-fn.h \
 diff --git a/gcc/flag-types.h b/gcc/flag-types.h
-index c4eb8a0520a7..d35507ece51f 100644
+index b81e6486f511..2c6f386e2c6e 100644
 --- a/gcc/flag-types.h
 +++ b/gcc/flag-types.h
 @@ -342,6 +342,8 @@ enum sanitize_code {
@@ -1101,10 +1206,10 @@ index c4eb8a0520a7..d35507ece51f 100644
    SANITIZE_UNDEFINED = SANITIZE_SHIFT | SANITIZE_DIVIDE | SANITIZE_UNREACHABLE
  		       | SANITIZE_VLA | SANITIZE_NULL | SANITIZE_RETURN
 diff --git a/gcc/gimple.h b/gcc/gimple.h
-index 82045c44bbeb..a61de841fd11 100644
+index 7e675360f046..4734b50c3730 100644
 --- a/gcc/gimple.h
 +++ b/gcc/gimple.h
-@@ -145,6 +145,7 @@ enum gf_mask {
+@@ -146,6 +146,7 @@ enum gf_mask {
      GF_CALL_ALLOCA_FOR_VAR	= 1 << 5,
      GF_CALL_INTERNAL		= 1 << 6,
      GF_CALL_CTRL_ALTERING       = 1 << 7,
@@ -1112,7 +1217,7 @@ index 82045c44bbeb..a61de841fd11 100644
      GF_CALL_MUST_TAIL_CALL	= 1 << 9,
      GF_CALL_BY_DESCRIPTOR	= 1 << 10,
      GF_CALL_NOCF_CHECK		= 1 << 11,
-@@ -3499,6 +3500,27 @@ gimple_call_from_thunk_p (gcall *s)
+@@ -3537,6 +3538,27 @@ gimple_call_from_thunk_p (const gcall *s)
    return (s->subcode & GF_CALL_FROM_THUNK) != 0;
  }
  
@@ -1141,7 +1246,7 @@ index 82045c44bbeb..a61de841fd11 100644
  /* If FROM_NEW_OR_DELETE_P is true, mark GIMPLE_CALL S as being a call
     to operator new or delete created from a new or delete expression.  */
 diff --git a/gcc/c-family/c-attribs.cc b/gcc/c-family/c-attribs.cc
-index 470054f044ac..eb4c8b1a002f 100644
+index 24ed24291e58..93f12814a983 100644
 --- a/gcc/c-family/c-attribs.cc
 +++ b/gcc/c-family/c-attribs.cc
 @@ -49,6 +49,7 @@ along with GCC; see the file COPYING3.  If not see
@@ -1152,7 +1257,7 @@ index 470054f044ac..eb4c8b1a002f 100644
  #include "gcc-urlifier.h"
  #include "attr-callback.h"
  
-@@ -1536,8 +1537,11 @@ handle_nocf_check_attribute (tree *node, tree name,
+@@ -1547,8 +1548,11 @@ handle_nocf_check_attribute (tree *node, tree name,
        warning (OPT_Wattributes, "%qE attribute ignored", name);
        *no_add_attrs = true;
      }
@@ -1165,7 +1270,7 @@ index 470054f044ac..eb4c8b1a002f 100644
        warning (OPT_Wattributes, "%qE attribute ignored. Use "
  				"%<-fcf-protection%> option to enable it",
  				name);
-@@ -6014,6 +6018,17 @@ static tree
+@@ -6101,6 +6105,17 @@ static tree
  handle_patchable_function_entry_attribute (tree *, tree name, tree args,
  					   int, bool *no_add_attrs)
  {
@@ -1184,7 +1289,7 @@ index 470054f044ac..eb4c8b1a002f 100644
      {
        tree val = TREE_VALUE (args);
 diff --git a/gcc/df-scan.cc b/gcc/df-scan.cc
-index c6a5053ddbb6..e7ac751ca78f 100644
+index 831b4311cda9..a7f3b53ec734 100644
 --- a/gcc/df-scan.cc
 +++ b/gcc/df-scan.cc
 @@ -2851,6 +2851,13 @@ df_uses_record (class df_collection_rec *collection_rec,
@@ -1202,10 +1307,10 @@ index c6a5053ddbb6..e7ac751ca78f 100644
        df_uses_record (collection_rec,
  		      &XEXP (x, 0), DF_REF_REG_MEM_LOAD,
 diff --git a/gcc/doc/tm.texi.in b/gcc/doc/tm.texi.in
-index 2113b9c679a3..aca8e292a6c5 100644
+index fafb2d9d7762..15a7ec728815 100644
 --- a/gcc/doc/tm.texi.in
 +++ b/gcc/doc/tm.texi.in
-@@ -2462,6 +2462,7 @@ This describes the stack layout and calling conventions.
+@@ -2456,6 +2456,7 @@ This describes the stack layout and calling conventions.
  * Tail Calls::
  * Shrink-wrapping separate components::
  * Stack Smashing Protection::
@@ -1213,7 +1318,7 @@ index 2113b9c679a3..aca8e292a6c5 100644
  * Miscellaneous Register Hooks::
  @end menu
  
-@@ -3841,6 +3842,17 @@ generic code.
+@@ -3835,6 +3836,19 @@ generic code.
  
  @hook TARGET_GET_VALID_OPTION_VALUES
  
@@ -1228,11 +1333,13 @@ index 2113b9c679a3..aca8e292a6c5 100644
 +
 +@hook TARGET_KCFI_EMIT_TYPE_ID
 +
++@hook TARGET_KCFI_NOP_SIZE
++
  @node Miscellaneous Register Hooks
  @subsection Miscellaneous register hooks
  @cindex miscellaneous register hooks
 diff --git a/gcc/final.cc b/gcc/final.cc
-index b6be9be99b7f..b0330df035ec 100644
+index 60c54e58484a..db8adb125596 100644
 --- a/gcc/final.cc
 +++ b/gcc/final.cc
 @@ -78,6 +78,7 @@ along with GCC; see the file COPYING3.  If not see
@@ -1243,7 +1350,7 @@ index b6be9be99b7f..b0330df035ec 100644
  #include "rtl-iter.h"
  #include "print-rtl.h"
  #include "function-abi.h"
-@@ -155,6 +156,19 @@ static rtx last_ignored_compare = 0;
+@@ -156,6 +157,19 @@ static rtx last_ignored_compare = 0;
  
  static int insn_counter = 0;
  
@@ -1263,7 +1370,7 @@ index b6be9be99b7f..b0330df035ec 100644
  /* Number of unmatched NOTE_INSN_BLOCK_BEG notes we have seen.  */
  
  static int block_depth;
-@@ -2088,6 +2102,9 @@ call_from_call_insn (const rtx_call_insn *insn)
+@@ -2089,6 +2103,9 @@ call_from_call_insn (const rtx_call_insn *insn)
  	case SET:
  	  x = XEXP (x, 1);
  	  break;
@@ -1274,10 +1381,10 @@ index b6be9be99b7f..b0330df035ec 100644
      }
    return x;
 diff --git a/gcc/opts.cc b/gcc/opts.cc
-index 21a773f8da75..ad1fd54d2792 100644
+index ec98edc9a515..624ad1d1cac4 100644
 --- a/gcc/opts.cc
 +++ b/gcc/opts.cc
-@@ -2227,6 +2227,7 @@ const struct sanitizer_opts_s sanitizer_opts[] =
+@@ -2228,6 +2228,7 @@ const struct sanitizer_opts_s sanitizer_opts[] =
    SANITIZER_OPT (builtin, SANITIZE_BUILTIN, true, true),
    SANITIZER_OPT (shadow-call-stack, SANITIZE_SHADOW_CALL_STACK, false, false),
    SANITIZER_OPT (memtag-stack, SANITIZE_MEMTAG_STACK, false, false),
@@ -1285,7 +1392,7 @@ index 21a773f8da75..ad1fd54d2792 100644
    SANITIZER_OPT (all, ~sanitize_code_type (0), true, true),
  #undef SANITIZER_OPT
    { NULL, sanitize_code_type (0), 0UL, false, false }
-@@ -2366,7 +2367,8 @@ parse_sanitizer_options (const char *p, location_t loc, int scode,
+@@ -2367,7 +2368,8 @@ parse_sanitizer_options (const char *p, location_t loc, int scode,
  		  flags |= ~(SANITIZE_THREAD | SANITIZE_LEAK
  			     | SANITIZE_UNREACHABLE | SANITIZE_RETURN
  			     | SANITIZE_SHADOW_CALL_STACK
@@ -1296,7 +1403,7 @@ index 21a773f8da75..ad1fd54d2792 100644
  		  flags |= (SANITIZE_UNDEFINED
  			    | SANITIZE_UNDEFINED_NONDEFAULT);
 diff --git a/gcc/rtl.def b/gcc/rtl.def
-index cec11d832078..e01c756b562f 100644
+index ae757929de2f..b71507131c78 100644
 --- a/gcc/rtl.def
 +++ b/gcc/rtl.def
 @@ -318,6 +318,12 @@ DEF_RTL_EXPR(CLOBBER, "clobber", "e", RTX_EXTRA)
@@ -1313,10 +1420,10 @@ index cec11d832078..e01c756b562f 100644
  
  DEF_RTL_EXPR(RETURN, "return", "", RTX_EXTRA)
 diff --git a/gcc/rtlanal.cc b/gcc/rtlanal.cc
-index df4a69d180ae..251f2413df59 100644
+index a1ad69c2f4b2..02e543287ab5 100644
 --- a/gcc/rtlanal.cc
 +++ b/gcc/rtlanal.cc
-@@ -1177,6 +1177,11 @@ reg_referenced_p (const_rtx x, const_rtx body)
+@@ -1168,6 +1168,11 @@ reg_referenced_p (const_rtx x, const_rtx body)
      case IF_THEN_ELSE:
        return reg_overlap_mentioned_p (x, body);
  
@@ -1329,10 +1436,10 @@ index df4a69d180ae..251f2413df59 100644
        return reg_overlap_mentioned_p (x, TRAP_CONDITION (body));
  
 diff --git a/gcc/target.def b/gcc/target.def
-index 11334f9d443d..30862fa649bd 100644
+index 30b36b8a7192..1b0afef1dd33 100644
 --- a/gcc/target.def
 +++ b/gcc/target.def
-@@ -7737,6 +7737,45 @@ DEFHOOKPOD
+@@ -7844,5 +7844,58 @@ DEFHOOKPOD
  The default value is NULL.",
   const char *, NULL)
  
@@ -1373,13 +1480,26 @@ index 11334f9d443d..30862fa649bd 100644
 + int, (FILE *file, uint32_t type_id, tree fndecl),
 + NULL)
 +
++DEFHOOK
++(nop_size,
++ "Return the size in bytes of the NOP instruction as the assembler emits\n\
++it.  KCFI counts the bytes of the @option{-fpatchable-function-entry}\n\
++prefix NOPs between a function's type ID and its entry, and of the\n\
++alignment padding NOPs in its preamble, in units of this size.  Call\n\
++sites load the type ID at an offset computed from it, so it must be\n\
++exact, not the upper bound that insn lengths may be (for example, when\n\
++the assembler emits a compressed form of the instruction).  If not\n\
++overridden, KCFI uses the length attribute of the target's @code{nop}\n\
++insn, which must then be exact and nonzero.",
++ int, (void),
++ NULL)
++
 +HOOK_VECTOR_END (kcfi)
 +
  /* Close the 'struct gcc_target' definition.  */
  HOOK_VECTOR_END (C90_EMPTY_HACK)
- 
 diff --git a/gcc/toplev.cc b/gcc/toplev.cc
-index 30f5a3d00639..55ae40e9589a 100644
+index 30f5a3d00639..42e1ce2e973e 100644
 --- a/gcc/toplev.cc
 +++ b/gcc/toplev.cc
 @@ -68,6 +68,7 @@ along with GCC; see the file COPYING3.  If not see
@@ -1399,8 +1519,8 @@ index 30f5a3d00639..55ae40e9589a 100644
 +      if (!targetm.kcfi.supported ())
 +	sorry ("%<-fsanitize=kcfi%> not supported by this target");
 +
-+      /* Compiling with -flto results in frontend language of GNU GIMPLE.
-+	 Allow it since the original source was C.  */
++      /* With LTO the front end is GNU GIMPLE, whatever the language of
++	 the IL; kcfi.cc checks each translation unit's language instead.  */
 +      if (!lang_GNU_C () && !startswith (lang_hooks.name, "GNU GIMPLE"))
 +	sorry ("%<-fsanitize=kcfi%> is only supported for C");
 +    }
@@ -1409,10 +1529,10 @@ index 30f5a3d00639..55ae40e9589a 100644
    parse_and_check_patch_area (flag_patchable_function_entry, false,
  			      &patch_area_size, &patch_area_start);
 diff --git a/gcc/tree-inline.cc b/gcc/tree-inline.cc
-index 8162b1f5051a..b451bcfdef61 100644
+index e70d6d8f9f19..c4042b6e116c 100644
 --- a/gcc/tree-inline.cc
 +++ b/gcc/tree-inline.cc
-@@ -2110,6 +2110,16 @@ copy_bb (copy_body_data *id, basic_block bb,
+@@ -2095,6 +2095,16 @@ copy_bb (copy_body_data *id, basic_block bb,
  	  /* Advance iterator now before stmt is moved to seq_gsi.  */
  	  gsi_next (&stmts_gsi);
  
@@ -1454,7 +1574,7 @@ index 6d81a7118b32..453cca46befd 100644
        t2 = gimple_call_chain (s2);
        if (!gimple_operand_equal_value_p (t1, t2))
 diff --git a/gcc/varasm.cc b/gcc/varasm.cc
-index bcaf80749517..fee88e5f4258 100644
+index bbd7f7716a37..f127a099352f 100644
 --- a/gcc/varasm.cc
 +++ b/gcc/varasm.cc
 @@ -56,6 +56,7 @@ along with GCC; see the file COPYING3.  If not see
@@ -1465,7 +1585,18 @@ index bcaf80749517..fee88e5f4258 100644
  #include "file-prefix-map.h" /* remap_debug_filename()  */
  #include "alloc-pool.h"
  #include "toplev.h"
-@@ -2202,6 +2203,10 @@ assemble_start_function (tree decl, const char *fnname)
+@@ -2145,6 +2146,10 @@ assemble_start_function (tree decl, const char *fnname)
+      since it is used by patchable entries.  */
+   if (flag_min_function_alignment)
+     align = MAX (align, floor_log2 (flag_min_function_alignment));
++  /* KCFI call sites load the type ID from the preamble emitted below, so
++     align it to avoid an unaligned load, as Clang does.  */
++  if ((flag_sanitize & SANITIZE_KCFI) && kcfi_function_has_preamble_p (decl))
++    align = MAX (align, floor_log2 (KCFI_TYPE_ID_SIZE));
+ 
+   if (align > 0)
+     {
+@@ -2201,6 +2206,10 @@ assemble_start_function (tree decl, const char *fnname)
    unsigned short patch_area_size = crtl->patch_area_size;
    unsigned short patch_area_entry = crtl->patch_area_entry;
  
@@ -1476,7 +1607,7 @@ index bcaf80749517..fee88e5f4258 100644
    /* Emit the patching area before the entry label, if any.  */
    if (patch_area_entry > 0)
      targetm.asm_out.print_patchable_function_entry (asm_out_file,
-@@ -2770,6 +2775,9 @@ assemble_external_real (tree decl)
+@@ -2769,6 +2778,9 @@ assemble_external_real (tree decl)
        /* Some systems do require some output.  */
        SYMBOL_REF_USED (XEXP (rtl, 0)) = 1;
        ASM_OUTPUT_EXTERNAL (asm_out_file, decl, XSTR (XEXP (rtl, 0), 0));
@@ -1486,7 +1617,7 @@ index bcaf80749517..fee88e5f4258 100644
      }
  }
  #endif
-@@ -7290,16 +7298,32 @@ default_elf_asm_named_section (const char *name, unsigned int flags,
+@@ -7285,16 +7297,32 @@ default_elf_asm_named_section (const char *name, unsigned int flags,
  	fprintf (asm_out_file, ",%d", flags & SECTION_ENTSIZE);
        if (flags & SECTION_LINK_ORDER)
  	{
